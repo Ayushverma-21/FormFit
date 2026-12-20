@@ -5,7 +5,7 @@ import { vi } from 'vitest';
 window.scrollTo = vi.fn();
 
 if (!window.matchMedia) {
-  window.matchMedia = vi.fn().mockImplementation((query) => ({
+  window.matchMedia = (query) => ({
     matches: false,
     media: query,
     onchange: null,
@@ -14,7 +14,7 @@ if (!window.matchMedia) {
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
     dispatchEvent: vi.fn(),
-  }));
+  });
 }
 
 if (!URL.createObjectURL) {

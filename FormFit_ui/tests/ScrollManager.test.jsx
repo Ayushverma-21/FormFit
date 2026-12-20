@@ -65,7 +65,7 @@ describe.each([390,768,1440])('route scroll at %ipx (simulated offsets)', width 
         expect(route()).toBe(path);
         expect(document.querySelector('main h1')).toBeTruthy();
         expect(window.scrollTo).toHaveBeenCalledWith(scroll(0));
-      });
+      }, { timeout: 5000 }); // Allow lazy route modules to load under coverage.
       expect(window.scrollY).toBe(0);
     }
   }, 20000);
