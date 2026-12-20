@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.*
+.browser-verification
+test-results
+playwright-report
+*.log

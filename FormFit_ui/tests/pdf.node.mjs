@@ -1,0 +1,56 @@
+import './mediaAdapter.mjs';
+import assert from 'node:assert/strict';
+import { PDFDocument } from 'pdf-lib';
+import { createCanvas } from '@napi-rs/canvas';
+import { openPdf, mergePdfs, transformPdf, imagesToPdf, parsePageSelection, removePdfPages, splitPdf, addPageNumbers, addPdfWatermark, MAX_PDF_RENDER_PAGES } from '../src/utils/pdfUtils.js';
+
+const fixture = await PDFDocument.create();
+fixture.addPage([200,300]); fixture.addPage([400,500]);
+const file = new Blob([await fixture.save()], { type:'application/pdf' });
+assert.equal((await openPdf(file)).getPageCount(), 2);
+assert.equal((await openPdf(await mergePdfs([file,file]))).getPageCount(), 4);
+const reordered = await openPdf(await transformPdf(file, { selection:'2,1', rotation:90 }));
+assert.equal(reordered.getPage(0).getWidth(), 400);
+assert.equal(reordered.getPage(0).getRotation().angle, 90);
+assert.equal((await openPdf(await transformPdf(file, { selection:'2' }))).getPageCount(), 1);
+assert.equal((await openPdf(await transformPdf(file, { optimize:true }))).getPageCount(), 2);
+assert.deepEqual(parsePageSelection('1-2', 2), [0,1]);
+for (const invalid of ['0','3','2-1','1,1','no']) assert.throws(() => parsePageSelection(invalid,2));
+await assert.rejects(openPdf(new Blob(['not a pdf'])), /not a PDF/);
+await assert.rejects(openPdf(new Blob([])), /nonempty/);
+const canvas = createCanvas(10,10);
+const pdf = await imagesToPdf([new Blob([await canvas.encode('png')], { type:'image/png' })]);
+assert.equal((await openPdf(pdf)).getPageCount(), 1);
+
+// Remove pages, split into groups, page numbers and watermark.
+const removed = await openPdf(await removePdfPages(file, '1'));
+assert.equal(removed.getPageCount(), 1);
+assert.equal(removed.getPage(0).getWidth(), 400);
+await assert.rejects(removePdfPages(file, ''), /page numbers to remove/);
+await assert.rejects(removePdfPages(file, '1-2'), /Keep at least one page/);
+const splits = await splitPdf(await mergePdfs([file, file]), { every: 3 });
+assert.equal(splits.length, 2);
+assert.equal(splits[0].pageCount, 3);
+assert.equal(splits[1].pageCount, 1);
+assert.equal(splits[0].name, 'pages-1-3.pdf');
+assert.equal((await openPdf(splits[0].blob)).getPageCount(), 3);
+assert.equal((await openPdf(splits[1].blob)).getPageCount(), 1);
+assert.equal((await splitPdf(file, { every: 1 })).length, 2);
+await assert.rejects(splitPdf(file, { every: 0 }), /whole-number page group/);
+await assert.rejects(splitPdf(file, { every: 3 }), /whole-number page group/);
+const numbered = await openPdf(await addPageNumbers(file, { position: 'top-right', startNumber: 3, format: 'n-of-total' }));
+assert.equal(numbered.getPageCount(), 2);
+assert.ok((await addPageNumbers(file, { position: 'bottom-center' })).size > file.size - 1);
+await assert.rejects(addPageNumbers(file, { position: 'middle' }), /page-number position/);
+await assert.rejects(addPageNumbers(file, { startNumber: 0 }), /Starting page number/);
+const marked = await openPdf(await addPdfWatermark(file, { text: 'FORMFIT DRAFT', opacity: 0.2, fontSize: 44, rotation: -30 }));
+assert.equal(marked.getPageCount(), 2);
+await assert.rejects(addPdfWatermark(file, { text: '' }), /watermark text/);
+await assert.rejects(addPdfWatermark(file, { text: 'x', opacity: 0.9 }), /opacity/);
+await assert.rejects(addPdfWatermark(file, { text: 'x', fontSize: 8 }), /font size/);
+assert.equal(MAX_PDF_RENDER_PAGES, 50);
+// JPEG image embedding path (native codec; no browser UI).
+const jpgCanvas = createCanvas(32, 24);
+const jpegPdf = await imagesToPdf([new Blob([await jpgCanvas.encode('jpeg')], { type: 'image/jpeg' })]);
+assert.equal((await openPdf(jpegPdf)).getPageCount(), 1);
+console.log('20 PDF checks passed: count, merge, reorder/rotate, extract, optimize, ranges, invalid selections, corrupt/empty input, JPEG/PNG embedding, remove, split groups, page numbers, watermark.');

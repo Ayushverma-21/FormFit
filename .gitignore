@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+myvenv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+.browser-verification/
+.npm-cache/
+test-results/
+playwright-report/
+FormFit_ui/public/pdf-standard-fonts/
+FormFit_ui/public/portrait-v1/
+coverage/
+htmlcov/
+.coverage
+*.local
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,16 @@
+services:
+  formfit-ui:
+    build:
+      target: development
+    environment:
+      API_PROXY_TARGET: http://formfit-api:8000
+    volumes:
+      - ./FormFit_ui/src:/app/src:ro
+      - ./FormFit_ui/public:/app/public:ro
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+  formfit-api:
+    environment:
+      APP_ENV: development
+      COOKIE_SECURE: 'false'
+      ENABLE_DOCS: 'true'
