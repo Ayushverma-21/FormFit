@@ -24,11 +24,7 @@ const record = row => {
 for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium','firefox','webkit']) {
   let browser;
   try {
-    const options = engine==='chromium' && process.env.QA_CHROME ? {channel:'chrome'} : {};
-    if (engine==='firefox') {
-      options.firefoxUserPrefs = { 'browser.helperApps.neverAsk.saveToDisk': 'image/webp' };
-    }
-    browser=await playwright[engine].launch(options);
+    browser=await playwright[engine].launch(engine==='chromium' && process.env.QA_CHROME ? {channel:'chrome'} : {});
   } catch (error) {
     record({engine,id:'launch',status:'blocked',error:error.message.split('\n')[0]});
     continue;
@@ -371,10 +367,7 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
       await page.locator('#photo-control-2').fill('400');
     }
     await page.getByRole('button',{name:action,exact:true}).click();
-    const [download]=await Promise.all([
-      page.waitForEvent('download', {timeout: 30000}),
-      page.getByRole('button',{name:/^Download(?! all)/i}).first().click({timeout: 30000}),
-    ]);
+    const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:/^Download(?! all)/i}).first().click()]);
     const bytes=readFileSync(await download.path());
     row.outputBytes=bytes.length;
     if(mime==='application/pdf') {
