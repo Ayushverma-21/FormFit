@@ -24,7 +24,11 @@ const record = row => {
 for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium','firefox','webkit']) {
   let browser;
   try {
-    browser=await playwright[engine].launch(engine==='chromium' && process.env.QA_CHROME ? {channel:'chrome'} : {});
+    const options = engine==='chromium' && process.env.QA_CHROME ? {channel:'chrome'} : {};
+    if (engine==='firefox') {
+      options.firefoxUserPrefs = { 'browser.helperApps.neverAsk.saveToDisk': 'image/webp' };
+    }
+    browser=await playwright[engine].launch(options);
   } catch (error) {
     record({engine,id:'launch',status:'blocked',error:error.message.split('\n')[0]});
     continue;
@@ -239,7 +243,7 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
       const trigger = nav.getByRole('button',{name:'Image Tools'});
       await trigger.click();
       const panel = page.locator(mobile ? '#drawer-image' : '#nav-image');
-      await panel.getByRole('link',{name:'Image Compressor'}).waitFor();
+      await panel.getByRole('link',{name:'Image Compressor',exact:true}).waitFor();
       assert.ok(await panel.evaluate(el => el.scrollWidth<=el.clientWidth && el.getBoundingClientRect().right<=innerWidth));
       await page.keyboard.press('Escape');
       await page.keyboard.press('Control+k');
@@ -367,7 +371,10 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
       await page.locator('#photo-control-2').fill('400');
     }
     await page.getByRole('button',{name:action,exact:true}).click();
-    const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:/^Download(?! all)/i}).first().click()]);
+    const [download]=await Promise.all([
+      page.waitForEvent('download', {timeout: 30000}),
+      page.getByRole('button',{name:/^Download(?! all)/i}).first().click({timeout: 30000}),
+    ]);
     const bytes=readFileSync(await download.path());
     row.outputBytes=bytes.length;
     if(mime==='application/pdf') {

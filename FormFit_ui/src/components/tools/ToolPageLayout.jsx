@@ -151,7 +151,7 @@ export default function ToolPageLayout({
             </p>
             <Link
               to="/exam-tools"
-              className="mt-4 inline-block text-xs font-semibold text-[#2563EB] hover:underline"
+              className="mt-4 inline-block text-xs font-semibold text-blue-700 hover:underline dark:text-blue-300"
             >
               {t('exam')} →
             </Link>

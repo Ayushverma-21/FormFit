@@ -44,9 +44,9 @@ function Panel({ stepLabel, heading, hint, loaded, onFile, settings, onSetting, 
   return (
     <section className="ff-card min-w-0 space-y-4 p-5" aria-label={heading}>
       <div>
-        <p className="text-xs font-bold uppercase tracking-wide text-[#2563EB]">{stepLabel}</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-blue-700 dark:text-blue-300">{stepLabel}</p>
         <h2 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">{heading}</h2>
-        <p className="mt-1 text-sm text-slate-500">{hint}</p>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{hint}</p>
       </div>
       {!loaded ? (
         <FileDropzone accept={ACCEPT} onFilesSelected={onFile}
@@ -55,7 +55,7 @@ function Panel({ stepLabel, heading, hint, loaded, onFile, settings, onSetting, 
         <>
           <p className="text-sm text-slate-600 dark:text-slate-300">
             <span className="font-semibold text-slate-900 dark:text-white">{loaded.name}</span>
-            <span className="ml-2 text-xs text-slate-500">{loaded.width}×{loaded.height} px · {formatBytes(loaded.sizeBytes)}</span>
+            <span className="ml-2 text-xs text-slate-600 dark:text-slate-300">{loaded.width}×{loaded.height} px · {formatBytes(loaded.sizeBytes)}</span>
           </p>
           {ratioMismatch && (
             <p className="flex items-start gap-2 text-xs text-amber-600 dark:text-amber-400" role="status">
@@ -66,24 +66,24 @@ function Panel({ stepLabel, heading, hint, loaded, onFile, settings, onSetting, 
         </>
       )}
       <div className="grid grid-cols-2 gap-3">
-        <label className="text-xs text-slate-500">Width (px)
+        <label className="text-xs text-slate-600 dark:text-slate-300">Width (px)
           <input aria-label={`${heading} width`} className="ff-input mt-1" type="number" min="1" value={settings.width}
             onChange={(e) => onSetting('width', e.target.value)} />
         </label>
-        <label className="text-xs text-slate-500">Height (px)
+        <label className="text-xs text-slate-600 dark:text-slate-300">Height (px)
           <input aria-label={`${heading} height`} className="ff-input mt-1" type="number" min="1" value={settings.height}
             onChange={(e) => onSetting('height', e.target.value)} />
         </label>
-        <label className="text-xs text-slate-500">Min KB (optional)
+        <label className="text-xs text-slate-600 dark:text-slate-300">Min KB (optional)
           <input aria-label={`${heading} minimum KB`} className="ff-input mt-1" type="number" min="0" value={settings.minKb}
             onChange={(e) => onSetting('minKb', e.target.value)} placeholder="No minimum" />
         </label>
-        <label className="text-xs text-slate-500">Max KB (optional)
+        <label className="text-xs text-slate-600 dark:text-slate-300">Max KB (optional)
           <input aria-label={`${heading} maximum KB`} className="ff-input mt-1" type="number" min="1" value={settings.maxKb}
             onChange={(e) => onSetting('maxKb', e.target.value)} placeholder="No maximum" />
         </label>
       </div>
-      <label className="text-xs text-slate-500">Output format
+      <label className="text-xs text-slate-600 dark:text-slate-300">Output format
         <select aria-label={`${heading} format`} className="ff-input mt-1" value={settings.format}
           onChange={(e) => onSetting('format', e.target.value)}>
           <option value="image/jpeg">JPG</option>
@@ -205,7 +205,7 @@ export default function ExamPhotoSignaturePage() {
       {result.achievable ? (
         <>
           <p className="flex items-center gap-1.5 font-semibold text-[#16A34A]"><CheckCircle2 className="h-4 w-4" /> {label} verified</p>
-          <p className="mt-1 text-xs text-slate-500">{result.width}×{result.height} px · {formatBytes(result.blob.size)}</p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{result.width}×{result.height} px · {formatBytes(result.blob.size)}</p>
           {result.url && <img src={result.url} alt={`${label} result`} className="mt-2 max-h-32 rounded" />}
           <button type="button" className="ff-btn-secondary mt-2 w-full px-3 py-2 text-xs"
             onClick={() => downloadBlob(result.blob, result.name)}>
