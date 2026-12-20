@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import './watermarkFont.mjs';
 import assert from 'node:assert/strict';
 import JSZip from 'jszip';
 import {fixture,check,decode} from './mediaAdapter.mjs';

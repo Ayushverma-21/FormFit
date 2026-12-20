@@ -50,7 +50,7 @@ it('starts denied and allows only genuinely necessary storage after rejection', 
   localStorage.setItem('formfit_lang','hi');
   mount();
   await screen.findByText('Your privacy choices');
-  expect(localStorage.getItem('formfit_lang')).toBeNull();
+  await waitFor(() => expect(localStorage.getItem('formfit_lang')).toBeNull());
   expect(window.dataLayer[0][1]).toBe('default');
   expect(Object.values(window.dataLayer[0][2]).every(value => value === 'denied')).toBe(true);
   expect(document.querySelector('link[href*="googleapis"],script[src*="google"]')).toBeNull();

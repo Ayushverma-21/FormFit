@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas';
-import { fileURLToPath } from 'node:url';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
+import './watermarkFont.mjs';
 import JSZip from 'jszip';
 import { inspectImageBytes, inspectImageBlob } from '../src/utils/imageSafety.js';
 import { renderImageToCanvas, canvasToBlob } from '../src/utils/imageUtils.js';
@@ -11,9 +11,6 @@ import { applyWatermark } from '../src/utils/watermarkUtils.js';
 import { heicBrandFromBytes, isHeicBrand } from '../src/utils/heicUtils.js';
 
 // Native Canvas adapter tests the real encoders; browser UI remains separate.
-// Linux runners may lack Arial or any system fallback for the watermark.
-const boldSans = fileURLToPath(import.meta.resolve('pdfjs-dist/standard_fonts/LiberationSans-Bold.ttf'));
-assert.ok(GlobalFonts.registerFromPath(boldSans, 'Arial'), 'Failed to register watermark font');
 globalThis.document = { createElement: tag => {
   assert.equal(tag, 'canvas');
   return createCanvas(1, 1);
