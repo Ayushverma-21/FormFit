@@ -3,7 +3,6 @@ import { useDispatch } from 'react-redux';
 import { Download, FlipHorizontal, FlipVertical, RotateCcw, RotateCw } from '../../components/common/icons';
 import FileDropzone from '../../components/common/FileDropzone';
 import ToolPageLayout from '../../components/tools/ToolPageLayout';
-import useTrackToolUsage from '../../hooks/useTrackToolUsage';
 import { addToast } from '../../store/uiSlice';
 import useTaskGuard from '../../hooks/useTaskGuard';
 import {
@@ -22,7 +21,6 @@ export default function ImageTransformPage({ mode = 'rotate' }) {
   const dispatch = useDispatch();
   const task = useTaskGuard();
   const [busy, setBusy] = useState(false);
-  const trackUsage = useTrackToolUsage(slug);
 
   const [source, setSource] = useState(null);
   const [rotation, setRotation] = useState(0);
@@ -70,9 +68,8 @@ export default function ImageTransformPage({ mode = 'rotate' }) {
       width: canvas.width,
       height: canvas.height,
     });
-    trackUsage(true);
     } catch (error) {
-      if (task.current(token)) { dispatch(addToast({ type: 'error', message: error.message })); trackUsage(false); }
+      if (task.current(token)) { dispatch(addToast({ type: 'error', message: error.message })); }
     } finally {
       if (canvas) canvas.width = canvas.height = 1;
       if (task.current(token)) setBusy(false);
@@ -118,7 +115,7 @@ export default function ImageTransformPage({ mode = 'rotate' }) {
                     </button>
                   ))}
                   <div className="flex items-center gap-2 ml-2">
-                    <span className="text-xs text-slate-500">Angle: {rotation}°</span>
+                    <span className="text-xs text-slate-500 dark:text-ff-muted">Angle: {rotation}°</span>
                     <input
                       type="range"
                       aria-label="Rotation angle"
@@ -130,7 +127,7 @@ export default function ImageTransformPage({ mode = 'rotate' }) {
                         setRotation(next);
                         setResult(null);
                       }}
-                      className="w-36 accent-[#2563EB]"
+                      className="w-36 accent-[#2563EB] dark:accent-ff-accent"
                     />
                   </div>
                 </>
@@ -191,7 +188,7 @@ export default function ImageTransformPage({ mode = 'rotate' }) {
           </fieldset>
 
           <div className="ff-card p-5">
-            <div className="mb-3 flex justify-between text-xs font-semibold text-slate-500">
+            <div className="mb-3 flex justify-between text-xs font-semibold text-slate-500 dark:text-ff-muted">
               <span>Preview</span>
               <span>
                 {result
@@ -199,7 +196,7 @@ export default function ImageTransformPage({ mode = 'rotate' }) {
                   : `${source.width}×${source.height} px • ${formatBytes(source.sizeBytes)}`}
               </span>
             </div>
-            <div className="flex h-72 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800">
+            <div className="flex h-72 items-center justify-center rounded-lg bg-slate-100 dark:bg-ff-card">
               <img
                 src={result ? result.url : source.url}
                 alt="Transform preview"

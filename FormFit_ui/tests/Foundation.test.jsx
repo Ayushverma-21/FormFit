@@ -1,7 +1,6 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { Provider } from 'react-redux';
-import axios from 'axios';
 import { gsap } from 'gsap';
 import App from '../src/App';
 import store from '../src/store';
@@ -16,18 +15,18 @@ import { articles } from '../src/features/foundation/content/articlesContent';
 import { ALL_TOOLS } from '../src/utils/toolsCatalog';
 import i18n from '../src/utils/i18n';
 
-vi.mock('axios', async importOriginal => {
-  const actual = await importOriginal();
-  return { ...actual, default: { ...actual.default, get: vi.fn() } };
-});
 
 beforeEach(async () => {
   window.history.replaceState({}, '', '/');
   await i18n.changeLanguage('en');
   store.dispatch(setTheme('light'));
-  axios.get.mockResolvedValue({ data: { database: 'healthy' } });
 });
 afterEach(cleanup);
+function chooseHindi(trigger) {
+  fireEvent.click(trigger);
+  fireEvent.click(screen.getByRole('option', { name: 'हिन्दी' }));
+}
+
 const mount = () => render(<Provider store={store}><App /></Provider>);
 
 describe('Supported foundation release', () => {
@@ -95,7 +94,6 @@ describe('Supported foundation release', () => {
     expect(screen.getByRole('heading', { name: 'Photo Resizer' })).toBeInTheDocument();
     expect(document.querySelector('input[type=file]')).toBeNull();
     expect(document.querySelectorAll('header')).toHaveLength(1);
-    expect(await screen.findByText('API and database connected')).toBeInTheDocument();
   });
   it('filters tools and navigates to the working signature tool', async () => {
     mount();
@@ -111,7 +109,7 @@ describe('Supported foundation release', () => {
     mount();
     fireEvent.click(await screen.findByRole('button', { name: 'Accept All' }));
     fireEvent.change(screen.getByLabelText('Find a tool'), { target: { value: 'PDF' } });
-    fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'hi' } });
+    chooseHindi(screen.getByLabelText('Language'));
     await waitFor(() => expect(document.documentElement.lang).toBe('hi'));
     expect(screen.getByLabelText('टूल खोजें')).toHaveValue('PDF');
     expect(localStorage.getItem('formfit_lang')).toBe('hi');
@@ -149,19 +147,62 @@ describe('Supported foundation release', () => {
     expect(document.querySelector('main a[href^="/articles/"]')).toBeTruthy();
     expect(JSON.parse(document.querySelector('main script').textContent)['@type']).toBe('BreadcrumbList');
   });
-  it('dismisses compact navigation on outside interaction and desktop resize', () => {
+  it('highlights only one desktop navigation item across routes and open panels', () => {
+    const desktop = () => document.querySelector('#desktop-navigation');
+    const home = () => within(desktop()).getByRole('link', { name: 'Home' });
+    const first = mount();
+    expect(home()).toHaveAttribute('aria-current', 'page');
+    expect(desktop().querySelectorAll('button[data-active=true]')).toHaveLength(0);
+    for (const [category, label] of [['image', 'Image Tools'], ['pdf', 'PDF Tools'], ['exam', 'Exam Tools']]) {
+      const trigger = within(desktop()).getByRole('button', { name: label });
+      fireEvent.pointerDown(trigger);
+      fireEvent.click(trigger);
+      expect(document.querySelector('header.sticky')).toHaveAttribute('data-panel-open', 'true');
+      expect(desktop().querySelectorAll('button[aria-expanded=true]')).toHaveLength(1);
+      expect(desktop().querySelector(`[aria-controls=nav-${category}]`)).toHaveAttribute('aria-expanded', 'true');
+    }
+    first.unmount();
+
+    for (const [category, label] of [['image', 'Image Tools'], ['pdf', 'PDF Tools'], ['exam', 'Exam Tools']]) {
+      window.history.replaceState({}, '', `/${category}-tools`);
+      const view = mount();
+      expect(home()).not.toHaveAttribute('aria-current');
+      expect(desktop().querySelector(`[aria-controls=nav-${category}]`)).toHaveAttribute('data-active', 'true');
+      const shortcut = [...desktop().querySelectorAll(`#nav-${category} a`)]
+        .filter(link => link.getAttribute('href') === `/${category}-tools`);
+      expect(shortcut).toHaveLength(1);
+      expect(shortcut[0]).not.toHaveAttribute('aria-current');
+      view.unmount();
+    }
+  });
+  it('marks mobile category sections open for single-highlight styling', () => {
     mount();
-    const menu = screen.getByRole('button', { name: 'Menu' });
-    fireEvent.click(menu);
+    fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
     const drawer = document.querySelector('#mobile-navigation');
-    fireEvent.click(within(drawer).getByRole('button',{name:'Image Tools'}));
-    expect(within(drawer).getByRole('link',{name:'Image Compressor'})).toHaveAttribute('href','/image-compressor');
-    expect(drawer.querySelector('a[href="/to-heic"]')).toBeNull();
-    fireEvent.pointerDown(document.body);
-    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    expect(drawer).not.toHaveAttribute('data-section-open');
+    for (const [category, label] of [['image', 'Image Tools'], ['pdf', 'PDF Tools'], ['exam', 'Exam Tools']]) {
+      const trigger = within(drawer).getByRole('button', { name: label });
+      fireEvent.click(trigger);
+      expect(drawer).toHaveAttribute('data-section-open', 'true');
+      expect(within(drawer).getAllByRole('button', { expanded: true })).toHaveLength(1);
+      expect(trigger).toHaveAttribute('aria-controls', `drawer-${category}`);
+    }
+  });
+  it('dismisses compact navigation on outside interaction and desktop resize', () => {
     const media = document.createElement('div');
-    const match = vi.spyOn(window, 'matchMedia').mockReturnValueOnce(media);
+    const original = window.matchMedia;
+    const match = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
+      query === '(min-width: 1024px)' ? media : original.call(window, query));
     try {
+      mount();
+      const menu = screen.getByRole('button', { name: 'Menu' });
+      fireEvent.click(menu);
+      const drawer = document.querySelector('#mobile-navigation');
+      fireEvent.click(within(drawer).getByRole('button',{name:'Image Tools'}));
+      expect(within(drawer).getByRole('link',{name:'Image Compressor'})).toHaveAttribute('href','/image-compressor');
+      expect(drawer.querySelector('a[href="/to-heic"]')).toBeNull();
+      fireEvent.pointerDown(document.body);
+      expect(menu).toHaveAttribute('aria-expanded', 'false');
       fireEvent.click(menu);
       expect(menu).toHaveAttribute('aria-expanded', 'true');
       fireEvent(media, new Event('change'));
@@ -187,7 +228,7 @@ describe('Supported foundation release', () => {
     expect(window.location.pathname).toBe('/all-tools');
     expect(new URLSearchParams(window.location.search).get('q')).toBe('20 KB');
     expect(screen.getByRole('heading', { name: 'Compress image to 20 KB' })).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'hi' } });
+    chooseHindi(screen.getByLabelText('Language'));
     await waitFor(() => expect(document.documentElement.lang).toBe('hi'));
     expect(screen.getByRole('heading', { name: 'इमेज को 20 KB तक कंप्रेस करें' })).toBeInTheDocument();
   });
@@ -231,11 +272,6 @@ describe('Supported foundation release', () => {
     fireEvent.keyDown(document,{key:'Escape'});
     expect(document.querySelector('[aria-controls=tool-finder]')).toHaveFocus();
   });
-  it('shows database failure instead of a false success', async () => {
-    axios.get.mockResolvedValue({ status: 503, data: { database: 'unhealthy' } });
-    mount();
-    expect(await screen.findByText('API reachable; database unavailable')).toBeInTheDocument();
-  });
   it('keeps four footer groups, available tools, resources and consent controls', async () => {
     mount();
     const footer = screen.getByRole('contentinfo', { name: 'FormFit footer' });
@@ -262,7 +298,7 @@ describe('Supported foundation release', () => {
   });
   it('toggles mobile footer sections independently with stable panel IDs', () => {
     mount();
-    const triggers = [...document.querySelectorAll('footer button[aria-expanded]')];
+    const triggers = [...document.querySelectorAll('.ff-footer-group button[aria-expanded]')];
     expect(triggers).toHaveLength(4);
     for (const button of triggers) {
       const panel = document.getElementById(button.getAttribute('aria-controls'));
@@ -284,7 +320,7 @@ describe('Supported foundation release', () => {
     expect(document.querySelector('#theme')).toHaveValue('dark');
     fireEvent.click(toggle);
     expect(document.documentElement).not.toHaveClass('dark');
-    fireEvent.change(within(footer).getByLabelText('Footer language'),{target:{value:'hi'}});
+    chooseHindi(within(footer).getByLabelText('Footer language'));
     await waitFor(() => expect(document.querySelector('#language')).toHaveValue('hi'));
     const up = within(footer).getByRole('button',{name:'ऊपर जाएँ'});
     const media = vi.spyOn(window,'matchMedia');
@@ -306,7 +342,7 @@ describe('Supported foundation release', () => {
     footer = screen.getByRole('contentinfo');
     fireEvent.click(within(footer).getByRole('link', { name: 'All Tools' }));
     expect(await screen.findByRole('heading', { name: 'All Tools', level: 1 }, { timeout: 5000 })).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'hi' } });
+    chooseHindi(screen.getByLabelText('Language'));
     await waitFor(() => expect(document.documentElement.lang).toBe('hi'));
     footer = screen.getByRole('contentinfo', { name: 'FormFit फ़ुटर' });
     expect(within(footer).getByRole('navigation', { name: 'टूल्स देखें' })).toBeInTheDocument();
@@ -341,7 +377,7 @@ describe('Supported foundation release', () => {
     expect(new URLSearchParams(window.location.search).has('q')).toBe(false);
     expect(new URLSearchParams(window.location.search).has('category')).toBe(false);
     expect(screen.getByRole('status')).toHaveTextContent('20 questions');
-    fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'hi' } });
+    chooseHindi(screen.getByLabelText('Language'));
     await waitFor(() => expect(document.documentElement.lang).toBe('hi'));
     expect(screen.getByRole('heading', { name: 'सामान्य प्रश्न', level: 1 })).toBeInTheDocument();
     expect(screen.getByLabelText('सामान्य प्रश्न खोजें')).toBeInTheDocument();
@@ -420,7 +456,7 @@ describe('Supported foundation release', () => {
     expect(screen.getByText('No articles match your search. Try another keyword or choose a different topic.')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Search articles'), { target: { value: '' } });
     fireEvent.click(screen.getByRole('button', { name: 'All topics' }));
-    fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'hi' } });
+    chooseHindi(screen.getByLabelText('Language'));
     await waitFor(() => expect(document.documentElement.lang).toBe('hi'));
     expect(screen.getByRole('heading', { name: 'फ़ोटो, हस्ताक्षर और PDF के व्यावहारिक गाइड', level: 1 })).toBeInTheDocument();
     expect(screen.getByLabelText('लेख खोजें')).toBeInTheDocument();

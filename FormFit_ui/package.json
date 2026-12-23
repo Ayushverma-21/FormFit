@@ -15,17 +15,16 @@
     "test:coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=lcov",
     "lint": "node scripts/lint.mjs",
     "test:review": "vitest run tests/ImageTools.test.jsx tests/PdfPageOrganizer.test.jsx tests/ExamToolkit.test.jsx tests/PhotoWorkflow.test.jsx",
-    "test:engine": "node tests/preferences.node.mjs && node tests/imageInputs.node.mjs && node tests/imageSafety.node.mjs && node tests/imageLoading.node.mjs && node tests/imageProcessing.node.mjs && node tests/referenceTools.node.mjs && node tests/studio.node.mjs && node tests/pdf.node.mjs && node tests/adminRecords.node.mjs && node tests/examPlan.node.mjs && node tests/exif.node.mjs && node tests/seo.node.mjs && node tests/content.node.mjs",
-    "test:watch": "vitest"
+    "test:engine": "node tests/preferences.node.mjs && node tests/imageInputs.node.mjs && node tests/imageSafety.node.mjs && node tests/imageLoading.node.mjs && node tests/imageProcessing.node.mjs && node tests/referenceTools.node.mjs && node tests/studio.node.mjs && node tests/pdf.node.mjs && node tests/examPlan.node.mjs && node tests/exif.node.mjs && node tests/seo.node.mjs && node tests/content.node.mjs",
+    "test:watch": "vitest",
+    "test:outputs": "esbuild tests/auditEntry.jsx --bundle --platform=node --packages=external --format=esm --jsx=automatic --outfile=node_modules/.formfit-audit.mjs --define:import.meta.env={} --loader:.css=empty && node tests/toolFlows.node.mjs && python tests/verifyOutputs.py"
   },
   "dependencies": {
     "@fontsource/material-symbols-rounded": "^5.3.13",
     "@reduxjs/toolkit": "^2.5.0",
-    "axios": "^1.7.9",
-    "browser-image-compression": "^2.0.2",
     "gsap": "^3.15.1",
     "heic2any": "0.0.4",
-    "i18next": "^24.2.0",
+    "i18next": "^26.7.2",
     "i18next-browser-languagedetector": "^8.0.2",
     "jszip": "3.10.2",
     "lucide-react": "^0.544.0",
@@ -34,7 +33,6 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-easy-crop": "^5.2.0",
-    "react-hook-form": "^7.54.2",
     "react-i18next": "^15.4.0",
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.1.1"
@@ -50,6 +48,7 @@
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "vite": "^6.0.6",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "@napi-rs/canvas": "0.1.100"
   }
 }

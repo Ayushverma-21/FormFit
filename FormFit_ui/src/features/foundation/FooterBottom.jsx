@@ -2,7 +2,7 @@ import { ArrowUp, Moon, Sun } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { setTheme } from '../../store/uiSlice';
-import { LanguageSelector } from './Preferences';
+import LanguageSelector from './LanguageSelector';
 
 function BackToTop() {
   const { t } = useTranslation('foundation');

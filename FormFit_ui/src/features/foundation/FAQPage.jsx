@@ -42,16 +42,16 @@ export default function FAQPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
       <header data-gsap-reveal className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">{copy.eyebrow}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-ff-link">{copy.eyebrow}</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{copy.heading}</h1>
-        <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">{copy.intro}</p>
+        <p className="mt-4 leading-7 text-slate-600 dark:text-ff-heading">{copy.intro}</p>
       </header>
 
       <div className="ff-card mt-8 space-y-4 p-4 sm:p-5">
         <label htmlFor="faq-search" className="block text-sm font-medium">
           <span className="mb-2 block">{copy.searchLabel}</span>
           <span className="relative block">
-            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-2.5 text-slate-400" size={17} />
+            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-2.5 text-slate-400 dark:text-ff-muted" size={17} />
             <input
               id="faq-search"
               type="search"
@@ -67,7 +67,7 @@ export default function FAQPage() {
             type="button"
             aria-pressed={category === 'all'}
             onClick={() => update('category', 'all', 'all')}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${category === 'all' ? 'bg-blue-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'}`}
+            className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${category === 'all' ? 'bg-blue-600 text-white dark:bg-ff-button' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-ff-border dark:bg-ff-card dark:text-ff-heading dark:hover:bg-ff-hover'}`}
           >
             {copy.all}
           </button>
@@ -77,7 +77,7 @@ export default function FAQPage() {
               type="button"
               aria-pressed={category === group.id}
               onClick={() => update('category', group.id)}
-              className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${category === group.id ? 'bg-blue-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'}`}
+              className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${category === group.id ? 'bg-blue-600 text-white dark:bg-ff-button' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-ff-border dark:bg-ff-card dark:text-ff-heading dark:hover:bg-ff-hover'}`}
             >
               {pick(group.title)}
             </button>
@@ -85,12 +85,12 @@ export default function FAQPage() {
         </div>
       </div>
 
-      <p role="status" className="mt-6 text-sm text-slate-600 dark:text-slate-300">
+      <p role="status" className="mt-6 text-sm text-slate-600 dark:text-ff-heading">
         {(count === 1 ? copy.resultCountOne : copy.resultCount.replace('{{count}}', String(count)))}
       </p>
 
       {!count && (
-        <div className="ff-card mt-4 p-6 text-sm leading-6 text-slate-600 dark:text-slate-300">
+        <div className="ff-card mt-4 p-6 text-sm leading-6 text-slate-600 dark:text-ff-heading">
           {copy.empty}
         </div>
       )}
@@ -106,14 +106,14 @@ export default function FAQPage() {
                     {pick(question.q)}
                   </summary>
                   <div className="mt-3 space-y-3">
-                    <p className="text-sm leading-7 text-slate-600 dark:text-slate-300">{pick(question.a)}</p>
+                    <p className="text-sm leading-7 text-slate-600 dark:text-ff-heading">{pick(question.a)}</p>
                     {question.links?.length > 0 && (
                       <div className="flex flex-wrap gap-2">
                         {question.links.map(link => (
                           <Link
                             key={`${question.id}-${link.to}`}
                             to={link.to}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:border-blue-400 dark:border-slate-700 dark:bg-slate-800 dark:text-blue-300"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:border-blue-400 dark:border-ff-border dark:hover:border-ff-link dark:bg-ff-card dark:text-ff-link"
                           >
                             {pick(link.label)}
                             <ArrowRight size={13} aria-hidden="true" />
@@ -131,9 +131,9 @@ export default function FAQPage() {
 
       <aside className="ff-card mt-12 flex flex-col gap-5 p-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-2xl">
-          <LifeBuoy aria-hidden="true" className="mb-3 text-blue-600 dark:text-blue-300" size={24} />
+          <LifeBuoy aria-hidden="true" className="mb-3 text-blue-600 dark:text-ff-link" size={24} />
           <h2 className="text-xl font-bold">{copy.stillTitle}</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{copy.stillBody}</p>
+          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-ff-heading">{copy.stillBody}</p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2 sm:flex-col">
           <Link to="/articles" className="ff-btn-primary">

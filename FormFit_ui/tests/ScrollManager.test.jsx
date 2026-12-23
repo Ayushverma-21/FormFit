@@ -6,10 +6,6 @@ import FoundationRoutes from '../src/routes/FoundationRoutes';
 import store from '../src/store';
 import i18n from '../src/utils/i18n';
 
-vi.mock('axios', async original => {
-  const actual = await original();
-  return { ...actual, default: { ...actual.default, get: async () => ({ data: { database: 'healthy' } }) } };
-});
 
 let navigate;
 const anchor = vi.fn();

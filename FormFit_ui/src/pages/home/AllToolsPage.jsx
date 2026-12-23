@@ -51,14 +51,14 @@ export default function AllToolsPage() {
 
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">All FormFit Tools</h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-ff-heading">All FormFit Tools</h1>
+          <p className="mt-1 text-sm text-slate-600 dark:text-ff-muted">
             Free, privacy-first image, signature, PDF, and government exam utilities.
           </p>
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400 dark:text-ff-muted" />
           <input
             type="search"
             value={query}
@@ -83,8 +83,8 @@ export default function AllToolsPage() {
             onClick={() => selectCategory(tab.key)}
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
               category === tab.key
-                ? 'bg-[#2563EB] text-white'
-                : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                ? 'bg-[#2563EB] text-white dark:bg-ff-button'
+                : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-ff-border dark:bg-ff-card dark:text-ff-heading dark:hover:bg-ff-hover'
             }`}
           >
             {tab.label}
@@ -98,7 +98,7 @@ export default function AllToolsPage() {
         ))}
       </div>
       {filteredTools.length === 0 && (
-        <div className="ff-card mt-8 p-10 text-center text-sm text-slate-500">
+        <div className="ff-card mt-8 p-10 text-center text-sm text-slate-500 dark:text-ff-muted">
           No matching tools found for your filter.
         </div>
       )}

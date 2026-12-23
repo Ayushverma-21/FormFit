@@ -10,6 +10,7 @@ import AboutPage from '../features/foundation/AboutPage';
 import ArticlesPage, { ArticlePage } from '../features/foundation/ArticlesPage';
 import CategoryDirectory from '../features/foundation/CategoryDirectory';
 import { categories, foundationTools, fileSizeTools } from '../features/foundation/catalog';
+import { toolAliases } from '../features/foundation/toolRoutes';
 import { studioTools } from '../features/foundation/studioCatalog';
 import useDocumentHead from '../hooks/useDocumentHead';
 import LegalPage from '../pages/legal/LegalPage';
@@ -17,7 +18,6 @@ import { pageMetadata } from '../utils/seoPages';
 import ScrollManager from '../components/common/ScrollManager';
 import PageTransition from '../components/common/PageTransition';
 
-const PolicyManager = lazy(() => import('../pages/admin/PolicyManager'));
 const PhotoResizerPage = lazy(() => import('../pages/image-tools/PhotoResizerPage'));
 const BackgroundPage = lazy(() => import('../pages/image-tools/BackgroundPage'));
 const ImageStudioPage = lazy(() => import('../pages/image-tools/ImageStudioPage'));
@@ -35,6 +35,7 @@ const UniversalConverterPage = lazy(() => import('../pages/image-tools/Universal
 const HeicConverterPage = lazy(() => import('../pages/image-tools/HeicConverterPage'));
 const WatermarkPage = lazy(() => import('../pages/image-tools/WatermarkPage'));
 const PhotoAdjusterPage = lazy(() => import('../pages/image-tools/PhotoAdjusterPage'));
+const ExamToolkitPage = lazy(() => import('../pages/exam-tools/ExamToolkitPage'));
 const ExamPhotoSignaturePage = lazy(() => import('../pages/image-tools/ExamPhotoSignaturePage'));
 
 function DirectoryPage() {
@@ -50,7 +51,7 @@ function NotFound() {
 
 function ToolLoading() {
   const { t } = useTranslation('foundation');
-  return <section className="mx-auto max-w-3xl px-4 py-20 text-center"><p className="text-sm text-slate-500">{t('loadingTool', { defaultValue: 'Loading tool…' })}</p></section>;
+  return <section className="mx-auto max-w-3xl px-4 py-20 text-center"><p className="text-sm text-slate-500 dark:text-ff-muted">{t('loadingTool', { defaultValue: 'Loading tool…' })}</p></section>;
 }
 
 export default function FoundationRoutes() {
@@ -150,55 +151,7 @@ export default function FoundationRoutes() {
     'pdf-to-word': <DocxPdfPage key="pdf-to-word" mode="pdf-to-docx" />,
   };
 
-  // Reference-style and retained aliases resolve to the same working tools.
-  const pdfAliases = {
-    '/pdf-merger': toolElements['merge-pdf'],
-    '/merge_pdf': toolElements['merge-pdf'],
-    '/pdf-splitter': toolElements['split-pdf'],
-    '/split_pdf': toolElements['split-pdf'],
-    '/compress-pdf': toolElements['pdf-compressor'],
-    '/compress_pdf': toolElements['pdf-compressor'],
-    '/jpg_to_pdf': toolElements['jpg-to-pdf'],
-    '/images-to-pdf': toolElements['jpg-to-pdf'],
-    '/multiple-images-to-pdf': toolElements['jpg-to-pdf'],
-    '/pdf_to_jpg': toolElements['pdf-to-jpg'],
-    '/pdf-to-image': toolElements['pdf-to-jpg'],
-    '/remove-pages': toolElements['remove-pdf-pages'],
-    '/rotate_pdf': toolElements['rotate-pdf'],
-    '/pdf-page-rotator': toolElements['rotate-pdf'],
-    '/pdf-page-reordering': toolElements['organize-pdf'],
-    '/pdf-page-reorder': toolElements['organize-pdf'],
-    '/pdf-page-extractor': toolElements['extract-pdf-pages'],
-    '/add_pdf_page_number': toolElements['add-page-numbers'],
-    '/pdf_add_watermark': toolElements['pdf-watermark'],
-    '/docx-to-pdf': toolElements['word-to-pdf'],
-    '/pdf-to-docx': toolElements['pdf-to-word'],
-  };
-
   const comingSoonTools = foundationTools.filter((tool) => tool.status === 'coming-soon');
-
-  // Reference-style nested aliases -> canonical flat FormFit element.
-  const nestedAliases = {
-    compressor: toolElements['image-compressor'],
-    'compress-to-kb': toolElements['compress-image-to-kb'],
-    'bulk-compressor': toolElements['bulk-image-compressor'],
-    resizer: toolElements['photo-resizer'],
-    cropper: toolElements['image-cropper'],
-    'social-resizer': toolElements['social-media-image-resizer'],
-    'passport-photo': toolElements['passport-photo-maker'],
-    'signature-resizer': toolElements['signature-resizer'],
-    'exam-photo-signature': toolElements['exam-photo-signature'],
-    'passport-print-sheet': toolElements['passport-photo-print-sheet'],
-    'jpg-to-png': toolElements['jpg-to-png'],
-    'png-to-jpg': toolElements['png-to-jpg'],
-    'webp-to-jpg': toolElements['webp-to-jpg'],
-    'jpg-to-webp': toolElements['jpg-to-webp'],
-    converter: toolElements['universal-image-converter'],
-    'heic-converter': toolElements['heic-converter'],
-    watermark: toolElements['image-watermark'],
-    'photo-adjuster': toolElements['photo-adjuster'],
-    'rotate-flip': toolElements['rotate-and-flip-image'],
-  };
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -233,15 +186,12 @@ export default function FoundationRoutes() {
             {comingSoonTools.map((tool) => (
               <Route key={tool.slug} path={`/${tool.slug}`} element={<ComingSoonPage tool={tool} />} />
             ))}
-            {Object.entries(nestedAliases).map(([slug, element]) => (
-              <Route key={slug} path={`/image-tools/${slug}`} element={element} />
+            {Object.entries(toolAliases).map(([path, slug]) => (
+              <Route key={path} path={path} element={toolElements[slug]} />
             ))}
-            {Object.entries(pdfAliases).map(([path, element]) => (
-              <Route key={path} path={path} element={element} />
-            ))}
+            <Route path="/exam-photo-resizer" element={<ExamToolkitPage canonicalPath="/exam-photo-resizer" />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/admin/privacy" element={<PolicyManager />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/articles" element={<ArticlesPage />} />
             <Route path="/articles/:slug" element={<ArticlePage />} />

@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * FormFit palette
+ * Light mode keeps the original lavender-tinted values.
+ * Dark mode uses neutral GitHub Dark Default-inspired surfaces, borders and ink.
+ * Components consume these variables through the `ff` Tailwind tokens or CSS.
+ */
 :root {
   --ff-link: var(--ff-primary-hover);
   --ff-sky-ink: #0369A1;
@@ -9,42 +15,157 @@
   --ff-mint-ink: #047857;
   --ff-peach-ink: #C2410C;
   --ff-bg: #F8F9FF;
+  --ff-nav: #FFFFFF;
+  --ff-nav-ink: var(--ff-heading);
+  --ff-nav-hover-ink: var(--ff-link);
+  --ff-nav-indicator: #6366F1;
   --ff-card: #FFFFFF;
+  --ff-input: #FFFFFF;
+  --ff-hover: #F1F5F9;
   --ff-primary: #6366F1;
   --ff-primary-hover: #4F46E5;
+  --ff-accent: #6366F1;
+  --ff-focus: #6366F1;
+  --ff-button: #4F46E5;
+  --ff-button-hover: #4338CA;
   --ff-heading: #1E293B;
   --ff-muted: #64748B;
   --ff-border: #E2E8F0;
   --ff-border-hover: #C4B5FD;
   --ff-lavender: #EDE9FE;
+  --ff-option-selected: var(--ff-lavender);
+  --ff-option-ink: var(--ff-primary-hover);
   --ff-ice: #E0F2FE;
   --ff-mint: #DCFCE7;
   --ff-peach: #FFEDD5;
   --ff-pink: #FCE7F3;
+  --ff-success: #16A34A;
+  --ff-success-bg: #F0FDF4;
+  --ff-success-border: #BBF7D0;
+  --ff-error: #DC2626;
+  --ff-error-bg: #FEF2F2;
+  --ff-error-border: #FECACA;
+  --ff-warning: #D97706;
+  --ff-warning-bg: #FFFBEB;
+  --ff-warning-border: #FDE68A;
+  --ff-info: #2563EB;
+  --ff-info-bg: #EFF6FF;
+  --ff-info-border: #BFDBFE;
+  --ff-accent-bg: #EEF2FF;
+  --ff-accent-border: #C7D2FE;
+
+  /* RGB channels mirror the hex values for Tailwind opacity modifiers. */
+  --ff-bg-rgb: 248 249 255;
+  --ff-nav-rgb: 255 255 255;
+  --ff-card-rgb: 255 255 255;
+  --ff-input-rgb: 255 255 255;
+  --ff-hover-rgb: 241 245 249;
+  --ff-border-rgb: 226 232 240;
+  --ff-border-hover-rgb: 196 181 253;
+  --ff-heading-rgb: 30 41 59;
+  --ff-muted-rgb: 100 116 139;
+  --ff-link-rgb: 79 70 229;
+  --ff-primary-rgb: 99 102 241;
+  --ff-primary-hover-rgb: 79 70 229;
+  --ff-accent-rgb: 99 102 241;
+  --ff-focus-rgb: 99 102 241;
+  --ff-button-rgb: 79 70 229;
+  --ff-button-hover-rgb: 67 56 202;
+  --ff-success-rgb: 22 163 74;
+  --ff-success-bg-rgb: 240 253 244;
+  --ff-success-border-rgb: 187 247 208;
+  --ff-error-rgb: 220 38 38;
+  --ff-error-bg-rgb: 254 242 242;
+  --ff-error-border-rgb: 254 202 202;
+  --ff-warning-rgb: 217 119 6;
+  --ff-warning-bg-rgb: 255 251 235;
+  --ff-warning-border-rgb: 253 230 138;
+  --ff-info-rgb: 37 99 235;
+  --ff-info-bg-rgb: 239 246 255;
+  --ff-info-border-rgb: 191 219 254;
+  --ff-accent-bg-rgb: 238 242 255;
+  --ff-accent-border-rgb: 199 210 254;
 }
 
 .dark {
-  --ff-link: #A5B4FC;
-  --ff-sky-ink: #7DD3FC;
-  --ff-pink-ink: #F9A8D4;
-  --ff-mint-ink: #86EFAC;
-  --ff-peach-ink: #FDBA74;
-  --ff-bg: #0F172A;
-  --ff-card: #111C31;
-  --ff-primary: #818CF8;
-  --ff-primary-hover: #6366F1;
-  --ff-heading: #F1F5F9;
-  --ff-muted: #94A3B8;
-  --ff-border: #1E293B;
-  --ff-border-hover: #6366F1;
-  --ff-lavender: rgba(99, 102, 241, 0.18);
-  --ff-ice: rgba(14, 165, 233, 0.16);
-  --ff-mint: rgba(34, 197, 94, 0.16);
-  --ff-peach: rgba(249, 115, 22, 0.16);
-  --ff-pink: rgba(236, 72, 153, 0.16);
+  color-scheme: dark;
+  --ff-link: #58A6FF;
+  --ff-sky-ink: #79C0FF;
+  --ff-pink-ink: #F778BA;
+  --ff-mint-ink: #56D364;
+  --ff-peach-ink: #FFA657;
+  --ff-bg: #0D1117;
+  --ff-nav: #010409;
+  --ff-nav-ink: var(--ff-muted);
+  --ff-nav-hover-ink: var(--ff-heading);
+  --ff-card: #161B22;
+  --ff-input: #0D1117;
+  --ff-hover: #21262D;
+  --ff-option-selected: var(--ff-hover);
+  --ff-option-ink: #A5B4FC;
+  --ff-primary: #4F46E5;
+  --ff-primary-hover: #4338CA;
+  --ff-accent: #818CF8;
+  --ff-focus: #818CF8;
+  --ff-button: #4F46E5;
+  --ff-button-hover: #4338CA;
+  --ff-heading: #E6EDF3;
+  --ff-muted: #8B949E;
+  --ff-border: #30363D;
+  --ff-border-hover: #818CF8;
+  --ff-lavender: rgba(129, 140, 248, 0.16);
+  --ff-ice: rgba(88, 166, 255, 0.14);
+  --ff-mint: rgba(63, 185, 80, 0.14);
+  --ff-peach: rgba(210, 153, 34, 0.14);
+  --ff-pink: rgba(247, 120, 186, 0.14);
+  --ff-success: #3FB950;
+  --ff-success-bg: #12261A;
+  --ff-success-border: #238636;
+  --ff-error: #F85149;
+  --ff-error-bg: #2A1215;
+  --ff-error-border: #DA3633;
+  --ff-warning: #D29922;
+  --ff-warning-bg: #272115;
+  --ff-warning-border: #9E6A03;
+  --ff-info: #58A6FF;
+  --ff-info-bg: #121D2F;
+  --ff-info-border: #1F6FEB;
+  --ff-accent-bg: #1B1B33;
+  --ff-accent-border: #3D3A87;
+
+  --ff-bg-rgb: 13 17 23;
+  --ff-nav-rgb: 1 4 9;
+  --ff-card-rgb: 22 27 34;
+  --ff-input-rgb: 13 17 23;
+  --ff-hover-rgb: 33 38 45;
+  --ff-border-rgb: 48 54 61;
+  --ff-border-hover-rgb: 129 140 248;
+  --ff-heading-rgb: 230 237 243;
+  --ff-muted-rgb: 139 148 158;
+  --ff-link-rgb: 88 166 255;
+  --ff-primary-rgb: 79 70 229;
+  --ff-primary-hover-rgb: 67 56 202;
+  --ff-accent-rgb: 129 140 248;
+  --ff-focus-rgb: 129 140 248;
+  --ff-button-rgb: 79 70 229;
+  --ff-button-hover-rgb: 67 56 202;
+  --ff-success-rgb: 63 185 80;
+  --ff-success-bg-rgb: 18 38 26;
+  --ff-success-border-rgb: 35 134 54;
+  --ff-error-rgb: 248 81 73;
+  --ff-error-bg-rgb: 42 18 21;
+  --ff-error-border-rgb: 218 54 51;
+  --ff-warning-rgb: 210 153 34;
+  --ff-warning-bg-rgb: 39 33 21;
+  --ff-warning-border-rgb: 158 106 3;
+  --ff-info-rgb: 88 166 255;
+  --ff-info-bg-rgb: 18 29 47;
+  --ff-info-border-rgb: 31 111 235;
+  --ff-accent-bg-rgb: 27 27 51;
+  --ff-accent-border-rgb: 61 58 135;
 }
 
-:focus-visible { outline: 2px solid var(--ff-primary); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ff-focus); outline-offset: 3px; }
 
 .ff-material-icon {
   display: inline-block;
@@ -76,17 +197,56 @@
 
 @layer base {
   html {
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+    background-color: var(--ff-bg);
     scroll-behavior: auto;
   }
 
   body {
     background-color: var(--ff-bg);
     color: var(--ff-heading);
-    @apply font-sans antialiased transition-colors duration-200;
+    @apply font-sans antialiased;
   }
 
   h1, h2, h3, h4 {
     font-family: theme('fontFamily.heading');
+  }
+
+  .dark ::selection {
+    background-color: rgba(88, 166, 255, 0.3);
+    color: var(--ff-heading);
+  }
+
+  .dark * {
+    scrollbar-color: var(--ff-border) var(--ff-bg);
+  }
+
+  /* Keep every scrollbar gutter at one native width across themes and controls. */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *:not(.ff-drawer)::-webkit-scrollbar { width: 12px; height: 12px; }
+  html::-webkit-scrollbar-track,
+  body::-webkit-scrollbar-track,
+  *:not(.ff-drawer)::-webkit-scrollbar-track { background: var(--ff-bg); }
+  html::-webkit-scrollbar-thumb,
+  body::-webkit-scrollbar-thumb,
+  *:not(.ff-drawer)::-webkit-scrollbar-thumb {
+    background: var(--ff-border);
+    border: 3px solid var(--ff-bg);
+    border-radius: 999px;
+  }
+  html::-webkit-scrollbar-thumb:hover,
+  body::-webkit-scrollbar-thumb:hover,
+  *:not(.ff-drawer)::-webkit-scrollbar-thumb:hover { background: var(--ff-muted); }
+  html::-webkit-scrollbar-corner,
+  body::-webkit-scrollbar-corner,
+  *:not(.ff-drawer)::-webkit-scrollbar-corner { background: var(--ff-bg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body, header, footer, main, .ff-card, .ff-input, .ff-btn-primary, .ff-btn-secondary, .ff-nav-link, .ff-nav-icon, .ff-popover {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
   }
 }
 
@@ -95,6 +255,10 @@
     background-color: var(--ff-card);
     border: 1px solid var(--ff-border);
     @apply min-w-0 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)];
+  }
+
+  .dark .ff-card, .dark .ff-listing {
+    box-shadow: none;
   }
 
   .ff-tool-grid, .ff-blog-grid {
@@ -108,7 +272,7 @@
     @apply flex h-full flex-col;
     color: var(--ff-heading);
     overflow-wrap: anywhere;
-    transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+    transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease, background-color 180ms ease, color 180ms ease;
   }
 
   .ff-summary, .ff-card-arrow { color: var(--ff-muted); }
@@ -122,11 +286,15 @@
   [data-tone="peach"] { background: var(--ff-peach); color: var(--ff-peach-ink); }
   [data-tone="lavender"] { background: var(--ff-lavender); color: var(--ff-link); }
 
-  .ff-listing:focus-visible { outline: 3px solid var(--ff-primary); outline-offset: 3px; }
+  .ff-listing:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 3px; }
   @media (hover: hover) {
     .ff-listing:hover {
       border-color: var(--ff-border-hover);
       box-shadow: 0 10px 24px -12px rgb(30 41 59 / 22%);
+    }
+    .dark .ff-listing:hover {
+      border-color: var(--ff-border-hover);
+      box-shadow: none;
     }
     .ff-listing:hover .ff-card-arrow { color: var(--ff-link); }
   }
@@ -137,15 +305,15 @@
   }
 
   .ff-input {
-    @apply w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500;
+    @apply w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 dark:border-ff-border dark:bg-ff-input dark:text-ff-heading dark:placeholder:text-ff-muted dark:focus:border-ff-focus dark:focus:ring-ff-focus/25;
   }
 
   .ff-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ff-button px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-ff-button-hover focus:outline-none focus:ring-2 focus:ring-ff-focus/40 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .ff-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 dark:border-ff-border dark:bg-ff-card dark:text-ff-heading dark:hover:bg-ff-hover dark:focus:ring-ff-focus/30 disabled:cursor-not-allowed disabled:opacity-60;
   }
 }
 
@@ -156,16 +324,70 @@
   gap: .35rem;
   border-radius: .65rem;
   color: var(--ff-heading);
-  transition: background-color 180ms, color 180ms;
+  flex: none;
 }
 .ff-nav-icon { position: relative; width: 2.5rem; height: 2.5rem; justify-content: center; }
 .ff-nav-link { padding: .6rem .7rem; font-size: .875rem; line-height: 1.3; font-weight: 600; }
-.ff-nav-link:is(:hover,:focus-visible,[aria-current=page],[aria-expanded=true],[data-active=true],[aria-selected=true]),
-.ff-nav-icon:is(:hover,:focus-within,[aria-expanded=true]) {
-  color: var(--ff-link);
-  background: var(--ff-lavender);
+/* Primary routes own the indicator. Expanding a tool list only changes its chevron. */
+.ff-nav-link.ff-nav-primary {
+  color: var(--ff-nav-ink);
+  background-color: transparent;
 }
-.ff-nav-icon:focus-within { outline: 2px solid var(--ff-primary); }
+/* Hover is for inactive controls only; the selected route keeps its own palette. */
+@media (hover: hover) and (pointer: fine) {
+  .ff-nav-link.ff-nav-primary:hover:not(:is([aria-current=page],[data-active=true])) {
+    color: var(--ff-nav-hover-ink);
+    background-color: var(--ff-hover);
+  }
+  .ff-nav-icon:hover {
+    color: var(--ff-link);
+    background-color: var(--ff-lavender);
+  }
+  .ff-nav-link:not(.ff-nav-primary):hover {
+    color: var(--ff-link);
+  }
+}
+.ff-nav-link.ff-nav-primary:is([aria-current=page],[data-active=true]) {
+  color: var(--ff-option-ink);
+  background-color: var(--ff-option-selected);
+  box-shadow: inset 0 -2px var(--ff-nav-indicator);
+}
+.ff-nav-link:focus-visible,
+.ff-nav-icon:focus-visible,
+[data-keyboard] .ff-nav-link:focus,
+[data-keyboard] .ff-nav-icon:focus {
+  outline: 2px solid var(--ff-focus);
+  outline-offset: 2px;
+}
+.ff-nav-link:not(.ff-nav-primary):focus-visible,
+[data-keyboard] .ff-nav-link:not(.ff-nav-primary):focus {
+  color: var(--ff-link);
+}
+.ff-nav-link:not(.ff-nav-primary):is([aria-current=page],[aria-selected=true]),
+.ff-nav-icon:is(:focus-within,[aria-expanded=true]) {
+  color: var(--ff-link);
+  background-color: var(--ff-lavender);
+}
+.ff-popover .ff-nav-link:focus-visible,
+[data-keyboard] .ff-popover .ff-nav-link:focus {
+  outline-offset: -2px;
+}
+#desktop-navigation, #desktop-navigation > *, .ff-nav-link svg { flex: none; }
+#desktop-navigation > .ff-nav-link, #desktop-navigation > div > button,
+#mobile-navigation > .ff-nav-link, #mobile-navigation > div > button {
+  height: 2.5rem;
+  white-space: nowrap;
+}
+/* Reserve space for both English and Hindi labels, including the chevron. */
+#desktop-navigation > .ff-nav-link { min-width: 4.5rem; justify-content: center; }
+#desktop-navigation > div > button { min-width: 8rem; }
+#desktop-navigation > div > button[aria-controls="nav-pdf"] { min-width: 7.25rem; }
+/* Keep all primary controls above the expanded list when switching sections. */
+/* Some WebKit scrollbars consume space only once content overflows. */
+.ff-drawer { display: flex; flex-direction: column; scrollbar-gutter: stable; overflow-y: scroll; }
+.ff-drawer > div { display: contents; }
+.ff-drawer > div > div { order: 1; flex: none; }
+.ff-nav-icon:focus-within { outline: 2px solid var(--ff-focus); }
 .ff-popover {
   position: absolute;
   top: calc(100% + .35rem);
@@ -179,6 +401,10 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+.dark .ff-popover {
+  background: var(--ff-card);
+  box-shadow: 0 12px 28px rgba(1, 4, 9, 0.5);
+}
 .ff-popover .ff-nav-link { display: flex; width: 100%; min-height: 40px; font-weight: 500; }
 .ff-dropdown { left: 50%; translate: -50% 0; width: 36rem; }
 #nav-exam { width: 21rem; left: 63%; }
@@ -189,9 +415,8 @@
 .ff-directory .ff-listing > div { margin-bottom: .6rem; }
 .ff-directory .ff-summary { margin-bottom: .75rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .ff-popover { transition: opacity 180ms, transform 180ms, display 180ms allow-discrete; }
-  .ff-popover[hidden] { opacity: 0; transform: translateY(-5px); pointer-events: none; }
-  @starting-style { .ff-popover:not([hidden]) { opacity: 0; transform: translateY(-5px); } }
+  .ff-popover { transition: opacity 180ms ease, background-color 180ms ease, border-color 180ms ease; }
+  @starting-style { .ff-popover:not([hidden]) { opacity: 0; } }
 }
 
 
@@ -204,3 +429,17 @@
 }
 .ff-portrait-guide::before { inset: 9% 19% 25%; border-radius: 50%; }
 .ff-portrait-guide::after { left: 0; right: 0; top: 40%; border-width: 1px 0 0; }
+
+/* Native tool controls retain browser keyboard, touch and form behavior. */
+select { color-scheme: light; }
+.dark select { color-scheme: dark; }
+select:not(.opacity-0), select option, select optgroup {
+  color: var(--ff-heading);
+  background-color: var(--ff-card);
+}
+select option:hover { background-color: var(--ff-hover); }
+select option:checked {
+  background-color: var(--ff-option-selected);
+  color: var(--ff-option-ink);
+}
+select option:disabled { color: var(--ff-muted); }

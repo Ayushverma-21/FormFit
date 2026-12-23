@@ -1,7 +1,7 @@
 export const consentKey = 'formfit_cookie_consent';
 export const day = 86400000;
 export const schemaVersion = 1;
-export const fallback = { days: 180, version: '0', policies: {}, registry: [] };
+export const fallback = { days: 180, version: 'static-1', policies: {}, registry: [] };
 export const optional = ['preferences', 'analytics', 'marketing'];
 export const categoryNames = {
   en: { necessary: 'Strictly necessary', preferences: 'Preferences', analytics: 'Analytics', marketing: 'Marketing and advertising' },
@@ -9,7 +9,6 @@ export const categoryNames = {
 };
 export const choices = enabled => ({ necessary: true, preferences: enabled, analytics: enabled, marketing: enabled });
 export const policyVersion = config => 'formfit-1/' + config.version;
-export const apiRoot = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '') + '/compliance';
 
 export function makeConsent(selected, config, now = Date.now()) {
   return {

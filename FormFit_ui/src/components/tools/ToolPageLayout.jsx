@@ -54,10 +54,10 @@ export default function ToolPageLayout({
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0">
           <header className="mb-6">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-ff-heading sm:text-3xl">
               {title}
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-ff-muted sm:text-base">
               {description}
             </p>
           </header>
@@ -71,10 +71,10 @@ export default function ToolPageLayout({
             <section className="mt-10 grid gap-6 md:grid-cols-2">
               {steps.length > 0 && (
                 <div className="ff-card p-6">
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-ff-heading">
                     {hi ? 'कैसे उपयोग करें' : 'How to Use ' + title}
                   </h2>
-                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-600 dark:text-slate-300">
+                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-600 dark:text-ff-heading">
                     {steps.map((step) => (
                       <li key={step}>{step}</li>
                     ))}
@@ -84,13 +84,13 @@ export default function ToolPageLayout({
 
               {examples.length > 0 && (
                 <div className="ff-card p-6">
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-ff-heading">
                     Common Application Examples
                   </h2>
-                  <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                  <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-ff-heading">
                     {examples.map((ex) => (
                       <li key={ex} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB] dark:bg-ff-accent" />
                         <span>{ex}</span>
                       </li>
                     ))}
@@ -103,16 +103,16 @@ export default function ToolPageLayout({
           {/* FAQs */}
           {questions.length > 0 && (
             <section className="mt-10">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-ff-heading">
                 {hi ? 'आम सवाल' : 'Frequently Asked Questions'}
               </h2>
               <div className="mt-4 space-y-3">
                 {questions.map((item) => (
                   <details key={item.q} className="ff-card p-4">
-                    <summary className="cursor-pointer list-none font-semibold text-slate-900 dark:text-white">
+                    <summary className="cursor-pointer list-none font-semibold text-slate-900 dark:text-ff-heading">
                       {item.q}
                     </summary>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{item.a}</p>
+                    <p className="mt-2 text-sm text-slate-600 dark:text-ff-muted">{item.a}</p>
                   </details>
                 ))}
               </div>
@@ -122,7 +122,7 @@ export default function ToolPageLayout({
           {/* Internal links */}
           {relatedTools.length > 0 && (
             <section className="mt-10">
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-ff-heading">
                 {hi ? 'संबंधित टूल' : 'Related Tools'}
               </h2>
               <div className="mt-3 flex flex-wrap gap-2.5">
@@ -130,7 +130,7 @@ export default function ToolPageLayout({
                   <Link
                     key={rel.slug}
                     to={rel.route}
-                    className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-[#2563EB] hover:text-[#2563EB] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-[#2563EB] hover:text-[#2563EB] dark:hover:border-ff-accent dark:hover:text-ff-link dark:border-ff-border dark:bg-ff-card dark:text-ff-heading"
                   >
                     {toolName(rel,t)}
                   </Link>
@@ -143,15 +143,15 @@ export default function ToolPageLayout({
         {/* Desktop Sidebar */}
         <aside className="hidden space-y-6 lg:block">
           <div className="ff-card p-5">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-ff-heading">
               {hi ? 'गोपनीयता' : 'Privacy'}
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-ff-muted">
               {t('footerLocal')}
             </p>
             <Link
               to="/exam-tools"
-              className="mt-4 inline-block text-xs font-semibold text-blue-700 hover:underline dark:text-blue-300"
+              className="mt-4 inline-block text-xs font-semibold text-blue-700 hover:underline dark:text-ff-link"
             >
               {t('exam')} →
             </Link>

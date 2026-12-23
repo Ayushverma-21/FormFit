@@ -3,7 +3,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { MemoryRouter } from 'react-router-dom';
-import axios from 'axios';
 import i18n from '../src/utils/i18n';
 import ui from '../src/store/uiSlice';
 import { CookieConsentProvider, useCookieConsent } from '../src/privacy/CookieConsentContext';
@@ -35,10 +34,11 @@ const record = () => JSON.parse(localStorage.getItem(consentKey));
 beforeEach(async () => {
   await i18n.changeLanguage('en');
   localStorage.clear();
-  vi.spyOn(axios, 'get').mockResolvedValue({ data: fallback });
 });
 afterEach(() => {
   cleanup();
+  fallback.days = 180;
+  delete fallback.policies.terms;
   vi.restoreAllMocks();
   vi.useRealTimers();
   document.querySelectorAll('[data-formfit-provider]').forEach(tag => tag.remove());
@@ -93,10 +93,7 @@ it('saves one optional category and renews after a material update', async () =>
   fireEvent.click(screen.getByRole('switch',{name:'Analytics Cookies'}));
   click('Save Preferences');
   expect(record().categories).toEqual({...choices(false),analytics:true});
-  axios.get.mockResolvedValue({ data: {...fallback,version:'2'} });
-  fireEvent.focus(window);
-  await screen.findByText('Your privacy choices');
-  expect(record()).toBeNull();
+  expect(readConsent({ ...fallback, version: 'next' })).toBeNull();
 });
 
 it('expires while the page stays open and rejects malformed or stale records', async () => {
@@ -126,7 +123,7 @@ it('supports Hindi and returns focus when closing the dialog', async () => {
 
 it('renders published policy text without HTML injection', async () => {
   const text = '<b>Untrusted markup</b>';
-  axios.get.mockResolvedValue({data:{...fallback,policies:{terms:{en:text,number:1,effective:'2026-01-01'}}}});
+  fallback.policies.terms = {en:text,number:1,effective:'2026-01-01'};
   mount('/terms');
   expect(await screen.findByText(text)).toBeVisible();
   expect(document.querySelector('article b')).toBeNull();
@@ -153,7 +150,7 @@ it('keeps a rejected decision in memory when browser storage is blocked', async 
 });
 
 it('shows the configured expiry and never includes unavailable tools in the local list', async () => {
-  axios.get.mockResolvedValue({ data: { ...fallback, days: 60 } });
+  fallback.days = 60;
   const view = mount('/data-retention');
   await screen.findByText('Your consent choice lasts 60 days.');
   click('Reject All');

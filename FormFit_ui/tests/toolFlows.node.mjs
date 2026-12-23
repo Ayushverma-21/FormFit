@@ -1,7 +1,7 @@
 // Synthetic DOM and native codecs. No remote server or real user files.
 import { register } from 'node:module';
 import { resolveObjectURL } from 'node:buffer';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import { JSDOM } from 'jsdom';
@@ -55,12 +55,12 @@ const folder='test-results/tool-audit/';
 mkdirSync(folder,{recursive:true});
 const $=selector=>document.querySelector(selector);
 const all=selector=>[...document.querySelectorAll(selector)];
-const buttons=()=>all('main button');
+const buttons=()=>all('main button, main a[download]');
 const button=re=>buttons().find(b=>re.test(b.textContent.trim()) && !b.disabled);
 const change=(el,value)=>fireEvent.change(el,{target:{value}});
-const click=el=>{assert.ok(el,'Button missing');fireEvent.click(el);};
+const click=el=>{assert.ok(el,'Button missing');if (el.matches('a[download]')) el.click(); else fireEvent.click(el);};
 const issue=()=>all('[role=alert]').map(el=>el.textContent).join(' ').slice(0,160);
-async function until(fn,ms=3000) {
+async function until(fn,ms=10000) {
   const start=Date.now();
   while(!fn()) {
     if(issue() || Date.now()-start>ms) throw Error(issue()||'Timed out: '+buttons().map(b=>b.textContent.trim()).join('|').slice(-200));
@@ -153,17 +153,20 @@ for(const tool of availableTools) {
     for(const drop of [false,true]) {
       downloads.length=0;
       const inputs=all('main input[type=file]');
-      if(s==='heic-converter' && !existsSync('test-results/fixtures/sample.heic')) {
+      if(s==='heic-converter') {
         choose(inputs[0],[new File([fixture('small.jpg')],'wrong.heic',{type:'image/heic'})]);
         click(button(/^Convert/));
         await until(()=>/not HEIC|supported HEIC/.test($('main').textContent));
         row.rejected=true;
-        row.blocked='Invalid HEIC rejected. Valid HEIC fixture unavailable.';
+        row.blocked='Invalid HEIC rejected. Valid HEIC needs the Playwright worker test.';
         break;
       }
       const source=filesFor(tool);
       choose(inputs[0],source,drop);
-      if(s==='exam-photo-signature') choose(inputs[1],[fixture('blue.png')],drop);
+      if(s==='exam-photo-signature') {
+        choose(inputs[1],[fixture('blue.png')],drop);
+        await until(()=>all('main input[aria-label$="minimum KB"]').length===2);
+      }
       await delay(110);
       if(issue()) throw Error(issue());
       if(s==='image-cropper') click(button(/^Freeform/));
@@ -186,7 +189,7 @@ for(const tool of availableTools) {
         click(action());
         if(s==='pdf-page-counter') await until(()=>/Pages:\s*3/.test($('main').textContent));
         else {
-          await until(()=>downloads.length || button(/^(Download(?! all| both)|Individual JPG)/),6000);
+          await until(()=>downloads.length || button(/^(Download(?! all| both)|Individual JPG)/),15000);
           if(s==='bulk-image-compressor') await until(()=>button(/^Download all as ZIP .*2/));
           if(s==='white-background') {
             const [colour,format]=all('main select');

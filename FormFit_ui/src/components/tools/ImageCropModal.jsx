@@ -48,15 +48,15 @@ export default function ImageCropModal({ imageUrl, onCancel, onApply, initialAsp
       aria-label="Crop Image"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
     >
-      <div className="flex max-h-[95dvh] w-full max-w-2xl flex-col overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
-          <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+      <div className="flex max-h-[95dvh] w-full max-w-2xl flex-col overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-ff-border dark:bg-ff-card">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-ff-border">
+          <h3 className="text-base font-semibold text-slate-900 dark:text-ff-heading">
             Crop Selection
           </h3>
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="rounded-lg p-1.5 text-slate-500 dark:text-ff-muted hover:bg-slate-100 dark:hover:bg-ff-hover"
             aria-label="Close crop dialog"
           >
             <X className="h-5 w-5" />
@@ -87,8 +87,8 @@ export default function ImageCropModal({ imageUrl, onCancel, onApply, initialAsp
                 aria-pressed={aspect === preset.value}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
                   aspect === preset.value
-                    ? 'bg-[#2563EB] text-white'
-                    : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
+                    ? 'bg-[#2563EB] text-white dark:bg-ff-button'
+                    : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-ff-border dark:text-ff-heading dark:hover:bg-ff-hover'
                 }`}
               >
                 {preset.label}
@@ -97,7 +97,7 @@ export default function ImageCropModal({ imageUrl, onCancel, onApply, initialAsp
           </div>}
 
           <div className="flex items-center gap-3">
-            <ZoomIn className="h-4 w-4 text-slate-500" />
+            <ZoomIn className="h-4 w-4 text-slate-500 dark:text-ff-muted" />
             <input
               type="range"
               min={1}
@@ -106,7 +106,7 @@ export default function ImageCropModal({ imageUrl, onCancel, onApply, initialAsp
               value={zoom}
               onChange={(e) => setZoom(Number(e.target.value))}
               aria-label="Crop zoom"
-              className="w-full accent-[#2563EB]"
+              className="w-full accent-[#2563EB] dark:accent-ff-accent"
             />
           </div>
 

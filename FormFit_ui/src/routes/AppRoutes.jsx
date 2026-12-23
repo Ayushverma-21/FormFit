@@ -10,8 +10,6 @@ const ImageCropperPage = lazy(() => import('../pages/image-tools/ImageCropperPag
 const ImageTransformPage = lazy(() => import('../pages/image-tools/ImageTransformPage'));
 const FormatConverterPage = lazy(() => import('../pages/image-tools/FormatConverterPage'));
 const ExamToolkitPage = lazy(() => import('../pages/exam-tools/ExamToolkitPage'));
-const AdminLoginPage = lazy(() => import('../pages/admin/AdminLoginPage'));
-const AdminDashboardPage = lazy(() => import('../pages/admin/AdminDashboardPage'));
 const PassportPhotoPage = lazy(() => import('../pages/image-tools/PassportPhotoPage'));
 const PdfToolPage = lazy(() => import('../pages/pdf-tools/PdfToolPage'));
 const ImageInspectorPage = lazy(() => import('../pages/image-tools/ImageInspectorPage'));
@@ -29,15 +27,15 @@ const ExamPhotoSignaturePage = lazy(() => import('../pages/image-tools/ExamPhoto
 function LoadingFallback() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#2563EB] border-t-transparent" />
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#2563EB] border-t-transparent dark:border-ff-focus" />
     </div>
   );
 }
 
 const NotFoundPage = () => (
   <div className="mx-auto max-w-xl px-4 py-20 text-center">
-    <h1 className="text-4xl font-bold text-slate-900 dark:text-white">404</h1>
-    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+    <h1 className="text-4xl font-bold text-slate-900 dark:text-ff-heading">404</h1>
+    <p className="mt-2 text-sm text-slate-600 dark:text-ff-muted">
       The requested page could not be found.
     </p>
   </div>
@@ -246,8 +244,6 @@ export default function AppRoutes() {
         </Route>
 
         {/* Admin Routes */}
-        <Route path="/admin/login" element={<AdminLoginPage />} />
-        <Route path="/admin" element={<AdminDashboardPage />} />
       </Routes>
     </Suspense>
   );

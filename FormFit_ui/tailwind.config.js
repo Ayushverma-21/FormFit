@@ -1,4 +1,7 @@
 /** @type {import('tailwindcss').Config} */
+// Semantic colors resolve through the palette variables in src/index.css.
+const token = name => `rgb(var(--ff-${name}-rgb) / <alpha-value>)`;
+
 export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
@@ -12,7 +15,7 @@ export default {
         },
         surface: {
           light: '#F8F9FF',
-          dark: '#0F172A',
+          dark: '#0D1117',
         },
         pastel: {
           lavender: '#EDE9FE',
@@ -23,6 +26,38 @@ export default {
         },
         success: '#16A34A',
         danger: '#DC2626',
+        ff: {
+          bg: token('bg'),
+          nav: token('nav'),
+          card: token('card'),
+          input: token('input'),
+          hover: token('hover'),
+          border: token('border'),
+          'border-hover': token('border-hover'),
+          heading: token('heading'),
+          muted: token('muted'),
+          link: token('link'),
+          primary: token('primary'),
+          'primary-hover': token('primary-hover'),
+          accent: token('accent'),
+          focus: token('focus'),
+          button: token('button'),
+          'button-hover': token('button-hover'),
+          success: token('success'),
+          'success-bg': token('success-bg'),
+          'success-border': token('success-border'),
+          error: token('error'),
+          'error-bg': token('error-bg'),
+          'error-border': token('error-border'),
+          warning: token('warning'),
+          'warning-bg': token('warning-bg'),
+          'warning-border': token('warning-border'),
+          info: token('info'),
+          'info-bg': token('info-bg'),
+          'info-border': token('info-border'),
+          'accent-bg': token('accent-bg'),
+          'accent-border': token('accent-border'),
+        },
       },
       fontFamily: {
         sans: [

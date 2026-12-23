@@ -30,8 +30,38 @@ for (const width of widths) {
   assert.equal(header.querySelectorAll('[aria-controls=tool-finder]').length,1);
   assert.equal(header.querySelectorAll('a[href^="/contact"]').length,0);
   assert.equal(header.querySelectorAll('#desktop-navigation button').length,3);
-  for (const select of ['#language','#theme']) {
-    assert.equal(utility(select, 'width', width), '100%', select + ' at ' + width);
-  }
+  assert.equal(header.querySelector('#language').getAttribute('role'), 'combobox');
+  assert.ok(header.querySelector('#language').classList.contains('ff-nav-icon'));
+  assert.equal(utility('#theme', 'width', width), '100%', '#theme at ' + width);
 }
+let routeHighlight = false;
+css.walkRules(rule => {
+  const selector = rule.selector || '';
+  if (!selector.includes('.ff-nav-link')) return;
+  assert.doesNotMatch(selector, /data-panel-open|data-section-open/, 'open menus cannot override route styling');
+  if (!selector.includes('.ff-nav-primary') || !selector.includes('data-active')) return;
+  assert.ok(selector.includes('aria-current'), 'links and category buttons share the route style');
+  rule.walkDecls('box-shadow', decl => {
+    assert.doesNotMatch(selector.split('.ff-nav-icon')[0], /aria-expanded|:hover/, 'only the active route gets the primary highlight');
+    routeHighlight = decl.value.includes('--ff-nav-indicator');
+  });
+});
+assert.ok(routeHighlight, 'compiled CSS highlights the current page or category');
+let navHoverRules = 0;
+css.walkRules(rule => {
+  const selector = rule.selector || '';
+  if (!selector.includes(':hover') || !/\.ff-nav-(?:link|icon)\b/.test(selector)) return;
+  const media = [];
+  for (let parent = rule.parent; parent; parent = parent.parent) {
+    if (parent.name === 'media') media.push(parent.params.replace(/\s+/g, ' '));
+  }
+  assert.ok(media.some(params => /hover:\s*hover/.test(params) && /pointer:\s*fine/.test(params)),
+    'navbar hover only applies to fine hover-capable pointers: ' + selector);
+  if (selector.includes('.ff-nav-primary:hover')) {
+    assert.ok(selector.includes(':not(') && selector.includes('[aria-current=page]') && selector.includes('[data-active=true]'),
+      'selected primary route is excluded from hover: ' + selector);
+  }
+  navHoverRules += 1;
+});
+assert.ok(navHoverRules >= 3, 'compiled CSS includes guarded navbar hover rules');
 console.log('Navbar utility checks passed at ' + widths.length + ' widths');

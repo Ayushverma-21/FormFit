@@ -9,8 +9,7 @@ const mocks = vi.hoisted(() => ({
   getExamCategories: vi.fn(), getExams: vi.fn(), getExamNotifications: vi.fn(),
   getNotificationRequirements: vi.fn(), compress: vi.fn(), load: vi.fn(),
 }));
-vi.mock('../src/services/api', () => ({ publicApi: mocks }));
-vi.mock('../src/hooks/useTrackToolUsage', () => ({ default: () => () => {} }));
+vi.mock('../src/data/examDirectory', () => ({ examDirectory: mocks }));
 vi.mock('../src/components/tools/ToolPageLayout', () => ({ default: ({ children }) => <main>{children}</main> }));
 vi.mock('../src/components/common/FileDropzone', () => ({ default: ({ onFilesSelected }) => <button onClick={() => onFilesSelected(new File(['fixture'], 'photo.png'))}>Load fixture</button> }));
 vi.mock('../src/utils/compressionUtils', () => ({ compressToTargetRange: mocks.compress }));

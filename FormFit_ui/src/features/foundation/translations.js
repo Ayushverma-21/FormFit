@@ -109,7 +109,6 @@ export const foundationTranslations = {
     allArticles: 'All articles', viewAllFaqs: 'View all FAQs',
     about: 'About FormFit', privacy: 'Privacy', back: 'Back to all tools', notFound: 'Page not found',
     soonBody: 'This tool is not ready yet. Upload and download controls will be added only after it has been built and tested.',
-    apiTitle: 'Service connection', checking: 'Checking API and database…', connected: 'API and database connected', degraded: 'API reachable; database unavailable', offline: 'API unavailable. Browser tools still work normally.', retry: 'Check connection',
   },
   hi: {
     ...homeTranslations.hi,
@@ -218,6 +217,5 @@ export const foundationTranslations = {
     allArticles: 'सभी लेख', viewAllFaqs: 'सभी सामान्य प्रश्न देखें',
     about: 'FormFit के बारे में', privacy: 'गोपनीयता', back: 'सभी टूल्स पर लौटें', notFound: 'पेज नहीं मिला',
     soonBody: 'यह टूल अभी तैयार नहीं है। निर्माण और परीक्षण पूरा होने के बाद ही अपलोड और डाउनलोड बटन दिखेंगे।',
-    apiTitle: 'सेवा कनेक्शन', checking: 'API और डेटाबेस की जाँच जारी है…', connected: 'API और डेटाबेस जुड़े हैं', degraded: 'API उपलब्ध है; डेटाबेस उपलब्ध नहीं', offline: 'API उपलब्ध नहीं है। ब्राउज़र टूल सामान्य रूप से काम कर रहे हैं।', retry: 'कनेक्शन जाँचें',
   },
 };

@@ -1,20 +1,35 @@
-# White Background and PDF regression cases
+# Standalone verification
 
-All fixtures are synthetic. Regenerate them using the commands in README.md. Do not use private photographs for these checks.
+Use Node 22 in FormFit_ui. Python is only an independent QA decoder and synthetic fixture generator. Use a separate QA environment for Pillow, PyMuPDF and pillow-heif. No database setup is needed.
 
-| Case | Input and action | Expected result |
-| --- | --- | --- |
-| BG01 | Open a solid green scene with a subject wearing light and dark clothing | Background alpha is zero. Face, eyes, hair, both clothing regions and an enclosed green detail are preserved. |
-| BG02 | Use two silhouettes, then 32 × 40 and 1600 × 2000 inputs | Keep visible subjects and preserve original dimensions. |
-| BG03 | Use a JPEG, switch white, light blue, blue, red, custom and transparent | Reuse identical foreground bytes. Verify background strips, edge strand and interior samples on decoded exports. |
-| BG04 | Choose transparency with JPEG selected | Output is PNG. Existing transparent artwork keeps its visible stroke and alpha. |
-| BG05 | Use a striped scene, then erase and restore | Without the optional model, report ambiguity and withhold automatic output. Manual mask must have both clear and visible pixels. |
-| BG06 | Disguised PNG, empty image, damaged JPEG, text, aborted operation | Reject or cancel. No new successful export. |
-| BG07 | Run foreground separation through a worker with a transferred array | Original buffer detaches. Returned matte contains a removed corner. Reject empty model masks. |
-| BG08 | Send the prepared image through resize, exam limits, Exact KB, converter, cropped passport sheet and image PDF | Respect size limits, ratio, sheet layout and both PDF pages. |
-| BG09 | Exercise picker then reset then drop. Change each control and capture download | Export bytes match preview. Reset clears output. |
-| BG10 | Native desktop and mobile contexts for Chromium, Firefox and WebKit | Worker loads locally. Check preview bytes and actual download pixels, reset and errors. |
-| BG11 | Locally staged portrait model and representative consented indoor and outdoor photos | Check hair, face, light and dark clothing, multiple subjects, timing and peak memory. Reject failed masks. Pending actual assets and browser. |
-| PDF01 | Single JPEG, duplicate portraits, mixed PNG and JPG, EXIF 6, spaces and Unicode | Correct page count, image orientation and filename. |
-| PDF02 | A4, A5, Letter, original, portrait, landscape, auto, scale, margins | Check page geometry, placement, aspect ratio and rendered colors with PyMuPDF. |
-| REG01 | Exercise each available registry route with both input methods and invalid data | Verify results, downloads where applicable, reset and input errors. Track missing HEIC fixture separately. |
+```powershell
+npm.cmd ci
+npm.cmd ci --prefix e2e --ignore-scripts
+python -m pip install "Pillow>=11.3,<13" "PyMuPDF>=1.25,<2" pillow-heif
+python tests/fixtures.py
+npm.cmd run lint
+npm.cmd run test:coverage
+npm.cmd run test:engine
+npm.cmd run test:media
+node tests/background.node.mjs
+node tests/pdfLayout.node.mjs
+npm.cmd run test:outputs
+npm.cmd run build
+node tests/release.node.mjs
+node tests/static.node.mjs
+node tests/cards.node.mjs
+node tests/navbar.node.mjs
+node tests/footer.node.mjs
+node e2e/node_modules/playwright-core/cli.js install chromium firefox webkit
+node e2e/navbar.mjs
+node e2e/navbar-controls.mjs firefox chromium
+node e2e/navbar-states.mjs
+node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Run npm.cmd run test:e2e from another terminal. QA_CHROME=1 selects installed Chrome. Unset QA_FOCUS for the full matrix. test-results contains synthetic files, decoded output measurements and browser logs. Do not publish that directory.
+
+1. With only static hosting, check a direct guide link, refresh, internal links, history, active Home, repeated menu selection, search, theme, Hindi, footer, cookie rejection, settings, expiry and withdrawal. Fail any obsolete API call or unexpected external request.
+2. For each available route, select and drop valid files, change options, process, compare preview and actual downloads, reset, repeat, then try invalid files. Check images by MIME, dimensions and bytes. Compare PDF page count, rendered content, rotation, order and layout. Check archive entries and CRC. Verify counter and picker text directly. Use a browser for HEIC.
+3. Test 320–1920 px, keyboard focus, reduced motion, and real low-memory devices separately. Check the homepage network waterfall for early decoder and model loads.
+4. With FORMFIT_PORT set to 4310, run docker compose config and docker compose up -d --build from the repository root. Run node tests/docker.node.mjs from FormFit_ui. Set QA_DOCKER=1 and QA_FOCUS=^render- to exercise the PDF.js worker against Nginx with npm.cmd run test:e2e. Test /, /jpg-to-pdf, an article, a retained alias, an asset, a missing asset and security headers. Validate Vercel metadata with the intended public HTTPS origin before release.

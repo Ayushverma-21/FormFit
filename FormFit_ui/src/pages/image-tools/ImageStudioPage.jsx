@@ -144,7 +144,7 @@ export default function ImageStudioPage({ slug }) {
         <button className="ff-btn-secondary" type="button" onClick={() => select([])}>{busy ? text('Cancel', 'रद्द करें') : text('Clear files', 'फ़ाइलें हटाएँ')}</button>
       </div>}
       {busy && <p role="status">{text('Processing on your device…', 'आपके डिवाइस पर प्रोसेस हो रहा है…')}</p>}
-      {error && <p role="alert" className="break-words text-red-700 dark:text-red-300">{error}</p>}
+      {error && <p role="alert" className="break-words text-red-700 dark:text-ff-error">{error}</p>}
       {results.length > 0 && <section className="ff-card space-y-4 p-5">
         <h2 className="font-semibold" role="status">{text('Preview', 'प्रीव्यू')} · {results.length}</h2>
         {results.length > 1 && <label className="block text-sm font-medium">

@@ -1,0 +1,48 @@
+// The router and navigation must resolve retained URLs to the same tool.
+export const toolAliases = {
+  '/pdf-merger': 'merge-pdf',
+  '/merge_pdf': 'merge-pdf',
+  '/pdf-splitter': 'split-pdf',
+  '/split_pdf': 'split-pdf',
+  '/compress-pdf': 'pdf-compressor',
+  '/compress_pdf': 'pdf-compressor',
+  '/jpg_to_pdf': 'jpg-to-pdf',
+  '/images-to-pdf': 'jpg-to-pdf',
+  '/multiple-images-to-pdf': 'jpg-to-pdf',
+  '/pdf_to_jpg': 'pdf-to-jpg',
+  '/pdf-to-image': 'pdf-to-jpg',
+  '/remove-pages': 'remove-pdf-pages',
+  '/rotate_pdf': 'rotate-pdf',
+  '/pdf-page-rotator': 'rotate-pdf',
+  '/pdf-page-reordering': 'organize-pdf',
+  '/pdf-page-reorder': 'organize-pdf',
+  '/pdf-page-extractor': 'extract-pdf-pages',
+  '/add_pdf_page_number': 'add-page-numbers',
+  '/pdf_add_watermark': 'pdf-watermark',
+  '/docx-to-pdf': 'word-to-pdf',
+  '/pdf-to-docx': 'pdf-to-word',
+  '/image-tools/compressor': 'image-compressor',
+  '/image-tools/compress-to-kb': 'compress-image-to-kb',
+  '/image-tools/bulk-compressor': 'bulk-image-compressor',
+  '/image-tools/resizer': 'photo-resizer',
+  '/image-tools/cropper': 'image-cropper',
+  '/image-tools/social-resizer': 'social-media-image-resizer',
+  '/image-tools/passport-photo': 'passport-photo-maker',
+  '/image-tools/signature-resizer': 'signature-resizer',
+  '/image-tools/exam-photo-signature': 'exam-photo-signature',
+  '/image-tools/passport-print-sheet': 'passport-photo-print-sheet',
+  '/image-tools/jpg-to-png': 'jpg-to-png',
+  '/image-tools/png-to-jpg': 'png-to-jpg',
+  '/image-tools/webp-to-jpg': 'webp-to-jpg',
+  '/image-tools/jpg-to-webp': 'jpg-to-webp',
+  '/image-tools/converter': 'universal-image-converter',
+  '/image-tools/heic-converter': 'heic-converter',
+  '/image-tools/watermark': 'image-watermark',
+  '/image-tools/photo-adjuster': 'photo-adjuster',
+  '/image-tools/rotate-flip': 'rotate-and-flip-image',
+};
+
+export function canonicalPath(pathname) {
+  const path = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  return toolAliases[path] ? '/' + toolAliases[path] : path;
+}

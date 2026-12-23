@@ -4,7 +4,6 @@ import { Download, FileArchive, RotateCcw } from '../../components/common/icons'
 import FileDropzone from '../../components/common/FileDropzone';
 import ToolPageLayout from '../../components/tools/ToolPageLayout';
 import useTaskGuard from '../../hooks/useTaskGuard';
-import useTrackToolUsage from '../../hooks/useTrackToolUsage';
 import { addToast } from '../../store/uiSlice';
 import { convertImageFile } from '../../utils/batchImageUtils';
 import { canvasToBlob, downloadBlob, formatBytes } from '../../utils/imageUtils';
@@ -16,7 +15,6 @@ const ACCEPT = 'image/jpeg,image/png,image/webp,image/avif,image/gif,.heic,.heif
 export default function UniversalConverterPage() {
   const dispatch = useDispatch();
   const task = useTaskGuard();
-  const trackUsage = useTrackToolUsage('universal-image-converter');
   const [items, setItems] = useState([]);
   const [format, setFormat] = useState('image/jpeg');
   const [quality, setQuality] = useState(88);
@@ -80,7 +78,6 @@ export default function UniversalConverterPage() {
     }
     if (task.current(token)) {
       setBusy(false);
-      trackUsage(succeeded === queue.length && succeeded > 0);
     }
   };
 
@@ -123,7 +120,7 @@ export default function UniversalConverterPage() {
         {items.length > 0 && (
           <fieldset onChange={clearOutputs} disabled={busy || zipping} className="ff-card min-w-0 space-y-4 p-5">
             <div className="grid gap-4 sm:grid-cols-3">
-              <label className="text-sm text-slate-600 dark:text-slate-300">Output format
+              <label className="text-sm text-slate-600 dark:text-ff-heading">Output format
                 <select aria-label="Output format" className="ff-input mt-1" value={format} onChange={(e) => setFormat(e.target.value)}>
                   <option value="image/jpeg">JPG</option>
                   <option value="image/png">PNG</option>
@@ -131,15 +128,15 @@ export default function UniversalConverterPage() {
                   {canEncodeAvif && <option value="image/avif">AVIF</option>}
                 </select>
               </label>
-              <label className="text-sm text-slate-600 dark:text-slate-300">Quality ({quality}%)
+              <label className="text-sm text-slate-600 dark:text-ff-heading">Quality ({quality}%)
                 <input aria-label="Output quality" type="range" min="10" max="100" value={quality}
-                  onChange={(e) => setQuality(Number(e.target.value))} className="mt-2 w-full accent-[#2563EB]" disabled={format === 'image/png'} />
-                {format === 'image/png' && <span className="block text-xs text-slate-500">Lossless; quality is ignored.</span>}
+                  onChange={(e) => setQuality(Number(e.target.value))} className="mt-2 w-full accent-[#2563EB] dark:accent-ff-accent" disabled={format === 'image/png'} />
+                {format === 'image/png' && <span className="block text-xs text-slate-500 dark:text-ff-muted">Lossless; quality is ignored.</span>}
               </label>
               {format === 'image/jpeg' && (
-                <label className="text-sm text-slate-600 dark:text-slate-300">Transparent-area background
+                <label className="text-sm text-slate-600 dark:text-ff-heading">Transparent-area background
                   <input aria-label="Background color" type="color" value={backgroundColor}
-                    onChange={(e) => setBackgroundColor(e.target.value)} className="mt-1 block h-9 w-16 cursor-pointer rounded border border-slate-300" />
+                    onChange={(e) => setBackgroundColor(e.target.value)} className="mt-1 block h-9 w-16 cursor-pointer rounded border border-slate-300 dark:border-ff-border" />
                 </label>
               )}
             </div>
@@ -164,8 +161,8 @@ export default function UniversalConverterPage() {
           <ul className="space-y-2">
             {items.map((item) => (
               <li key={item.id} className="ff-card flex flex-wrap items-center gap-3 p-3 text-sm">
-                <span className="min-w-0 flex-1 truncate font-medium text-slate-900 dark:text-white">{item.file.name}</span>
-                <span className="text-xs text-slate-500">
+                <span className="min-w-0 flex-1 truncate font-medium text-slate-900 dark:text-ff-heading">{item.file.name}</span>
+                <span className="text-xs text-slate-500 dark:text-ff-muted">
                   {item.status === 'done' && `${formatBytes(item.result.sourceBytes)} → ${formatBytes(item.result.blob.size)} · ${item.result.width}×${item.result.height} px`}
                   {item.status === 'processing' && 'Converting…'}
                   {item.status === 'queued' && 'Queued'}
@@ -177,7 +174,7 @@ export default function UniversalConverterPage() {
                     <Download className="h-3.5 w-3.5" /> Download
                   </button>
                 )}
-                {item.status === 'failed' && <span role="alert" className="w-full text-xs text-red-600 dark:text-red-400">{item.error}</span>}
+                {item.status === 'failed' && <span role="alert" className="w-full text-xs text-red-600 dark:text-ff-error">{item.error}</span>}
               </li>
             ))}
           </ul>

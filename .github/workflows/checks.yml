@@ -22,15 +22,31 @@ jobs:
       - run: python -m pip install "Pillow>=11.3,<13" "PyMuPDF>=1.25,<2" pillow-heif
       - run: python tests/fixtures.py
       - run: npm run lint
-      - run: npm run build
-      - run: node tests/release.node.mjs && node tests/cards.node.mjs
       - run: npm test
       - run: npm run test:review
       - run: npm run test:engine
       - run: npm run test:media
+      - run: node tests/background.node.mjs && node tests/pdfLayout.node.mjs
+      - run: npm run test:outputs
       - run: npm run test:coverage
-      - run: npm install --prefix e2e --ignore-scripts
+      - run: npm run build
+        env:
+          VITE_SITE_URL: https://formfit.example
+      - run: node tests/release.node.mjs && node tests/cards.node.mjs && node tests/static.node.mjs && node tests/navbar.node.mjs
+      - name: Verify standalone Nginx and module delivery
+        env:
+          FORMFIT_PORT: '4310'
+        run: |
+          docker compose -f ../docker-compose.yml up --build -d --wait
+          trap 'docker compose -f ../docker-compose.yml down' EXIT
+          node tests/docker.node.mjs
+          worker=$(docker compose -f ../docker-compose.yml exec -T formfit-ui sh -c 'basename /usr/share/nginx/html/assets/pdf.worker*.mjs')
+          curl -fsSI "http://127.0.0.1:4310/assets/$worker" | grep -i 'Content-Type: application/javascript'
+      - run: npm ci --ignore-scripts
+        working-directory: FormFit_ui/e2e
       - run: node e2e/node_modules/playwright-core/cli.js install --with-deps chromium firefox webkit
+      - run: node e2e/language-selector.mjs
+      - run: node e2e/navbar.mjs && node e2e/navbar-controls.mjs firefox chromium && node e2e/navbar-states.mjs
       - name: Run isolated browser audit
         timeout-minutes: 35
         run: |
@@ -50,50 +66,3 @@ jobs:
             FormFit_ui/test-results/e2e/
             FormFit_ui/test-results/preview.log
             FormFit_ui/coverage/
-  backend:
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_USER: formfit_test
-          POSTGRES_PASSWORD: ci-ephemeral-only
-          POSTGRES_DB: formfit_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U formfit_test -d formfit_test"
-          --health-interval 5s --health-timeout 5s --health-retries 12
-    defaults:
-      run:
-        working-directory: FormFit_api
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-          cache-dependency-path: FormFit_api/requirements.txt
-      - run: pip install -r requirements.txt
-      - run: pip install pytest-cov ruff pip-audit
-      - run: python -m pip check
-      - run: ruff check --select E9,F63,F7,F82 app scripts tests
-      - run: python -m alembic upgrade head
-        env:
-          DATABASE_URL: postgresql+psycopg://formfit_test:ci-ephemeral-only@localhost:5432/formfit_test
-          APP_ENV: test
-      - run: python -m alembic check
-        env:
-          DATABASE_URL: postgresql+psycopg://formfit_test:ci-ephemeral-only@localhost:5432/formfit_test
-          APP_ENV: test
-      - run: python -m pytest -q --junitxml=unit.xml
-      - run: python -m pytest -q --cov=app --cov-report=term-missing --cov-report=xml --junitxml=postgres.xml
-        env:
-          FORMFIT_TEST_DATABASE_URL: postgresql+psycopg://formfit_test:ci-ephemeral-only@localhost:5432/formfit_test
-      - run: pip-audit -r requirements.txt
-        if: always()
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: backend-qa
-          path: FormFit_api/*.xml

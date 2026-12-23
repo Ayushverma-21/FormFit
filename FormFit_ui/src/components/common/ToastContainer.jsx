@@ -10,9 +10,9 @@ const ICONS = {
 };
 
 const STYLES = {
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/90 dark:text-emerald-100',
-  error: 'border-red-200 bg-red-50 text-red-900 dark:border-red-800 dark:bg-red-950/90 dark:text-red-100',
-  info: 'border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-800 dark:bg-blue-950/90 dark:text-blue-100',
+  success: 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-ff-success-border dark:bg-ff-success-bg dark:text-ff-success',
+  error: 'border-red-200 bg-red-50 text-red-900 dark:border-ff-error-border dark:bg-ff-error-bg dark:text-ff-error',
+  info: 'border-blue-200 bg-blue-50 text-blue-900 dark:border-ff-info-border dark:bg-ff-info-bg dark:text-ff-link',
 };
 
 function ToastItem({ toast, onDismiss }) {

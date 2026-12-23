@@ -4,7 +4,6 @@ import { AlertTriangle, CheckCircle2, Download, FileArchive } from '../../compon
 import FileDropzone from '../../components/common/FileDropzone';
 import ToolPageLayout from '../../components/tools/ToolPageLayout';
 import useTaskGuard from '../../hooks/useTaskGuard';
-import useTrackToolUsage from '../../hooks/useTrackToolUsage';
 import { addToast } from '../../store/uiSlice';
 import { compressToTargetRange } from '../../utils/compressionUtils';
 import { detectSignatureBoundingBox, downloadBlob, extensionForMime, formatBytes, loadImageFromFile } from '../../utils/imageUtils';
@@ -44,21 +43,21 @@ function Panel({ stepLabel, heading, hint, loaded, onFile, settings, onSetting, 
   return (
     <section className="ff-card min-w-0 space-y-4 p-5" aria-label={heading}>
       <div>
-        <p className="text-xs font-bold uppercase tracking-wide text-blue-700 dark:text-blue-300">{stepLabel}</p>
-        <h2 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">{heading}</h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{hint}</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-blue-700 dark:text-ff-link">{stepLabel}</p>
+        <h2 className="mt-1 text-lg font-bold text-slate-900 dark:text-ff-heading">{heading}</h2>
+        <p className="mt-1 text-sm text-slate-600 dark:text-ff-heading">{hint}</p>
       </div>
       {!loaded ? (
         <FileDropzone accept={ACCEPT} onFilesSelected={onFile}
           title={`Upload ${heading.toLowerCase()}`} hint="Focus this area to paste an image (Ctrl+V)." />
       ) : (
         <>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            <span className="font-semibold text-slate-900 dark:text-white">{loaded.name}</span>
-            <span className="ml-2 text-xs text-slate-600 dark:text-slate-300">{loaded.width}×{loaded.height} px · {formatBytes(loaded.sizeBytes)}</span>
+          <p className="text-sm text-slate-600 dark:text-ff-heading">
+            <span className="font-semibold text-slate-900 dark:text-ff-heading">{loaded.name}</span>
+            <span className="ml-2 text-xs text-slate-600 dark:text-ff-heading">{loaded.width}×{loaded.height} px · {formatBytes(loaded.sizeBytes)}</span>
           </p>
           {ratioMismatch && (
-            <p className="flex items-start gap-2 text-xs text-amber-600 dark:text-amber-400" role="status">
+            <p className="flex items-start gap-2 text-xs text-amber-600 dark:text-ff-warning" role="status">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>Source aspect ratio differs from {targetW}×{targetH} px. The export will be fitted to the exact size and may stretch — crop to the target ratio first for a clean result.</span>
             </p>
@@ -66,24 +65,24 @@ function Panel({ stepLabel, heading, hint, loaded, onFile, settings, onSetting, 
         </>
       )}
       <div className="grid grid-cols-2 gap-3">
-        <label className="text-xs text-slate-600 dark:text-slate-300">Width (px)
+        <label className="text-xs text-slate-600 dark:text-ff-heading">Width (px)
           <input aria-label={`${heading} width`} className="ff-input mt-1" type="number" min="1" value={settings.width}
             onChange={(e) => onSetting('width', e.target.value)} />
         </label>
-        <label className="text-xs text-slate-600 dark:text-slate-300">Height (px)
+        <label className="text-xs text-slate-600 dark:text-ff-heading">Height (px)
           <input aria-label={`${heading} height`} className="ff-input mt-1" type="number" min="1" value={settings.height}
             onChange={(e) => onSetting('height', e.target.value)} />
         </label>
-        <label className="text-xs text-slate-600 dark:text-slate-300">Min KB (optional)
+        <label className="text-xs text-slate-600 dark:text-ff-heading">Min KB (optional)
           <input aria-label={`${heading} minimum KB`} className="ff-input mt-1" type="number" min="0" value={settings.minKb}
             onChange={(e) => onSetting('minKb', e.target.value)} placeholder="No minimum" />
         </label>
-        <label className="text-xs text-slate-600 dark:text-slate-300">Max KB (optional)
+        <label className="text-xs text-slate-600 dark:text-ff-heading">Max KB (optional)
           <input aria-label={`${heading} maximum KB`} className="ff-input mt-1" type="number" min="1" value={settings.maxKb}
             onChange={(e) => onSetting('maxKb', e.target.value)} placeholder="No maximum" />
         </label>
       </div>
-      <label className="text-xs text-slate-600 dark:text-slate-300">Output format
+      <label className="text-xs text-slate-600 dark:text-ff-heading">Output format
         <select aria-label={`${heading} format`} className="ff-input mt-1" value={settings.format}
           onChange={(e) => onSetting('format', e.target.value)}>
           <option value="image/jpeg">JPG</option>
@@ -92,7 +91,7 @@ function Panel({ stepLabel, heading, hint, loaded, onFile, settings, onSetting, 
         </select>
       </label>
       {trimLabel && (
-        <label className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
+        <label className="flex items-start gap-2 text-sm text-slate-600 dark:text-ff-heading">
           <input type="checkbox" className="mt-0.5" checked={settings.trim}
             onChange={(e) => onSetting('trim', e.target.checked)} />
           <span>{trimLabel}</span>
@@ -107,7 +106,6 @@ export default function ExamPhotoSignaturePage() {
   const dispatch = useDispatch();
   const task = useTaskGuard();
   const processing = useRef(false);
-  const trackUsage = useTrackToolUsage('exam-photo-signature');
   const [busy, setBusy] = useState(false);
   const [results, setResults] = useState({ photo: null, signature: null });
   const invalidate = () => {
@@ -173,9 +171,7 @@ export default function ExamPhotoSignaturePage() {
       const failures = [photoResult, signResult].filter((r) => r && !r.achievable);
       if (failures.length) {
         dispatch(addToast({ type: 'error', message: failures.map((f) => f.reason).join(' ') }));
-        trackUsage(false);
       } else {
-        trackUsage(true);
         dispatch(addToast({ type: 'success', message: 'Output checked against your entered sizes.' }));
       }
     } catch (err) {
@@ -201,11 +197,11 @@ export default function ExamPhotoSignaturePage() {
   };
 
   const resultBlock = (result, label) => result && (
-    <div className="rounded-lg border border-slate-200 p-3 text-sm dark:border-slate-700" role="status">
+    <div className="rounded-lg border border-slate-200 p-3 text-sm dark:border-ff-border" role="status">
       {result.achievable ? (
         <>
-          <p className="flex items-center gap-1.5 font-semibold text-[#16A34A]"><CheckCircle2 className="h-4 w-4" /> {label} verified</p>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{result.width}×{result.height} px · {formatBytes(result.blob.size)}</p>
+          <p className="flex items-center gap-1.5 font-semibold text-[#16A34A] dark:text-ff-success"><CheckCircle2 className="h-4 w-4" /> {label} verified</p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-ff-heading">{result.width}×{result.height} px · {formatBytes(result.blob.size)}</p>
           {result.url && <img src={result.url} alt={`${label} result`} className="mt-2 max-h-32 rounded" />}
           <button type="button" className="ff-btn-secondary mt-2 w-full px-3 py-2 text-xs"
             onClick={() => downloadBlob(result.blob, result.name)}>
@@ -213,7 +209,7 @@ export default function ExamPhotoSignaturePage() {
           </button>
         </>
       ) : (
-        <p className="text-xs text-red-600 dark:text-red-400">{label}: {result.reason}</p>
+        <p className="text-xs text-red-600 dark:text-ff-error">{label}: {result.reason}</p>
       )}
     </div>
   );

@@ -56,7 +56,7 @@ export default function ImageColorPicker({ file, text }) {
       <span className="h-12 w-12 rounded-xl border" style={{ backgroundColor: point.hex }} />
       {[point.hex, point.rgb].map(value => <div key={value}>
         <code className="select-text">{value}</code>
-        <button type="button" className="ml-2 text-blue-700 dark:text-blue-300" onClick={() => copy(value)}>{text('Copy', 'कॉपी')}</button>
+        <button type="button" className="ml-2 text-blue-700 dark:text-ff-link" onClick={() => copy(value)}>{text('Copy', 'कॉपी')}</button>
       </div>)}
       <span>({point.x}, {point.y}) · {text('Opacity', 'अपारदर्शिता')} {point.opacity}%</span>
       <label className="flex items-center gap-2">{text('Compare RGB against', 'RGB की तुलना करें')}

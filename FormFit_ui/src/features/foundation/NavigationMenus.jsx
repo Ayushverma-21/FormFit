@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { categories, groupedTools, groups, toolName, availableTools } from './catalog';
-import { LanguageSelector } from './Preferences';
+import { categories, groupedTools, groups, toolName, registry } from './catalog';
+import { canonicalPath } from './toolRoutes';
+import LanguageSelector from './LanguageSelector';
 
-function NavigationDropdown({ category, mobile, open, toggle, active }) {
+function NavigationDropdown({ category, mobile, open, toggle, active, currentPath }) {
   const { t, i18n } = useTranslation('foundation');
   const id = (mobile ? 'drawer-' : 'nav-') + category;
   function move(e) {
@@ -18,19 +19,20 @@ function NavigationDropdown({ category, mobile, open, toggle, active }) {
     requestAnimationFrame(() => links[next % links.length]?.focus());
   }
   return <div onKeyDown={move}>
-    <button className="ff-nav-link w-full justify-between whitespace-nowrap" data-trigger={!mobile || undefined}
-      data-active={active} aria-expanded={open} aria-controls={id} onClick={() => toggle(category)}>
+    <button type="button" className="ff-nav-link ff-nav-primary w-full justify-between whitespace-nowrap" data-trigger={!mobile || undefined}
+      data-active={active} aria-current={active ? 'location' : undefined} aria-expanded={open} aria-controls={id} onClick={() => toggle(category)}>
       {t(category)}<ChevronDown size={14} className={open ? 'rotate-180' : ''} />
     </button>
     <div id={id} className={mobile ? 'pl-3' : 'ff-popover ff-dropdown'} hidden={!open}>
-      <NavLink className="ff-nav-link text-indigo-600 dark:text-indigo-300" to={'/' + category + '-tools'}>{t(category)} <ArrowRight size={15} /></NavLink>
+      <Link className="ff-nav-link text-indigo-600 dark:text-ff-accent" to={'/' + category + '-tools'}>{t(category)} <ArrowRight size={15} /></Link>
       <div className={!mobile && category !== 'exam' ? 'grid grid-cols-2 gap-x-4' : ''}>
         {groupedTools(category,true).map(({ key, tools }) => <section key={key}>
-          <h3 className="px-3 pb-1 pt-3 text-xs font-bold text-indigo-700 dark:text-indigo-300">{groups[key][Number(i18n.resolvedLanguage === 'hi')]}</h3>
-          {tools.map(tool => <NavLink key={tool.id} className="ff-nav-link" to={tool.route}>{toolName(tool,t)}</NavLink>)}
+          <h3 className="px-3 pb-1 pt-3 text-xs font-bold text-indigo-700 dark:text-ff-accent">{groups[key][Number(i18n.resolvedLanguage === 'hi')]}</h3>
+          {tools.map(tool => <Link key={tool.id} className="ff-nav-link" to={tool.route}
+            aria-current={currentPath === tool.route ? 'page' : undefined}>{toolName(tool,t)}</Link>)}
         </section>)}
       </div>
-      <NavLink className="ff-nav-link mt-2 border-t border-slate-200 dark:border-slate-700" to="/all-tools">{i18n.resolvedLanguage === 'hi' ? 'सभी टूल देखें' : 'View All Tools'} <ArrowRight size={14} /></NavLink>
+      <NavLink className="ff-nav-link mt-2 border-t border-slate-200 dark:border-ff-border" to="/all-tools">{i18n.resolvedLanguage === 'hi' ? 'सभी टूल देखें' : 'View All Tools'} <ArrowRight size={14} /></NavLink>
     </div>
   </div>;
 }
@@ -39,15 +41,19 @@ export default function NavigationMenus({ mobile = false, panel, toggle }) {
   const { t, i18n } = useTranslation('foundation');
   const { pathname } = useLocation();
   const [section, setSection] = useState('');
-  const current = availableTools.find(tool => tool.route === pathname)?.category;
-  const expand = key => setSection(key === section ? '' : key);
+  const path = canonicalPath(pathname);
+  const current = registry.find(tool => tool.route === path)?.category
+    ?? categories.find(category => path === '/' + category + '-tools')
+    ?? (path === '/exam-photo-resizer' ? 'exam' : undefined);
+  const expand = key => setSection(previous => key === previous ? '' : key);
   return <nav id={mobile ? 'mobile-navigation' : 'desktop-navigation'} aria-label={t('menu')}
-    className={mobile ? 'ff-popover ff-drawer lg:!hidden' : 'hidden items-center lg:flex xl:gap-2'}>
-    <NavLink className="ff-nav-link" to="/">{t('home')}</NavLink>
+    data-section-open={mobile && section ? 'true' : undefined}
+    className={mobile ? 'ff-popover ff-drawer lg:!hidden' : 'hidden items-center gap-2 lg:flex'}>
+    <NavLink className="ff-nav-link ff-nav-primary" to="/" end>{t('home')}</NavLink>
     {categories.map(category => <NavigationDropdown key={category} category={category} mobile={mobile}
-      active={current === category || pathname === '/' + category + '-tools'}
+      active={current === category} currentPath={path}
       open={(mobile ? section : panel) === category} toggle={mobile ? expand : toggle} />)}
-    <NavLink className="ff-nav-link" to="/articles">{i18n.resolvedLanguage === 'hi' ? 'गाइड' : 'Guides'}</NavLink>
+    <NavLink className="ff-nav-link ff-nav-primary" to="/articles">{i18n.resolvedLanguage === 'hi' ? 'गाइड' : 'Guides'}</NavLink>
     {mobile && <LanguageSelector mobile />}
   </nav>;
 }

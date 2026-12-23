@@ -17,7 +17,7 @@ import {
 import ToolCard from '../../components/common/ToolCard';
 import AdSlot from '../../components/advertisements/AdSlot';
 import useDocumentHead from '../../hooks/useDocumentHead';
-import { publicApi } from '../../services/api';
+import { examDirectory } from '../../data/examDirectory';
 import { ALL_TOOLS, POPULAR_TOOLS } from '../../utils/toolsCatalog';
 
 const DEFAULT_EXAM_CATEGORIES = [
@@ -64,7 +64,7 @@ export default function HomePage() {
 
   useEffect(() => {
     let active = true;
-    publicApi
+    examDirectory
       .getExamCategories({ page_size: 12 })
       .then((res) => {
         if (active && res.data?.items?.length) {
@@ -80,11 +80,11 @@ export default function HomePage() {
         // Fallback to static category cards when API is offline
       });
 
-    publicApi
+    examDirectory
       .getExams({ page_size: 4 })
       .then(async (res) => {
         const results = await Promise.allSettled((res.data?.items || []).map(async exam => {
-          const response = await publicApi.getExamNotifications(exam.slug);
+          const response = await examDirectory.getExamNotifications(exam.slug);
           return (response.data?.data || []).filter(notification => notification.is_active && notification.verification_status === 'verified' && notification.publication_status === 'published' && notification.last_verified_at).map(notification => ({ ...exam, notification }));
         }));
         if (active) setRecentExams(results.filter(item => item.status === 'fulfilled').flatMap(item => item.value).sort((a, b) => Date.parse(b.notification.last_verified_at) - Date.parse(a.notification.last_verified_at)).slice(0, 4));
@@ -108,23 +108,23 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="border-b border-slate-200 bg-white py-14 dark:border-slate-800 dark:bg-slate-900 sm:py-20">
+      <section className="border-b border-slate-200 bg-white py-14 dark:border-ff-border dark:bg-ff-card sm:py-20">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-[#1E40AF] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-300">
-            <ShieldCheck className="h-4 w-4 text-[#16A34A]" />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-[#1E40AF] dark:border-ff-info-border dark:bg-ff-info-bg dark:text-ff-link">
+            <ShieldCheck className="h-4 w-4 text-[#16A34A] dark:text-ff-success" />
             <span>{t('hero.badge')}</span>
           </div>
 
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-ff-heading sm:text-5xl">
             {t('hero.heading')}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-ff-heading sm:text-lg">
             {t('hero.subheading')}
           </p>
 
           {/* Search Tools Input */}
           <div className="relative mx-auto mt-8 max-w-xl">
-            <Search className="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-slate-400" />
+            <Search className="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-slate-400 dark:text-ff-muted" />
             <input
               type="search"
               value={searchQuery}
@@ -139,23 +139,23 @@ export default function HomePage() {
               className="ff-input h-12 rounded-xl pl-11 pr-4 text-base shadow-sm"
             />
             {searchQuery.trim() && (
-              <div className="absolute left-0 right-0 top-14 z-20 rounded-xl border border-slate-200 bg-white p-2 text-left shadow-xl dark:border-slate-700 dark:bg-slate-800">
+              <div className="absolute left-0 right-0 top-14 z-20 rounded-xl border border-slate-200 bg-white p-2 text-left shadow-xl dark:border-ff-border dark:bg-ff-card">
                 {filteredTools.length ? (
                   filteredTools.map((tool) => (
                     <Link
                       key={tool.slug}
                       to={tool.path}
-                      className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm hover:bg-blue-50 dark:hover:bg-slate-700"
+                      className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm hover:bg-blue-50 dark:hover:bg-ff-hover"
                     >
                       <div>
-                        <p className="font-semibold text-slate-900 dark:text-white">{tool.name}</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">{tool.shortDesc}</p>
+                        <p className="font-semibold text-slate-900 dark:text-ff-heading">{tool.name}</p>
+                        <p className="text-xs text-slate-500 dark:text-ff-muted">{tool.shortDesc}</p>
                       </div>
-                      <ChevronRight className="h-4 w-4 text-slate-400" />
+                      <ChevronRight className="h-4 w-4 text-slate-400 dark:text-ff-muted" />
                     </Link>
                   ))
                 ) : (
-                  <p className="px-3 py-2 text-sm text-slate-500">{t('common.noToolsFound')}</p>
+                  <p className="px-3 py-2 text-sm text-slate-500 dark:text-ff-muted">{t('common.noToolsFound')}</p>
                 )}
               </div>
             )}
@@ -171,7 +171,7 @@ export default function HomePage() {
             </Link>
             <Link
               to="/all-tools"
-              className="inline-flex items-center gap-1.5 rounded-lg px-4 py-3 text-sm font-semibold text-[#2563EB] hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-lg px-4 py-3 text-sm font-semibold text-[#2563EB] hover:bg-blue-50 dark:text-ff-link dark:hover:bg-ff-hover"
             >
               <span>{t('hero.ctaAllTools')}</span>
               <ChevronRight className="h-4 w-4" />
@@ -179,17 +179,17 @@ export default function HomePage() {
           </div>
 
           {/* Trust Messages */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-400 sm:text-sm">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600 dark:text-ff-muted sm:text-sm">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#16A34A]" />
+              <CheckCircle2 className="h-4 w-4 text-[#16A34A] dark:text-ff-success" />
               {t('hero.trustFree')}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#16A34A]" />
+              <CheckCircle2 className="h-4 w-4 text-[#16A34A] dark:text-ff-success" />
               {t('hero.trustNoReg')}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#16A34A]" />
+              <CheckCircle2 className="h-4 w-4 text-[#16A34A] dark:text-ff-success" />
               {t('hero.trustPrivacy')}
             </span>
           </div>
@@ -205,16 +205,16 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-ff-heading">
               {t('home.popularTitle')}
             </h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-sm text-slate-600 dark:text-ff-muted">
               {t('home.popularSubtitle')}
             </p>
           </div>
           <Link
             to="/all-tools"
-            className="shrink-0 text-sm font-semibold text-[#2563EB] hover:underline dark:text-blue-400"
+            className="shrink-0 text-sm font-semibold text-[#2563EB] hover:underline dark:text-ff-link"
           >
             {t('home.viewAll')} →
           </Link>
@@ -227,19 +227,19 @@ export default function HomePage() {
       </section>
 
       {/* Government Examination Categories */}
-      <section className="border-y border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-900/60">
+      <section className="border-y border-slate-200 bg-white py-12 dark:border-ff-border dark:bg-ff-card/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-ff-heading">
                 {t('home.examCategoriesTitle')}
               </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-1 text-sm text-slate-600 dark:text-ff-muted">
                 {t('home.examCategoriesSubtitle')}
               </p>
             </div>
             <Link to="/exam-tools" className="ff-btn-secondary text-xs sm:text-sm">
-              <GraduationCap className="h-4 w-4 text-[#2563EB]" />
+              <GraduationCap className="h-4 w-4 text-[#2563EB] dark:text-ff-link" />
               <span>Open Exam Preset Toolkit</span>
             </Link>
           </div>
@@ -248,15 +248,15 @@ export default function HomePage() {
               <Link
                 key={cat.slug}
                 to={cat.path || `/exam-tools?category=${cat.slug}`}
-                className="ff-card flex items-start justify-between gap-3 p-5 transition-colors hover:border-[#2563EB]"
+                className="ff-card flex items-start justify-between gap-3 p-5 transition-colors hover:border-[#2563EB] dark:hover:border-ff-accent"
               >
                 <div>
-                  <h3 className="font-semibold text-slate-900 dark:text-white">{cat.name}</h3>
-                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  <h3 className="font-semibold text-slate-900 dark:text-ff-heading">{cat.name}</h3>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-ff-muted">
                     {cat.description}
                   </p>
                 </div>
-                <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate-400" />
+                <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate-400 dark:text-ff-muted" />
               </Link>
             ))}
           </div>
@@ -265,7 +265,7 @@ export default function HomePage() {
 
       {/* How It Works */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <h2 className="text-center text-2xl font-bold text-slate-900 dark:text-white">
+        <h2 className="text-center text-2xl font-bold text-slate-900 dark:text-ff-heading">
           {t('home.howItWorksTitle')}
         </h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -275,11 +275,11 @@ export default function HomePage() {
             { Icon: CheckCircle2, title: t('home.step3Title'), desc: t('home.step3Desc') },
           ].map(({ Icon, title, desc }) => (
             <div key={title} className="ff-card p-6">
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB] dark:bg-blue-950/70">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB] dark:text-ff-link dark:bg-ff-info-bg">
                 <Icon className="h-5 w-5" />
               </div>
-              <h3 className="font-semibold text-slate-900 dark:text-white">{title}</h3>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{desc}</p>
+              <h3 className="font-semibold text-slate-900 dark:text-ff-heading">{title}</h3>
+              <p className="mt-2 text-sm text-slate-600 dark:text-ff-muted">{desc}</p>
             </div>
           ))}
         </div>
@@ -292,7 +292,7 @@ export default function HomePage() {
 
       {/* Why Choose FormFit */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-ff-heading">
           {t('home.whyTitle')}
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -303,9 +303,9 @@ export default function HomePage() {
             { Icon: Sparkles, title: t('home.why4Title'), desc: t('home.why4Desc') },
           ].map(({ Icon, title, desc }) => (
             <div key={title} className="ff-card p-5">
-              <Icon className="mb-3 h-5 w-5 text-[#2563EB]" />
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              <Icon className="mb-3 h-5 w-5 text-[#2563EB] dark:text-ff-link" />
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-ff-heading">{title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-ff-muted">
                 {desc}
               </p>
             </div>
@@ -314,32 +314,32 @@ export default function HomePage() {
       </section>
 
       {/* Recently Verified Exam Requirements */}
-      <section className="border-y border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-900/60">
+      <section className="border-y border-slate-200 bg-white py-12 dark:border-ff-border dark:bg-ff-card/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-ff-heading">
             {t('home.recentVerifiedTitle')}
           </h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-600 dark:text-ff-muted">
             {t('home.recentVerifiedSubtitle')}
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {!recentExams.length && <p className="text-sm text-slate-600 dark:text-slate-300">{t('foundation:verifiedEmpty')}</p>}
+            {!recentExams.length && <p className="text-sm text-slate-600 dark:text-ff-heading">{t('foundation:verifiedEmpty')}</p>}
             {recentExams.map((exam) => (
               <Link
                 key={exam.notification.id}
                 to={`/exam-tools?exam=${exam.slug}`}
-                className="ff-card flex flex-col justify-between p-4 transition-colors hover:border-[#2563EB]"
+                className="ff-card flex flex-col justify-between p-4 transition-colors hover:border-[#2563EB] dark:hover:border-ff-accent"
               >
                 <div>
-                  <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#16A34A] dark:bg-emerald-950/60">
+                  <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#16A34A] dark:text-ff-success dark:bg-ff-success-bg">
                     Exam Preset
                   </span>
-                  <h3 className="mt-2 font-semibold text-slate-900 dark:text-white">{exam.name}</h3>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <h3 className="mt-2 font-semibold text-slate-900 dark:text-ff-heading">{exam.name}</h3>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-ff-muted">
                     {exam.notification.recruitment_cycle} · {exam.notification.last_verified_at.slice(0, 10)}
                   </p>
                 </div>
-                <span className="mt-3 text-xs font-semibold text-[#2563EB]">
+                <span className="mt-3 text-xs font-semibold text-[#2563EB] dark:text-ff-link">
                   Load Requirements →
                 </span>
               </Link>
@@ -350,16 +350,16 @@ export default function HomePage() {
 
       {/* FAQ */}
       <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-        <h2 className="text-center text-2xl font-bold text-slate-900 dark:text-white">
+        <h2 className="text-center text-2xl font-bold text-slate-900 dark:text-ff-heading">
           {t('home.faqTitle')}
         </h2>
         <div className="mt-6 space-y-3">
           {HOME_FAQS.map((item) => (
             <details key={item.q} className="ff-card group p-5">
-              <summary className="cursor-pointer list-none font-semibold text-slate-900 dark:text-white">
+              <summary className="cursor-pointer list-none font-semibold text-slate-900 dark:text-ff-heading">
                 {item.q}
               </summary>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-ff-muted">
                 {item.a}
               </p>
             </details>

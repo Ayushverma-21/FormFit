@@ -1,9 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import axios from 'axios';
 import { setTheme, setLanguage } from '../store/uiSlice';
-import { apiRoot, choices, consentKey, fallback, makeConsent, persistConsent, readConsent } from './consent';
+import { choices, consentKey, fallback, makeConsent, persistConsent, readConsent } from './consent';
 import { applyConsent } from './integrations';
 
 const denied = choices(false);
@@ -11,7 +10,7 @@ export const CookieConsentContext = createContext({ config: fallback, categories
 export const useCookieConsent = () => useContext(CookieConsentContext);
 
 export function CookieConsentProvider({ children }) {
-  const [config, setConfig] = useState(null);
+  const config = fallback;
   const [record, setRecord] = useState(null);
   const [editing, setEditing] = useState(false);
   const [volatile, setVolatile] = useState(false);
@@ -20,36 +19,9 @@ export function CookieConsentProvider({ children }) {
   const theme = useSelector(state => state.ui.theme);
   const language = i18n.resolvedLanguage;
   const [loaded, setLoaded] = useState(false);
-  const requestId = useRef(0);
   const categories = record?.categories || denied;
 
-  const refresh = useCallback(async signal => {
-    const id = ++requestId.current;
-    let next;
-    try {
-      const { data } = await axios.get(apiRoot, { signal, timeout: 4000, withCredentials: false });
-      if (Number.isInteger(data?.days) && data.days >= 1 && data.days <= 365 && typeof data.version === 'string'
-          && data.policies && Array.isArray(data.registry)) next = data;
-    } catch { /* Use bundled policies if the API is unavailable. */ }
-    if (signal?.aborted || requestId.current !== id) return;
-    setConfig(old => next || old || fallback);
-  }, []);
-
   useEffect(() => {
-    const controller = new AbortController();
-    const check = () => refresh(controller.signal);
-    check();
-    const timer = setInterval(check, 300000);
-    window.addEventListener('focus', check);
-    return () => {
-      controller.abort();
-      clearInterval(timer);
-      window.removeEventListener('focus', check);
-    };
-  }, [refresh]);
-
-  useEffect(() => {
-    if (!config) return;
     function sync(event) {
       if (event && event.key !== null && event.key !== consentKey) return;
       const saved = readConsent(config);
@@ -109,16 +81,20 @@ export function CookieConsentProvider({ children }) {
   }, [language, theme, categories, loaded]);
 
   const value = useMemo(() => ({
-    config: config || fallback, categories, editing, volatile, refresh,
+    config, categories, editing, volatile,
     ready: loaded, decided: !!record,
-    openSettings: () => setEditing(true),
+    openSettings(event) {
+      // WebKit does not always focus a clicked button. Remember the opener for Escape.
+      event?.currentTarget?.focus?.({ preventScroll: true });
+      setEditing(true);
+    },
     closeSettings: () => setEditing(false),
     save(selected) {
-      const next = makeConsent(selected, config || fallback);
+      const next = makeConsent(selected, config);
       setVolatile(!persistConsent(next));
       setRecord(next);
       setEditing(false);
     },
-  }), [config, record, categories, editing, volatile, refresh, loaded]);
+  }), [config, record, categories, editing, volatile, loaded]);
   return <CookieConsentContext.Provider value={value}>{children}</CookieConsentContext.Provider>;
 }

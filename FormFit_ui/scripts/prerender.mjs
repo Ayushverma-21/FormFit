@@ -20,4 +20,5 @@ for (const meta of pages) {
 }
 await writeFile(path.join(output, 'sitemap.xml'), sitemap(pages, site));
 await writeFile(path.join(output, 'robots.txt'), robots(site));
+await import('./notices.mjs');
 console.log(`Prerendered ${pages.length} release routes. ${site.local ? 'Local origin: indexing disabled.' : 'Only reviewed indexable routes are in the sitemap.'}`);

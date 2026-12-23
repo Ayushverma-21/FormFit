@@ -1,0 +1,232 @@
+{
+  "categories": [
+    {
+      "name": "SSC",
+      "slug": "ssc",
+      "description": "Staff Selection Commission examinations (CGL, CHSL, MTS, GD).",
+      "icon": "Award",
+      "id": "ssc"
+    },
+    {
+      "name": "Railways (RRB)",
+      "slug": "rrb",
+      "description": "Railway Recruitment Board examinations (NTPC, Group D, ALP).",
+      "icon": "Train",
+      "id": "rrb"
+    },
+    {
+      "name": "UPSC & Defence",
+      "slug": "upsc-defence",
+      "description": "UPSC Civil Services, NDA, and CDS examinations.",
+      "icon": "Shield",
+      "id": "upsc-defence"
+    },
+    {
+      "name": "Banking",
+      "slug": "banking",
+      "description": "IBPS PO/Clerk and SBI recruitment applications.",
+      "icon": "Landmark",
+      "id": "banking"
+    },
+    {
+      "name": "State Police & PSC",
+      "slug": "state-exams",
+      "description": "UP Police, UPSSSC PET, and UPPSC examinations.",
+      "icon": "ShieldCheck",
+      "id": "state-exams"
+    },
+    {
+      "name": "Entrance & Teaching",
+      "slug": "entrance",
+      "description": "JEE Main, NEET UG, CUET, GATE, and CTET portals.",
+      "icon": "GraduationCap",
+      "id": "entrance"
+    },
+    {
+      "name": "Scholarships & Others",
+      "slug": "scholarships",
+      "description": "National/state scholarship portals and general applications.",
+      "icon": "FileText",
+      "id": "scholarships"
+    }
+  ],
+  "exams": [
+    {
+      "category": "ssc",
+      "name": "SSC CGL",
+      "slug": "ssc-cgl",
+      "id": "ssc-cgl",
+      "organization": "Staff Selection Commission",
+      "official_website": "https://ssc.gov.in"
+    },
+    {
+      "category": "ssc",
+      "name": "SSC CHSL",
+      "slug": "ssc-chsl",
+      "id": "ssc-chsl",
+      "organization": "Staff Selection Commission",
+      "official_website": "https://ssc.gov.in"
+    },
+    {
+      "category": "ssc",
+      "name": "SSC MTS",
+      "slug": "ssc-mts",
+      "id": "ssc-mts",
+      "organization": "Staff Selection Commission",
+      "official_website": "https://ssc.gov.in"
+    },
+    {
+      "category": "ssc",
+      "name": "SSC GD Constable",
+      "slug": "ssc-gd",
+      "id": "ssc-gd",
+      "organization": "Staff Selection Commission",
+      "official_website": "https://ssc.gov.in"
+    },
+    {
+      "category": "rrb",
+      "name": "RRB NTPC",
+      "slug": "rrb-ntpc",
+      "id": "rrb-ntpc",
+      "organization": "Railway Recruitment Board",
+      "official_website": "https://www.rrbcdg.gov.in"
+    },
+    {
+      "category": "rrb",
+      "name": "RRB Group D",
+      "slug": "rrb-group-d",
+      "id": "rrb-group-d",
+      "organization": "Railway Recruitment Board",
+      "official_website": "https://www.rrbcdg.gov.in"
+    },
+    {
+      "category": "rrb",
+      "name": "RRB ALP",
+      "slug": "rrb-alp",
+      "id": "rrb-alp",
+      "organization": "Railway Recruitment Board",
+      "official_website": "https://www.rrbcdg.gov.in"
+    },
+    {
+      "category": "upsc-defence",
+      "name": "UPSC Civil Services",
+      "slug": "upsc",
+      "id": "upsc",
+      "organization": "Union Public Service Commission",
+      "official_website": "https://upsc.gov.in"
+    },
+    {
+      "category": "upsc-defence",
+      "name": "UPSC NDA",
+      "slug": "nda",
+      "id": "nda",
+      "organization": "Union Public Service Commission",
+      "official_website": "https://upsc.gov.in"
+    },
+    {
+      "category": "upsc-defence",
+      "name": "UPSC CDS",
+      "slug": "cds",
+      "id": "cds",
+      "organization": "Union Public Service Commission",
+      "official_website": "https://upsc.gov.in"
+    },
+    {
+      "category": "banking",
+      "name": "IBPS PO / Clerk",
+      "slug": "ibps",
+      "id": "ibps",
+      "organization": "Institute of Banking Personnel Selection",
+      "official_website": "https://www.ibps.in"
+    },
+    {
+      "category": "banking",
+      "name": "SBI PO / Clerk",
+      "slug": "sbi",
+      "id": "sbi",
+      "organization": "State Bank of India",
+      "official_website": "https://sbi.co.in/careers"
+    },
+    {
+      "category": "state-exams",
+      "name": "UP Police Constable",
+      "slug": "up-police",
+      "id": "up-police",
+      "organization": "UPPRPB",
+      "official_website": "https://uppbpb.gov.in"
+    },
+    {
+      "category": "state-exams",
+      "name": "UPSSSC PET",
+      "slug": "upsssc-pet",
+      "id": "upsssc-pet",
+      "organization": "UP Subordinate Services Selection Commission",
+      "official_website": "https://upsssc.gov.in"
+    },
+    {
+      "category": "state-exams",
+      "name": "UPPSC PCS",
+      "slug": "uppsc",
+      "id": "uppsc",
+      "organization": "Uttar Pradesh Public Service Commission",
+      "official_website": "https://uppsc.up.nic.in"
+    },
+    {
+      "category": "entrance",
+      "name": "JEE Main",
+      "slug": "jee",
+      "id": "jee",
+      "organization": "National Testing Agency",
+      "official_website": "https://jeemain.nta.nic.in"
+    },
+    {
+      "category": "entrance",
+      "name": "NEET UG",
+      "slug": "neet",
+      "id": "neet",
+      "organization": "National Testing Agency",
+      "official_website": "https://neet.nta.nic.in"
+    },
+    {
+      "category": "entrance",
+      "name": "CUET UG",
+      "slug": "cuet",
+      "id": "cuet",
+      "organization": "National Testing Agency",
+      "official_website": "https://cuet.nta.nic.in"
+    },
+    {
+      "category": "entrance",
+      "name": "GATE",
+      "slug": "gate",
+      "id": "gate",
+      "organization": "GATE Organizing Institute",
+      "official_website": "https://gate2025.iitr.ac.in"
+    },
+    {
+      "category": "entrance",
+      "name": "CTET",
+      "slug": "ctet",
+      "id": "ctet",
+      "organization": "CBSE",
+      "official_website": "https://ctet.nic.in"
+    },
+    {
+      "category": "scholarships",
+      "name": "Scholarships Portal",
+      "slug": "scholarships",
+      "id": "scholarships",
+      "organization": "National / State Scholarship Portals",
+      "official_website": "https://scholarships.gov.in"
+    },
+    {
+      "category": "scholarships",
+      "name": "Other Applications",
+      "slug": "other-applications",
+      "id": "other-applications",
+      "organization": "General Online Forms",
+      "official_website": "https://www.india.gov.in"
+    }
+  ],
+  "notifications": []
+}

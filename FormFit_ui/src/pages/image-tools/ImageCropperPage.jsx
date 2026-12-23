@@ -6,7 +6,6 @@ import { Crop, Download, RotateCcw, ZoomIn } from '../../components/common/icons
 import FileDropzone from '../../components/common/FileDropzone';
 import useTaskGuard from '../../hooks/useTaskGuard';
 import ToolPageLayout from '../../components/tools/ToolPageLayout';
-import useTrackToolUsage from '../../hooks/useTrackToolUsage';
 import { addToast } from '../../store/uiSlice';
 import {
   canvasToBlob,
@@ -28,7 +27,6 @@ const ASPECTS = [
 export default function ImageCropperPage() {
   const dispatch = useDispatch();
   const task = useTaskGuard();
-  const trackUsage = useTrackToolUsage('image-cropper');
 
   const [source, setSource] = useState(null);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
@@ -83,11 +81,9 @@ export default function ImageCropperPage() {
         width: canvas.width,
         height: canvas.height,
       });
-      trackUsage(true);
       dispatch(addToast({ type: 'success', message: 'Image cropped successfully!' }));
     } catch (err) {
       if (!task.current(token)) return;
-      trackUsage(false);
       dispatch(addToast({ type: 'error', message: err.message }));
     } finally {
       if (canvas) canvas.width = canvas.height = 1;
@@ -124,7 +120,7 @@ export default function ImageCropperPage() {
             </div>}
             <div className="space-y-4 p-5">
               <div className="flex flex-wrap gap-2">
-                <button type="button" aria-pressed={free} className="rounded-lg border px-3 py-1.5 text-xs aria-pressed:bg-indigo-600 aria-pressed:text-white"
+                <button type="button" aria-pressed={free} className="rounded-lg border px-3 py-1.5 text-xs aria-pressed:bg-indigo-600 aria-pressed:text-white dark:aria-pressed:bg-ff-button"
                   onClick={() => {
                     setFree(true); setResult(null);
                     setCroppedPixels({x:0,y:0,width:source.width,height:source.height});
@@ -136,8 +132,8 @@ export default function ImageCropperPage() {
                     onClick={() => { if (!free && aspect === a.value) return; setFree(false); setAspect(a.value); setResult(null); setCroppedPixels(null); }}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
                       !free && aspect === a.value
-                        ? 'bg-[#2563EB] text-white'
-                        : 'border border-slate-200 dark:border-slate-700'
+                        ? 'bg-[#2563EB] text-white dark:bg-ff-button'
+                        : 'border border-slate-200 dark:border-ff-border'
                     }`}
                   >
                     {a.label}
@@ -152,7 +148,7 @@ export default function ImageCropperPage() {
               </label>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className={free ? "hidden" : "flex items-center gap-3"}>
-                  <ZoomIn className="h-4 w-4 text-slate-500" />
+                  <ZoomIn className="h-4 w-4 text-slate-500 dark:text-ff-muted" />
                   <input
                     type="range"
                     aria-label="Crop zoom"
@@ -161,7 +157,7 @@ export default function ImageCropperPage() {
                     step={0.05}
                     value={zoom}
                     onChange={(e) => setZoom(Number(e.target.value))}
-                    className="w-full accent-[#2563EB]"
+                    className="w-full accent-[#2563EB] dark:accent-ff-accent"
                   />
                 </div>
                 <select
@@ -199,9 +195,9 @@ export default function ImageCropperPage() {
 
           {result && (
             <div className="ff-card p-5">
-              <div className="mb-3 flex justify-between text-xs font-semibold text-slate-500">
+              <div className="mb-3 flex justify-between text-xs font-semibold text-slate-500 dark:text-ff-muted">
                 <span>Cropped Output</span>
-                <span className="text-[#16A34A]">
+                <span className="text-[#16A34A] dark:text-ff-success">
                   {result.width}×{result.height} px • {formatBytes(result.blob.size)}
                 </span>
               </div>

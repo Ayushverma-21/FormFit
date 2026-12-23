@@ -10,7 +10,7 @@ const languageOf = language => (language === 'hi' ? 'hi' : 'en');
 
 export const publicPaths = [
   ...categories.map(category => '/' + category + '-tools'),
-  '/', '/all-tools', '/about', '/contact', '/faq', '/articles',
+  '/', '/exam-photo-resizer', '/all-tools', '/about', '/contact', '/faq', '/articles',
   ...articles.map(article => `/articles/${article.slug}`),
   ...Object.keys(legalContent),
   ...registry.map(tool => tool.route),
@@ -23,7 +23,10 @@ export function pageMetadata(path, language = 'en') {
   const tool = registry.find(item => item.route === path);
   const article = path.startsWith('/articles/') ? articleBySlug.get(path.slice('/articles/'.length)) : null;
   let title, description, indexable = false;
-  if (directory) {
+  if (path === '/exam-photo-resizer') {
+    title = lang === 'hi' ? 'परीक्षा के आधिकारिक स्रोत | FormFit' : 'Official examination sources | FormFit';
+    description = lang === 'hi' ? 'अपनी परीक्षा की आधिकारिक वेबसाइट देखें।' : 'Find official exam websites and check the current notice before resizing.';
+  } else if (directory) {
     title = t[directory] + ' | FormFit';
     description = {
       image: ['Compress, resize, crop and convert images in your browser.', 'ब्राउज़र में इमेज कंप्रेस करें, आकार बदलें, क्रॉप करें और फ़ॉर्मेट बदलें।'],

@@ -10,7 +10,7 @@
       name="description"
       content="Free online tools to resize, compress, crop and convert your photos, signatures and documents for government exams and online applications. Privacy-first, no registration."
     />
-    <meta name="theme-color" content="#2563EB" />
+    <meta name="theme-color" content="#F8F9FF" />
     <link rel="canonical" href="http://localhost:3000/" />
     <meta property="og:type" content="website" />
     <meta
@@ -21,23 +21,33 @@
       property="og:description"
       content="Resize, compress, crop, and convert photos, signatures, and PDFs for SSC, RRB, UPSC, UP Police, NEET, JEE, and everyday forms."
     />
+    <style>
+      html { background-color: #F8F9FF; }
+      html.dark { background-color: #0D1117; }
+    </style>
     <script>
       (function () {
+        var theme = "system";
         try {
-          var theme = "system";
+          var saved = localStorage.getItem("formfit_theme");
+          if (saved === "light" || saved === "dark" || saved === "system") theme = saved;
+        } catch (e) {}
+        try {
           var prefersDark =
             window.matchMedia &&
             window.matchMedia("(prefers-color-scheme: dark)").matches;
-          if (theme === "dark" || (theme === "system" && prefersDark)) {
-            document.documentElement.classList.add("dark");
-          }
+          var dark = theme === "dark" || (theme === "system" && prefersDark);
+          var root = document.documentElement;
+          root.classList.toggle("dark", dark);
+          root.style.colorScheme = dark ? "dark" : "light";
+          root.style.backgroundColor = dark ? "#0D1117" : "#F8F9FF";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#010409" : "#F8F9FF");
         } catch (e) {}
       })();
     </script>
   </head>
-  <body
-    class="bg-[#F8FAFC] text-slate-900 dark:bg-[#0F172A] dark:text-slate-100 antialiased"
-  >
+  <body class="bg-ff-bg text-ff-heading antialiased">
     <div id="root"></div>
     <noscript
       >FormFit tools run in your browser. Enable JavaScript to use the photo,

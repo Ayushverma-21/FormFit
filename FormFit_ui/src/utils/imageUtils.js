@@ -439,11 +439,7 @@ const recentDownloads = new WeakSet();
 export function downloadBlob(blob, filename) {
   if (!blob?.size) throw new Error('The generated file is empty.');
   if (recentDownloads.has(blob)) return;
-  // Offer WebP as a file attachment without changing the image used for previews.
-  const attachment = blob.type === 'image/webp'
-    ? blob.slice(0, blob.size, 'application/octet-stream')
-    : blob;
-  const url = URL.createObjectURL(attachment);
+  const url = URL.createObjectURL(blob);
   recentDownloads.add(blob);
   let anchor;
   try {

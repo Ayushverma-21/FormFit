@@ -17,6 +17,8 @@ export function pageHtml(template, rendered, meta, site) {
     <meta property="og:title" content="${escapeMarkup(meta.title)}" />
     <meta property="og:description" content="${escapeMarkup(meta.description)}" />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="${escapeMarkup(site.origin)}/formfit-indigo.png" />
+    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'FormFit', url: site.origin + '/' }).replace(/</g, '\\u003c')}</script>
     <meta property="og:url" content="${escapeMarkup(canonical)}" />`;
   return template.replace(/<title>[\s\S]*?<\/title>/gi, '')
     .replace(/<meta\b[^>]*(?:name|property)=["'](?:description|robots|og:title|og:description|og:type|og:url)["'][^>]*>/gi, '')
@@ -29,5 +31,5 @@ export function sitemap(pages, site) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(page => `<url><loc>${escapeMarkup(site.origin + page.path)}</loc></url>`).join('')}</urlset>\n`;
 }
 export function robots(site) {
-  return site.local ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: ${site.origin}/sitemap.xml\n`;
+  return site.local ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nSitemap: ${site.origin}/sitemap.xml\n`;
 }

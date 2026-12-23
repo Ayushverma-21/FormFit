@@ -4,7 +4,6 @@ import { Download, FileArchive, RotateCcw } from '../../components/common/icons'
 import FileDropzone from '../../components/common/FileDropzone';
 import ToolPageLayout from '../../components/tools/ToolPageLayout';
 import useTaskGuard from '../../hooks/useTaskGuard';
-import useTrackToolUsage from '../../hooks/useTrackToolUsage';
 import { addToast } from '../../store/uiSlice';
 import { outputNameFor, withDecodedImage } from '../../utils/batchImageUtils';
 import { compressToTargetRange } from '../../utils/compressionUtils';
@@ -17,7 +16,6 @@ const ACCEPT = 'image/jpeg,image/png,image/webp,image/avif,image/gif,.heic,.heif
 export default function BulkCompressorPage() {
   const dispatch = useDispatch();
   const task = useTaskGuard();
-  const trackUsage = useTrackToolUsage('bulk-image-compressor');
   const [items, setItems] = useState([]);
   const [format, setFormat] = useState('image/jpeg');
   const [quality, setQuality] = useState(82);
@@ -92,7 +90,6 @@ export default function BulkCompressorPage() {
     }
     if (task.current(token)) {
       setBusy(false);
-      trackUsage(succeeded === queue.length && succeeded > 0);
     }
   };
 
@@ -138,22 +135,22 @@ export default function BulkCompressorPage() {
         {items.length > 0 && (
           <fieldset onChange={clearOutputs} disabled={busy || zipping} className="ff-card min-w-0 space-y-4 p-5">
             <div className="grid gap-4 sm:grid-cols-3">
-              <label className="text-sm text-slate-600 dark:text-slate-300">Output format
+              <label className="text-sm text-slate-600 dark:text-ff-heading">Output format
                 <select aria-label="Output format" className="ff-input mt-1" value={format} onChange={(e) => setFormat(e.target.value)}>
                   <option value="image/jpeg">JPG</option>
                   <option value="image/webp">WebP</option>
                   <option value="image/png">PNG</option>
                 </select>
               </label>
-              <label className="text-sm text-slate-600 dark:text-slate-300">Cap each file to target KB (optional)
+              <label className="text-sm text-slate-600 dark:text-ff-heading">Cap each file to target KB (optional)
                 <input aria-label="Target KB cap" className="ff-input mt-1" type="number" min="1" step="1" value={capKb}
                   onChange={(e) => setCapKb(e.target.value)} placeholder="Leave blank for no cap" />
               </label>
               <div>
-                <div className="flex justify-between text-xs text-slate-500"><span>Quality</span><span>{quality}%</span></div>
+                <div className="flex justify-between text-xs text-slate-500 dark:text-ff-muted"><span>Quality</span><span>{quality}%</span></div>
                 <input aria-label="Output quality" type="range" min="10" max="100" value={quality}
-                  onChange={(e) => setQuality(Number(e.target.value))} className="mt-2 w-full accent-[#2563EB]" disabled={format === 'image/png'} />
-                {format === 'image/png' && <p className="text-xs text-slate-500">PNG is lossless; quality does not change its size.</p>}
+                  onChange={(e) => setQuality(Number(e.target.value))} className="mt-2 w-full accent-[#2563EB] dark:accent-ff-accent" disabled={format === 'image/png'} />
+                {format === 'image/png' && <p className="text-xs text-slate-500 dark:text-ff-muted">PNG is lossless; quality does not change its size.</p>}
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -177,8 +174,8 @@ export default function BulkCompressorPage() {
           <ul className="space-y-2">
             {items.map((item) => (
               <li key={item.id} className="ff-card flex flex-wrap items-center gap-3 p-3 text-sm">
-                <span className="min-w-0 flex-1 truncate font-medium text-slate-900 dark:text-white">{item.file.name}</span>
-                <span className="text-xs text-slate-500">
+                <span className="min-w-0 flex-1 truncate font-medium text-slate-900 dark:text-ff-heading">{item.file.name}</span>
+                <span className="text-xs text-slate-500 dark:text-ff-muted">
                   {item.status === 'done' && `${formatBytes(item.result.sourceBytes)} → ${formatBytes(item.result.blob.size)} · ${item.result.width}×${item.result.height} px`}
                   {item.status === 'processing' && 'Processing…'}
                   {item.status === 'queued' && 'Queued'}
@@ -190,7 +187,7 @@ export default function BulkCompressorPage() {
                     <Download className="h-3.5 w-3.5" /> Download
                   </button>
                 )}
-                {item.status === 'failed' && <span role="alert" className="w-full text-xs text-red-600 dark:text-red-400">{item.error}</span>}
+                {item.status === 'failed' && <span role="alert" className="w-full text-xs text-red-600 dark:text-ff-error">{item.error}</span>}
               </li>
             ))}
           </ul>

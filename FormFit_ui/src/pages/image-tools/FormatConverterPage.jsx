@@ -1,14 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Download, RefreshCw, RotateCcw } from '../../components/common/icons';
 import FileDropzone from '../../components/common/FileDropzone';
 import useTaskGuard from '../../hooks/useTaskGuard';
 import ToolPageLayout from '../../components/tools/ToolPageLayout';
-import useTrackToolUsage from '../../hooks/useTrackToolUsage';
 import { addToast } from '../../store/uiSlice';
 import {
   canvasToBlob,
-  downloadBlob,
   extensionForMime,
   formatBytes,
   loadImageFromFile,
@@ -25,14 +23,22 @@ export default function FormatConverterPage({
 }) {
   const dispatch = useDispatch();
   const task = useTaskGuard();
-  const trackUsage = useTrackToolUsage(slug);
 
   const [source, setSource] = useState(null);
   const [quality, setQuality] = useState(92);
   const [bgColor, setBgColor] = useState('#FFFFFF');
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
-  useEffect(() => { task.cancel(); setBusy(false); setResult(null); }, [targetMime, quality, bgColor]);
+  const previousSettings = useRef({ targetMime, quality, bgColor });
+  useEffect(() => {
+    // A file can already be decoding when the first passive effect runs.
+    const previous = previousSettings.current;
+    if (previous.targetMime === targetMime && previous.quality === quality && previous.bgColor === bgColor) return;
+    previousSettings.current = { targetMime, quality, bgColor };
+    task.cancel();
+    setBusy(false);
+    setResult(null);
+  }, [targetMime, quality, bgColor]);
 
   useEffect(() => () => source?.url && URL.revokeObjectURL(source.url), [source]);
   useEffect(() => () => result?.url && URL.revokeObjectURL(result.url), [result]);
@@ -71,11 +77,9 @@ export default function FormatConverterPage({
         width: canvas.width,
         height: canvas.height,
       });
-      trackUsage(true);
       dispatch(addToast({ type: 'success', message: `Converted to ${extensionForMime(targetMime).toUpperCase()}!` }));
     } catch (err) {
       if (!task.current(token)) return;
-      trackUsage(false);
       dispatch(addToast({ type: 'error', message: err.message }));
     } finally {
       if (canvas) canvas.width = canvas.height = 1;
@@ -101,8 +105,8 @@ export default function FormatConverterPage({
           <fieldset disabled={busy} className="ff-card min-w-0 p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-sm">
-                <span className="font-semibold text-slate-900 dark:text-white">{source.name}</span>
-                <span className="ml-2 text-xs text-slate-500">
+                <span className="font-semibold text-slate-900 dark:text-ff-heading">{source.name}</span>
+                <span className="ml-2 text-xs text-slate-500 dark:text-ff-muted">
                   {source.width}×{source.height} px • {formatBytes(source.sizeBytes)}
                 </span>
               </div>
@@ -113,7 +117,7 @@ export default function FormatConverterPage({
                   setSource(null);
                   setResult(null);
                 }}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#DC2626]"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#DC2626] dark:text-ff-error dark:hover:text-ff-error"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset</span>
@@ -122,7 +126,7 @@ export default function FormatConverterPage({
 
             {targetMime !== 'image/png' && (
               <div>
-                <div className="flex justify-between text-xs text-slate-500">
+                <div className="flex justify-between text-xs text-slate-500 dark:text-ff-muted">
                   <span>{targetExt} Quality</span>
                   <span>{quality}%</span>
                 </div>
@@ -133,20 +137,20 @@ export default function FormatConverterPage({
                   max="100"
                   value={quality}
                   onChange={(e) => setQuality(Number(e.target.value))}
-                  className="mt-1 w-full accent-[#2563EB]"
+                  className="mt-1 w-full accent-[#2563EB] dark:accent-ff-accent"
                 />
               </div>
             )}
 
             {targetMime === 'image/jpeg' && (
-              <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
+              <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-ff-heading">
                 <span>Transparent area background fill:</span>
                 <input
                   type="color"
                   aria-label="Background color"
                   value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
-                  className="h-7 w-10 cursor-pointer rounded border border-slate-300"
+                  className="h-7 w-10 cursor-pointer rounded border border-slate-300 dark:border-ff-border"
                 />
               </div>
             )}
@@ -159,26 +163,21 @@ export default function FormatConverterPage({
 
           {result && (
             <div className="ff-card p-5">
-              <div className="mb-3 flex justify-between text-xs font-semibold text-slate-500">
+              <div className="mb-3 flex justify-between text-xs font-semibold text-slate-500 dark:text-ff-muted">
                 <span>Converted {targetExt}</span>
-                <span className="text-[#16A34A]">
+                <span className="text-[#16A34A] dark:text-ff-success">
                   {result.width}×{result.height} px • {formatBytes(result.blob.size)}
                 </span>
               </div>
               <img src={result.url} alt="Converted result" className="mx-auto max-h-64 rounded-lg" />
-              <button
-                type="button"
-                onClick={() =>
-                  downloadBlob(
-                    result.blob,
-                    `${source.name.replace(/\.[^.]+$/, '')}.${extensionForMime(result.blob.type)}`
-                  )
-                }
+              <a
+                href={result.url}
+                download={`${source.name.replace(/\.[^.]+$/, '')}.${extensionForMime(result.blob.type)}`}
                 className="ff-btn-primary mt-4 w-full"
               >
                 <Download className="h-4 w-4" />
                 <span>Download {targetExt} ({formatBytes(result.blob.size)})</span>
-              </button>
+              </a>
             </div>
           )}
         </div>

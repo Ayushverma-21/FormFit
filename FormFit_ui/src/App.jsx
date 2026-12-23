@@ -19,6 +19,8 @@ export default function App() {
       const shouldDark = theme === 'dark' || (theme === 'system' && prefersDark);
       document.documentElement.classList.toggle('dark', shouldDark);
       document.documentElement.style.colorScheme = shouldDark ? 'dark' : 'light';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', shouldDark ? '#010409' : '#F8F9FF');
     };
     applyTheme();
 

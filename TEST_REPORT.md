@@ -1,29 +1,55 @@
-# White Background and JPG to PDF follow-up
+# Local migration verification · 23 December 2026
 
-## Results
+## Isolation
 
-| Check | Recorded outcome |
-| --- | --- |
-| Production client and SSR build | Passed, 90 release routes. Emitted background worker and PDF.js worker. Local model flag off. |
-| Lint and static release audit | Passed, 173 modules, 5,807 links across 90 pages, zero issues |
-| Background suite | 11 passed including Node worker transfer and prepared image reuse |
-| Media and engine | 51 media cases passed. Engine suite passed. |
-| PDF layouts | 12 passed |
-| React route harness | 54 of 55 available routes completed picker and drop workflows. All 55 rejected invalid input. A valid HEIC fixture remains unavailable. |
-| Independent checks | 22 PDF cases, 51 raster images, 10 ZIPs. Nine background exports including the React download, plus a separate two-page PDF. Counts overlap. |
-| React review suite | 16 passed |
-| Foundation suite | 93 passed with four lazy-route lookups timing out initially. All 97 passed with 10 s async lookups and a 25 s per-test timeout. Assertions unchanged. |
-| FastAPI | 107 passed, one migrated database case skipped, one warning |
-| Playwright | Launch blocked for Chromium, Firefox and WebKit |
+Stopped the FormFit FastAPI process. Only formfit-ui is configured in both Compose profiles. No database container or database credentials were provided to the static preview or Nginx test project. The machine-wide PostgreSQL Windows service was left alone because it is outside the isolated project. No claim of a host-wide shutdown. The browser audit rejects backend paths, non-GET requests, request bodies and unauthorized origins. It intercepts the optional font stylesheet. No obsolete API requests were seen.
 
-The UI test opened an opaque JPEG, changed all background presets, verified that foreground bytes stayed identical, compared the captured download with the preview Blob, reset and repeated through a drop event. The transparent option disabled JPEG. The actual downloaded PNG was 320 × 400. Pillow verified pure white on entire known background strips outside the synthetic subject. The PNG retained sampled eye, skin, hair, shirt and enclosed backdrop-colored detail pixels. JPEG is lossy, so exact original color preservation is only claimed for PNG samples. The transparent source, pairs and striped scene were synthetic fixtures. The striped scene required correction. No real indoor, outdoor or long-hair photograph quality acceptance was performed.
+## Completed checks
 
-The independent file check initially found a changed JPEG strand near an edge. The revised algorithm now keeps that opaque sample. The print workflow rejected an uncropped aspect mismatch, then passed with an explicit 311 × 400 crop. The bulk compressor harness originally collected the first file before the second completed. It now waits for two results and requires the ZIP as well. The regression run used the same local React router and real image and PDF libraries in jsdom. Native file dialogs, visual layout, browser memory usage and operating system downloads are outside these results.
+- Production client, build-time rendering and static output passed for 91 routes and 5,871 internal links. The asset and backend-reference checks passed. The local build deliberately suppresses indexing. The Vite entry measured about 656 kB before gzip and 203 kB gzipped. Large chunk warning remains.
+- Vitest coverage run with one worker passed 117 tests across nine files. V8 reported 47.56% lines. A concurrent run had one timeout described in BUG_REPORT.md. The engine suite passed, including size guards, resource cleanup, encoding, EXIF, PDF operations and SEO. Media suites passed 51 tests and background checks passed 11.
+- Of 55 available tool entries, 54 completed the synthetic DOM picker, drop, invalid-input and reset checks. Color picker and page count have on-screen results. Valid HEIC conversion was verified separately in real browsers. See TOOL_AUDIT.md for output counts.
+- Pillow and PyMuPDF independently verified 22 PDFs, 51 images, 10 ZIPs, nine background outputs and a two-page prepared PDF. These checks include real decoding, page rendering and archive contents. Counts describe assertions and may overlap.
+- Focused Playwright checks ran against Vite preview on Windows with installed Chrome, Firefox and WebKit. Chrome and Firefox passed 41 combined non-HEIC scenarios in the first focused run. Missing HEIC fixture was resolved. Both passed all 24 combined follow-up consent and download scenarios. WebKit passed 22 focused scenarios after fixes. All three then passed nine combined official-source and PDF-to-JPG/PNG tests. The network guards remained active.
+- Chrome and Firefox desktop and mobile navbar control checks passed. Firefox repeated selection tests covered 320, 390, 768, 1024 and 1440 px. Compiled navbar, footer and card checks passed. Tested viewport emulation does not establish behavior on physical devices.
+- Chrome also passed 69 route checks, exercising file selection where available and confirming placeholders did not expose a file picker. These are distinct from file validation.
+- Vercel configuration passed instance validation against the downloaded openapi.vercel.sh/vercel.json schema. The schema itself did not pass Python's separate meta-schema check. No live deployment or GitHub-hosted workflow was run.
 
-## Open verification
+## Docker verification
 
-- The model package install returned ENOTCACHED and the configured network proxy could not reach package or model hosts. MODNet inference and WASM loading remain unverified. The optional code is inactive in the built application. Foreground separation uses the local border algorithm, existing alpha or manual correction.
-- Playwright tests now include desktop and phone contexts. Chromium returned spawn EPERM. Firefox and WebKit executables were missing. Browser console, network, mobile input and rendered worker integration still require a browser-enabled run.
-- The API test run had no configured migrated PostgreSQL test URL. No backend code, navigation or footer files changed.
+The isolated formfit-static-test Compose project built on port 4310. An intermediate rebuild timed out fetching yallist from npm. The final build reused the successfully installed dependency layer and ran the Vite and prerender steps. Both Compose definitions list only formfit-ui. Tested 91 canonical responses with frame protection, nested URL access, an SPA alias, missing asset 404, robots, sitemap, notices and the PDF.js worker MIME type. Chrome passed five Nginx scenarios covering preferences, exam links, PDF creation, JPG and PNG rendering.
 
-See README.md for reproduction commands, TEST_CASES.md for scenario details and TOOL_AUDIT.md for individual public routes.
+## Scope
+
+Browser tests used synthetic fixtures and focused scenarios, not an exhaustive Cartesian product of every device, format and engine. Full-engine CI is configured. Optional portrait inference, a public production domain, live ads and tracking, commercial codec clearance and physical device testing remain outside the verified results.
+
+## Language selector follow-up · 23 December 2026
+
+The production build passed. The release check found zero issues across 91 routes and 5,871 links. Syntax and relative import checks passed for 173 modules. The rebuilt Nginx service reported healthy and passed its 91-route check.
+
+The new e2e/language-selector.mjs suite passed six runs covering installed Chrome, Firefox and WebKit at 1280 and 320 CSS pixels, including emulated touch. Each run checked the light and dark palettes, English and Hindi labels and selection, keyboard navigation, Escape, click-away, repeated opening, upward placement, popup bounds, unchanged page and footer heights, a live system theme change, navbar synchronization, a retained photo and width setting, and consented persistence after reload. Desktop runs also checked hover. Native option styles were sampled on the photo unit selector. Native OS popup chrome and physical phones were not tested.
+
+The Firefox repeated-navigation suite passed at five widths. Chrome and Firefox passed the desktop and mobile navbar control checks. Compiled navbar and footer checks passed at 17 and 10 widths respectively. The accordion tests now target the four link groups separately from the language combobox.
+
+To reproduce, generate the fixtures and build as described in TEST_CASES.md, install the Playwright browsers, then run node e2e/language-selector.mjs from FormFit_ui. Screenshots are written to test-results/language. Language storage still requires preference consent. Without that permission the language change applies in the current tab.
+
+The full uninstrumented Vitest suite passed 117 of 117 tests in nine files with one worker. The separate V8 coverage runs passed 116 of 117. The existing five-second wait for the 100 KB shortcut heading timed out even in the serial coverage run. No processing logic or timeout threshold was changed.
+
+## Navbar state and focus fix - 23 December 2026
+
+Source checks after the fix:
+
+- `npm run lint` passed syntax, relative import and conflict-marker checks for 174 modules.
+- `npm test` passed 4 files and 98 tests. `npx vitest run --maxWorkers=1` passed 9 files and 117 tests. `npm run test:review` passed 4 files and 16 tests.
+- `npm run build` completed the client, server and prerender builds for 91 routes. `node tests/release.node.mjs` reported 91 pages, 5,871 local links and 0 issues; entry asset measured 659,860 bytes. `node tests/static.node.mjs` and `node tests/cards.node.mjs` passed.
+- `node tests/navbar.node.mjs` passed at 17 widths, including the new assertions that compiled navbar hover rules are fine-pointer gated and exclude the selected primary route. `node tests/footer.node.mjs` passed at 10 widths.
+- `npm run test:engine` and `npm run test:media` (16/16 tests) passed.
+
+Browser checks against the production preview:
+
+- `node e2e/navbar-states.mjs` passed in installed Chrome and Firefox at 1280, 390 and 768 px (6 runs), and in WebKit from the existing `test-results/pw` browser install at the same widths (3 runs). The suite checks active styling while the selected item is hovered, light and dark palettes, EN/HI, desktop/mobile touch emulation, repeated and double clicks, rapid pointer movement, dropdown toggling, Escape focus return, history, direct tool URLs, reload and bounding-box stability.
+- `node e2e/navbar.mjs` passed at 320, 390, 768, 1024 and 1440 px, including repeated tool selection history and scroll stability.
+- `node e2e/navbar-controls.mjs firefox chrome` passed desktop and mobile primary links, search, preferences, language and all image/PDF/exam tool links for both engines.
+- `node e2e/language-selector.mjs` passed Chrome and Firefox at 1280 and 320 px, and WebKit at the same widths (6 runs).
+
+The browser runs used Windows Playwright with installed Chrome, bundled Firefox and the existing WebKit build. Mobile/touch cases were viewport and touch emulation, not physical devices. The failures observed before the fix (Firefox focus after Escape and WebKit geometry at 1280 px) are covered by the passing state suite.

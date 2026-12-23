@@ -1,3 +1,4 @@
+import { chooseLanguage } from './language.mjs';
 // Run against a local Vite preview. Each scenario gets a new browser context.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -8,7 +9,7 @@ import { foundationTools, fileSizeTools } from '../src/features/foundation/catal
 import { inspectImageBytes } from '../src/utils/imageSafety.js';
 const require = createRequire(import.meta.url);
 const playwright = require('playwright-core');
-const origin = 'http://127.0.0.1:4173';
+const origin = process.env.QA_DOCKER ? 'http://127.0.0.1:4310' : 'http://127.0.0.1:4173';
 const widths = [320,360,375,390,414,480,640,768,1023,1024,1152,1223,1279,1280,1440,1920];
 const files = name => 'test-results/fixtures/'+name;
 const out = 'test-results/e2e';
@@ -24,12 +25,19 @@ const record = row => {
 for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium','firefox','webkit']) {
   let browser;
   try {
-    browser=await playwright[engine].launch(engine==='chromium' && process.env.QA_CHROME ? {channel:'chrome'} : {});
+    const options = {};
+    if (engine === 'chromium' && process.env.QA_CHROME) options.channel = 'chrome';
+    if (engine === 'firefox') {
+      // Keep Firefox's other internal viewers, but send WebP to Playwright's download handler.
+      options.firefoxUserPrefs = { 'browser.download.viewableInternally.enabledTypes': 'xml,svg,avif,jxl' };
+    }
+    browser=await playwright[engine].launch(options);
   } catch (error) {
     record({engine,id:'launch',status:'blocked',error:error.message.split('\n')[0]});
     continue;
   }
   async function run(id,path,exercise,device) {
+    if (process.env.QA_FOCUS && !new RegExp(process.env.QA_FOCUS).test(id)) return;
     const row={engine,id,path,status:'passed',errors:[]};
     const context=await browser.newContext({...playwright.devices[device],reducedMotion:'reduce',locale:'en-IN',acceptDownloads:true});
     const page=await context.newPage();
@@ -52,9 +60,10 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
         row.errors.push('unexpected request '+request.resourceType());
         return route.abort();
       }
-      // Preview is static. API health is independently tested against FastAPI.
-      if(url.pathname==='/api/v1/compliance') return route.fulfill({json:{version:'0',days:180,registry:[],policies:{}}});
-      if(url.pathname==='/api/v1/health') return route.fulfill({json:{database:'healthy'}});
+      if (url.pathname.startsWith('/api/')) {
+        row.errors.push('Unexpected backend request ' + url.pathname);
+        return route.abort();
+      }
       return route.continue();
     });
     try {
@@ -65,7 +74,7 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
       await exercise(page,row);
       assert.deepEqual(row.errors,[]);
     } catch(error) {
-      row.status='failed';row.error=error.message.slice(0,400);
+      row.status='failed';row.error=(error.stack || error.message).slice(0,3000);
       await page.screenshot({path:out+'/'+engine+'-'+id+'.png',timeout:5000}).catch(()=>{});
     } finally {record(row);await context.close();}
   }
@@ -84,7 +93,7 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
     for (const width of [320,375,390,480,768,1024,1280,1440,1920]) {
       await page.setViewportSize({width,height:780});
       for (const lang of ['en','hi']) {
-        await footer.locator('select').selectOption(lang);
+        await chooseLanguage(footer.locator('#footer-language'),lang);
         await page.waitForSelector('html[lang='+lang+']');
         for (const dark of [false,true]) {
           if (await page.locator('html').evaluate(el=>el.classList.contains('dark'))!==dark) {
@@ -108,7 +117,7 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
           assert.equal(layout.columns,width<768?1:width<1024?2:5);
           assert.equal(layout.overflow,false);
           if(width<768) {
-            for (const button of await footer.locator('button[aria-expanded]').all()) {
+            for (const button of await footer.locator('.ff-footer-group button[aria-expanded]').all()) {
               await button.press('Space');
               assert.equal(await button.getAttribute('aria-expanded'),'false');
               await page.locator('#'+await button.getAttribute('aria-controls')+' a').first().waitFor({state:'hidden'});
@@ -131,7 +140,8 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
       assert.equal(await modal.getByRole('switch',{checked:false}).count(),3);
       assert.ok(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth && el.getBoundingClientRect().bottom<=innerHeight));
       await page.keyboard.press('Escape');
-      assert.ok(await customize.evaluate(el=>document.activeElement===el));
+      await modal.waitFor({state:'detached'});
+      assert.ok(await customize.evaluate(el=>document.activeElement===el), 'focus should return to preferences opener');
       await page.getByRole('button',{name:'Reject All'}).click();
       await page.reload();
       await openFooterGroup(page,'legal');
@@ -176,7 +186,7 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
     await run('layout-'+(path.slice(1)||'home'),path,async(page,row)=>{
       await layout(page,row);
       await page.selectOption('#theme','dark');
-      await page.selectOption('#language','hi');
+      await chooseLanguage(page.locator('#language'),'hi');
       await page.waitForSelector('html.dark[lang=hi]');
       await layout(page,row);
       await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
@@ -283,6 +293,24 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
       if(existsSync(files(fixture))) await input.setInputFiles(files(fixture));
     });
   }
+  await run('exam-directory','/exam-photo-resizer',async page=>{
+    await page.getByLabel('Examination category').selectOption('ssc');
+    await page.getByLabel('Examination',{exact:true}).selectOption('ssc-cgl');
+    const source = page.getByRole('link',{name:'Official website'});
+    assert.equal(new URL(await source.getAttribute('href')).hostname,'ssc.gov.in');
+    assert.ok(await page.getByText(/No verified preset is published/).isVisible());
+  });
+  for (const ext of ['jpg','png']) await run('render-'+ext,'/pdf-to-'+ext,async page=>{
+    await page.locator('main input[type=file]').first().setInputFiles(files('mixed.pdf'));
+    await page.getByRole('button',{name:'Convert to images',exact:true}).click();
+    const [download]=await Promise.all([page.waitForEvent('download'),
+      page.getByRole('button',{name:'Download',exact:true}).first().click()]);
+    const bytes=readFileSync(await download.path());
+    const meta=inspectImageBytes(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
+    assert.equal(meta.mimeType,ext==='jpg'?'image/jpeg':'image/png');
+    const image=await loadImage(bytes);
+    assert.deepEqual([image.width,image.height],[240,360]);
+  });
   await run('exam-drop','/exam-photo-signature',async page=>{
     for(const [panel,name] of [['applicant photo','portrait.jpeg'],['signature','blue.png']]){
       const zone=page.getByRole('button',{name:'Upload '+panel,exact:true});
@@ -346,14 +374,14 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
     for(const p of doc.getPages()) assert.deepEqual(p.getSize(),{width:792,height:612});
   },device);
   if(!existsSync(files('sample.heic'))) record({engine,id:'HEIC fixture',status:'blocked'});
-  for(const [slug,name,action,mime] of [
+  for(const [slug,name,action,mime,convertedName] of [
     ['photo-resizer','landscape.jpg','Process & Validate','image/jpeg'],
     ['signature-resizer','blue.png','Resize Signature',null],
-    ['jpg-to-png','small.jpg','Convert to PNG','image/png'],
-    ['png-to-jpg','blue.png','Convert to JPG','image/jpeg'],
-    ['jpg-to-webp','small.jpg','Convert to WEBP','image/webp'],
-    ['png-to-webp','square.png','Convert to WEBP','image/webp'],
-    ['webp-to-jpg','pattern.webp','Convert to JPG','image/jpeg'],
+    ['jpg-to-png','small.jpg','Convert to PNG','image/png','small.png'],
+    ['png-to-jpg','blue.png','Convert to JPG','image/jpeg','blue.jpg'],
+    ['jpg-to-webp','small.jpg','Convert to WEBP','image/webp','small.webp'],
+    ['png-to-webp','square.png','Convert to WEBP','image/webp','square.webp'],
+    ['webp-to-jpg','pattern.webp','Convert to JPG','image/jpeg','pattern.jpg'],
     ['compress-image-to-kb','small.jpg','Compress to target KB',null],
     ['bulk-image-compressor','square.png','Compress batch','image/jpeg'],
     ...(existsSync(files('sample.heic'))?[['heic-converter','sample.heic','Convert HEIC batch','image/jpeg']]:[]),
@@ -367,7 +395,17 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
       await page.locator('#photo-control-2').fill('400');
     }
     await page.getByRole('button',{name:action,exact:true}).click();
-    const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:/^Download(?! all)/i}).first().click()]);
+    const control = convertedName
+      ? page.getByRole('link',{name:/^Download /i})
+      : page.getByRole('button',{name:/^Download(?! all)/i}).first();
+    if (convertedName) {
+      const preview = page.getByAltText('Converted result');
+      await preview.evaluate(image => image.decode());
+      assert.equal(await control.getAttribute('href'), await preview.getAttribute('src'));
+      assert.equal(await control.getAttribute('download'), convertedName);
+    }
+    const [download]=await Promise.all([page.waitForEvent('download'),control.click()]);
+    if (convertedName) assert.equal(download.suggestedFilename(), convertedName);
     const bytes=readFileSync(await download.path());
     row.outputBytes=bytes.length;
     if(mime==='application/pdf') {

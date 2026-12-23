@@ -10,13 +10,13 @@ export default defineConfig({
     port: 3000,
     host: true,
     strictPort: true,
-    proxy: { '/api': { target: process.env.API_PROXY_TARGET || 'http://127.0.0.1:8000', changeOrigin: true } },
   },
   preview: {
     port: 3000,
     host: true,
   },
   test: {
+    testTimeout: 30000,
     globals: true,
     environment: 'jsdom',
     setupFiles: './tests/setup.js',

@@ -33,7 +33,7 @@ export default function AdSlot({ slotId = '', variant = 'banner', label = 'Adver
       return (
         <aside
           aria-label="Advertisement slot placeholder"
-          className={`flex items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-3 text-xs text-slate-400 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-500 ${SIZE_CLASSES[variant] || SIZE_CLASSES.banner} ${className}`}
+          className={`flex items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-3 text-xs text-slate-400 dark:border-ff-border dark:bg-ff-card/50 dark:text-ff-muted ${SIZE_CLASSES[variant] || SIZE_CLASSES.banner} ${className}`}
         >
           <span>{label} (AdSense disabled until approval)</span>
         </aside>
@@ -45,9 +45,9 @@ export default function AdSlot({ slotId = '', variant = 'banner', label = 'Adver
   return (
     <aside
       aria-label="Advertisement"
-      className={`overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${SIZE_CLASSES[variant] || SIZE_CLASSES.banner} ${className}`}
+      className={`overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-ff-border dark:bg-ff-card ${SIZE_CLASSES[variant] || SIZE_CLASSES.banner} ${className}`}
     >
-      <div className="px-2 pt-1 text-[10px] uppercase tracking-wider text-slate-400">{label}</div>
+      <div className="px-2 pt-1 text-[10px] uppercase tracking-wider text-slate-400 dark:text-ff-muted">{label}</div>
       <ins
         ref={adRef}
         className="adsbygoogle block"

@@ -15,7 +15,7 @@ export default function ImageComparison({ before, after }) {
       <span className="absolute inset-y-0 border-l-2 border-white shadow" style={{left:position+'%'}} />
     </div>
     <figcaption className="mt-1 flex justify-between text-xs"><span>{original}</span><span>{output}</span></figcaption>
-    <input type="range" min="0" max="100" value={position} className="w-full accent-indigo-600"
+    <input type="range" min="0" max="100" value={position} className="w-full accent-indigo-600 dark:accent-ff-accent"
       aria-label={hi ? 'मूल और परिणाम की तुलना करें' : 'Compare original and compressed image'}
       aria-valuetext={position + '% ' + original} onChange={e => setPosition(Number(e.target.value))} />
   </figure>;

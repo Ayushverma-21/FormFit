@@ -19,8 +19,8 @@ const targets = [...footer.querySelectorAll('a')].map(a => a.getAttribute('href'
 assert.equal(targets.length, new Set(targets).size);
 assert.equal(targets.length, 21);
 assert.equal(footer.querySelectorAll('nav').length, 4);
-assert.equal(footer.querySelectorAll('button[aria-controls]').length, 4);
-for (const button of footer.querySelectorAll('button[aria-controls]')) {
+assert.equal(footer.querySelectorAll('.ff-footer-group button[aria-controls]').length, 4);
+for (const button of footer.querySelectorAll('.ff-footer-group button[aria-controls]')) {
   assert.ok(doc.getElementById(button.getAttribute('aria-controls')).querySelector('a'));
 }
 
@@ -44,7 +44,7 @@ for (const width of widths) {
   assert.equal(value('.ff-footer-panel','visibility',width),width < 768 ? 'hidden' : undefined);
   assert.equal(value('.ff-footer-panel[data-expanded=true]','visibility',width),width < 768 ? 'visible' : undefined);
   assert.equal(value('.ff-footer','background',width),'#f1f5f9');
-  assert.equal(value('.dark .ff-footer','background',width),'#111827');
+  assert.equal(value('.dark .ff-footer','background',width),'#010409');
   assert.equal(value('.ff-footer','overflow-wrap',width),'anywhere');
 }
 assert.equal(value('.w-\\[168px\\]','width',320),'168px');
