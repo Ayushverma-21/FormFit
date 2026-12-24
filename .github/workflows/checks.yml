@@ -50,10 +50,25 @@ jobs:
       - name: Run isolated browser audit
         timeout-minutes: 35
         run: |
+          mkdir -p test-results
           node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 --strictPort > test-results/preview.log 2>&1 &
           server=$!
-          trap 'kill "$server" || true' EXIT
-          curl --fail --retry 15 --retry-connrefused --retry-delay 1 -sS http://127.0.0.1:4173/ -o /dev/null
+          trap 'kill "$server" 2>/dev/null || true; wait "$server" || true' EXIT
+          ready=false
+          for attempt in {1..30}; do
+            kill -0 "$server" 2>/dev/null || break
+            if status=$(curl -s --max-time 2 -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/) &&
+               [[ "$status" == 2?? ]] && kill -0 "$server" 2>/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$ready" != true ]]; then
+            echo "::error::Vite preview did not become ready (last HTTP status ${status:-unavailable})"
+            cat test-results/preview.log
+            exit 1
+          fi
           npm run test:e2e
       - name: Check frontend dependencies
         if: always()

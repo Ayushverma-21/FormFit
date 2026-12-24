@@ -92,6 +92,10 @@ async function verify(browser, name, width) {
       await pdf.tap();
       await nav.locator('a[href="/pdf-tools"]').tap();
       await page.waitForURL(origin+'/pdf-tools');
+      // The URL changes before React commits the route and closes the drawer.
+      // The desktop nav stays mounted, so it can signal the commit even on mobile.
+      await header.locator('#desktop-navigation [aria-controls=nav-pdf][data-active=true]').waitFor({state:'attached'});
+      await nav.waitFor({state:'detached'});
       await check('/pdf-tools',2);
       await nav.screenshot({path:output+'/'+name+'-'+width+'.png'});
       await chooseLanguage(nav.locator('#mobile-language'),'hi');

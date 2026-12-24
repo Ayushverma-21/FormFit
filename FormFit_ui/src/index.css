@@ -197,6 +197,8 @@
 
 @layer base {
   html {
+    /* Keep native viewport scrollbars so media queries use the full viewport. */
+    scrollbar-color: var(--ff-border) var(--ff-bg);
     scrollbar-gutter: stable;
     overflow-y: scroll;
     background-color: var(--ff-bg);
@@ -222,26 +224,16 @@
     scrollbar-color: var(--ff-border) var(--ff-bg);
   }
 
-  /* Keep every scrollbar gutter at one native width across themes and controls. */
-  html::-webkit-scrollbar,
-  body::-webkit-scrollbar,
-  *:not(.ff-drawer)::-webkit-scrollbar { width: 12px; height: 12px; }
-  html::-webkit-scrollbar-track,
-  body::-webkit-scrollbar-track,
-  *:not(.ff-drawer)::-webkit-scrollbar-track { background: var(--ff-bg); }
-  html::-webkit-scrollbar-thumb,
-  body::-webkit-scrollbar-thumb,
-  *:not(.ff-drawer)::-webkit-scrollbar-thumb {
+  /* Custom scrollbar dimensions apply only to nested scroll areas. */
+  body *:not(.ff-drawer)::-webkit-scrollbar { width: 12px; height: 12px; }
+  body *:not(.ff-drawer)::-webkit-scrollbar-track { background: var(--ff-bg); }
+  body *:not(.ff-drawer)::-webkit-scrollbar-thumb {
     background: var(--ff-border);
     border: 3px solid var(--ff-bg);
     border-radius: 999px;
   }
-  html::-webkit-scrollbar-thumb:hover,
-  body::-webkit-scrollbar-thumb:hover,
-  *:not(.ff-drawer)::-webkit-scrollbar-thumb:hover { background: var(--ff-muted); }
-  html::-webkit-scrollbar-corner,
-  body::-webkit-scrollbar-corner,
-  *:not(.ff-drawer)::-webkit-scrollbar-corner { background: var(--ff-bg); }
+  body *:not(.ff-drawer)::-webkit-scrollbar-thumb:hover { background: var(--ff-muted); }
+  body *:not(.ff-drawer)::-webkit-scrollbar-corner { background: var(--ff-bg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

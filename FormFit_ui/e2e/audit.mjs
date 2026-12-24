@@ -10,7 +10,7 @@ import { inspectImageBytes } from '../src/utils/imageSafety.js';
 const require = createRequire(import.meta.url);
 const playwright = require('playwright-core');
 const origin = process.env.QA_DOCKER ? 'http://127.0.0.1:4310' : 'http://127.0.0.1:4173';
-const widths = [320,360,375,390,414,480,640,768,1023,1024,1152,1223,1279,1280,1440,1920];
+const widths = [320,360,375,390,414,425,480,640,767,768,769,820,1023,1024,1025,1152,1223,1279,1280,1440,1920];
 const files = name => 'test-results/fixtures/'+name;
 const out = 'test-results/e2e';
 mkdirSync(out,{recursive:true});
@@ -90,7 +90,7 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
 
   await run('footer','/faq',async page=>{
     const footer=page.locator('footer');
-    for (const width of [320,375,390,480,768,1024,1280,1440,1920]) {
+    for (const width of widths) {
       await page.setViewportSize({width,height:780});
       for (const lang of ['en','hi']) {
         await chooseLanguage(footer.locator('#footer-language'),lang);
@@ -114,7 +114,7 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
             };
           });
           assert.ok(layout.loaded && layout.width>=160 && layout.width<=180);
-          assert.equal(layout.columns,width<768?1:width<1024?2:5);
+          assert.equal(layout.columns,width<768?1:width<1024?2:5,`footer at ${width}px (${lang}, dark=${dark}) has ${layout.columns} columns`);
           assert.equal(layout.overflow,false);
           if(width<768) {
             for (const button of await footer.locator('.ff-footer-group button[aria-expanded]').all()) {
@@ -162,7 +162,9 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
         const logo=header.querySelector('img').getBoundingClientRect();
         const search=header.querySelector('[aria-controls=tool-finder]').getBoundingClientRect();
         const menu=header.querySelector('[aria-controls="mobile-navigation"]');
-        const nav=header.querySelector('nav').getBoundingClientRect();
+        const nav=header.querySelector('#desktop-navigation').getBoundingClientRect();
+        if (matchMedia('(min-width: 1024px)').matches !== (innerWidth >= 1024)) errors.push('desktop media query');
+        if ((nav.width > 0) !== (innerWidth >= 1024)) errors.push('desktop breakpoint');
         if (nav.width && (nav.left < logo.right || nav.right > search.left)) errors.push('desktop links overlap');
         if (logo.width < 94 || logo.right > search.left) errors.push('logo collision');
         if (search.width < 36 || search.right > header.querySelector('#theme').getBoundingClientRect().left) errors.push('search button overlap');
@@ -241,12 +243,20 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
     });
   }
   await run('discovery','/',async page=>{
-    for(const width of [320,375,390,480,768,1024,1280,1440,1920]) {
+    for(const width of widths) {
       await page.setViewportSize({width,height:720});
       const mobile = width < 1024;
       if (mobile) await page.locator('[aria-controls=mobile-navigation]').click();
       const nav = page.locator(mobile ? '#mobile-navigation' : '#desktop-navigation');
       const trigger = nav.getByRole('button',{name:'Image Tools'});
+      if (!mobile) {
+        await trigger.hover();
+        assert.equal(await trigger.getAttribute('aria-expanded'),'false');
+        await trigger.press('Enter');
+        await page.locator('#nav-image a').first().waitFor();
+        await page.keyboard.press('Escape');
+        assert.ok(await trigger.evaluate(el=>document.activeElement===el));
+      }
       await trigger.click();
       const panel = page.locator(mobile ? '#drawer-image' : '#nav-image');
       await panel.getByRole('link',{name:'Image Compressor',exact:true}).waitFor();
@@ -335,7 +345,12 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
     const colour=page.locator('main select').first();
     for(const [value,expected] of [['#FFFFFF',[255,255,255,255]],['#ADD8E6',[173,216,230,255]],['transparent',[0,0,0,0]]]) {
       await preview.waitFor();
-      if(value!=='#FFFFFF') await colour.selectOption(value);
+      if(value!=='#FFFFFF') {
+        // The previous preview can still be visible until the new export starts.
+        const previous=await preview.getAttribute('src');
+        await colour.selectOption(value);
+        await preview.and(page.locator(`[src]:not([src="${previous}"])`)).waitFor();
+      }
       await preview.waitFor();
       const url=await preview.getAttribute('src');
       const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download',exact:true}).click()]);
