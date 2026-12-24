@@ -378,10 +378,11 @@
   height: 2.5rem;
   white-space: nowrap;
 }
-/* Reserve space for both English and Hindi labels, including the chevron. */
-#desktop-navigation > .ff-nav-link { min-width: 4.5rem; justify-content: center; }
-#desktop-navigation > div > button { min-width: 8rem; }
-#desktop-navigation > div > button[aria-controls="nav-pdf"] { min-width: 7.25rem; }
+/* Fixed slots keep bounds identical across English/Hindi labels and fallback fonts. */
+#desktop-navigation > .ff-nav-link { width: 5rem; justify-content: center; }
+#desktop-navigation > .ff-nav-link:last-child { width: 5.25rem; }
+#desktop-navigation > div > button { width: 9rem; }
+#desktop-navigation > div > button[aria-controls="nav-pdf"] { width: 8rem; }
 /* Keep all primary controls above the expanded list when switching sections. */
 /* Some WebKit scrollbars consume space only once content overflows. */
 .ff-drawer { display: flex; flex-direction: column; scrollbar-gutter: stable; overflow-y: scroll; }

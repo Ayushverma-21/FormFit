@@ -64,4 +64,19 @@ css.walkRules(rule => {
   navHoverRules += 1;
 });
 assert.ok(navHoverRules >= 3, 'compiled CSS includes guarded navbar hover rules');
+const fixedSlots = new Map();
+css.walkRules(rule => {
+  for (const selector of rule.selectors) {
+    if (!selector.startsWith('#desktop-navigation')) continue;
+    const normalized = selector.replace(/\s+/g, '').replace(/["']/g, '');
+    rule.walkDecls(decl => {
+      assert.notEqual(decl.prop, 'min-width', 'desktop slots must not grow with fallback font metrics: ' + normalized);
+      if (decl.prop === 'width') fixedSlots.set(normalized, decl.value);
+    });
+  }
+});
+assert.equal(fixedSlots.get('#desktop-navigation>.ff-nav-link'), '5rem', 'Home slot width');
+assert.equal(fixedSlots.get('#desktop-navigation>.ff-nav-link:last-child'), '5.25rem', 'Guides slot width');
+assert.equal(fixedSlots.get('#desktop-navigation>div>button'), '9rem', 'Image and Exam slot width');
+assert.equal(fixedSlots.get('#desktop-navigation>div>button[aria-controls=nav-pdf]'), '8rem', 'PDF slot width');
 console.log('Navbar utility checks passed at ' + widths.length + ' widths');
