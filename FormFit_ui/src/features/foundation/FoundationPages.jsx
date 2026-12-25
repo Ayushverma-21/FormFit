@@ -60,7 +60,7 @@ export function ToolDirectory({ standalone = false }) {
 
 export function HomePage() {
   const { t } = useTranslation('foundation');
-  useDocumentHead({ title: `FormFit — ${t('heading')}`, description: t('intro') });
+  useDocumentHead({ title: 'FormFit', description: t('intro') });
   return <>
     <HomeHero />
     <ToolDirectory />

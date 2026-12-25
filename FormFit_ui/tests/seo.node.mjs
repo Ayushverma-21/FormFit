@@ -7,6 +7,7 @@ const pages = publicPaths.map(route => pageMetadata(route));
 assert.equal(new Set(publicPaths).size, publicPaths.length);
 assert.equal(new Set(pages.map(page => page.title)).size, pages.length);
 for (const lang of ['en', 'hi']) {
+  assert.equal(pageMetadata('/', lang).title, 'FormFit');
   const localized = publicPaths.map(route => pageMetadata(route, lang));
   assert.equal(new Set(localized.map(page => page.title)).size, localized.length, `unique ${lang} titles`);
   assert.ok(localized.every(page => page.title && page.description), `complete ${lang} metadata`);

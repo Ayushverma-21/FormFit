@@ -56,7 +56,7 @@ export default function HomePage() {
   const [recentExams, setRecentExams] = useState([]);
 
   useDocumentHead({
-    title: 'FormFit – Resize Photos & Documents for Any Application',
+    title: 'FormFit',
     description:
       'Free online tools to resize, compress, crop and convert your photos, signatures and documents for government exams and online applications.',
     canonicalPath: '/',

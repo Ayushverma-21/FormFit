@@ -16,10 +16,10 @@ export default function App() {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
     root.style.colorScheme = theme;
+    document.querySelector('link[rel="icon"]')?.setAttribute('href', theme === 'dark' ? '/favicon-dark.svg' : '/favicon.svg');
     const background = getComputedStyle(root).getPropertyValue('--ff-bg').trim();
     root.style.backgroundColor = background;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
-    document.querySelector('link[rel="icon"]')?.setAttribute('href', theme === 'dark' ? '/favicon-dark.svg' : '/favicon.svg');
   }, [theme]);
 
   return (

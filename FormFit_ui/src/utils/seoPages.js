@@ -52,7 +52,7 @@ export function pageMetadata(path, language = 'en') {
     title = `${tool.size ? t.sizeToolTitle.replace('{{size}}', tool.size) : t[tool.slug][0]} | FormFit`;
     description = tool.size ? t.sizeToolDescription.replace('{{size}}', tool.size) : t[tool.slug][1];
     indexable = true;
-  } else if (path === '/') { title = `FormFit — ${t.heading}`; description = t.intro; indexable = true; }
+  } else if (path === '/') { title = 'FormFit'; description = t.intro; indexable = true; }
   else if (path === '/all-tools') { title = `${t.all} | FormFit`; description = t.toolsIntro; indexable = true; }
   else if (path === '/about') { title = `${t.about} | FormFit`; description = aboutCopy[lang].metaDescription; indexable = true; }
   else if (path === '/contact') { title = `${contactCopy[lang].metaTitle} | FormFit`; description = contactCopy[lang].metaDescription; }
