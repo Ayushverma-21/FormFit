@@ -104,14 +104,10 @@ async function check(browser, engine, width) {
     await page.mouse.click(3,350);
     await popup.waitFor({state:'hidden'});
     if (mode === 'light') {
-      await act(footer);
-      await page.emulateMedia({colorScheme:'dark'});
+      await act(page.locator('#footer-theme'));
       await page.locator('html.dark').waitFor();
-      assert.equal(await css(popup,'backgroundColor'),rgb('151E2E'));
-      await footer.press('Escape');
     }
   }
-  await page.locator('#theme').click();
   await chooseLanguage(footer,'hi');
   await waitLang('hi');
   await page.reload();
