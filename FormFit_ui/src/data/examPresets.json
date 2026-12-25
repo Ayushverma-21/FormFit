@@ -1,0 +1,13 @@
+[
+  {
+    "category": "banking",
+    "exam": "IBPS CRP PO/MT XV",
+    "year": 2025,
+    "photo": { "preferredPixels": [200, 230], "sizeKB": [20, 50] },
+    "signature": { "preferredPixels": [140, 60], "sizeKB": [10, 20] },
+    "formats": ["JPG", "JPEG"],
+    "livePhotoAlsoRequired": true,
+    "source": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XV_10.7.25.pdf#page=38",
+    "verifiedOn": "2026-12-25"
+  }
+]

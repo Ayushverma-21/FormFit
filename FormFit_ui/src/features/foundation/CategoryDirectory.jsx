@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheck } from 'lucide-react';
+import ExamCategorySection from '../../components/exams/ExamCategorySection';
 import ToolCard from './ToolCard';
 import Breadcrumbs from '../../components/common/Breadcrumbs';
 import { groupedTools, groups } from './catalog';
@@ -18,7 +19,7 @@ export default function CategoryDirectory({ category }) {
   const meta = pageMetadata(path,lang);
   useDocumentHead({ ...meta, canonicalPath:path });
   const label = key => groups[key][Number(hi)];
-  const guides = articles.filter(article => article.category === (category === 'image' ? 'images' : category));
+  const guides = articles.filter(article => category === 'image' ? ['images', 'compression'].includes(article.category) : article.category === category);
   return <div className="ff-directory mx-auto max-w-7xl px-4 py-7 sm:px-6">
     <Breadcrumbs items={[{label:t('all'),to:'/all-tools'},{label:t(category)}]} />
     <div className="flex flex-wrap items-center gap-3">
@@ -40,6 +41,7 @@ export default function CategoryDirectory({ category }) {
       <h2 className="mb-3 text-xl font-bold">{label(key)}</h2>
       <div className="ff-tool-grid">{tools.map(tool => <ToolCard key={tool.id} tool={tool} />)}</div>
     </section>)}
+    {category === 'exam' && <div className="mt-9"><ExamCategorySection /></div>}
     <section className="mt-8"><h2 className="mb-3 text-xl font-bold">{hi ? 'संबंधित गाइड' : 'Related guides'}</h2>
       {category === 'exam' && <Link className="block py-2 underline" to="/exam-photo-resizer">{hi ? 'परीक्षा के आधिकारिक स्रोत' : 'Official examination sources'}</Link>}
       {guides.map(article => <Link key={article.slug} className="block py-2 underline" to={'/articles/' + article.slug}>{article.title[lang]}</Link>)}

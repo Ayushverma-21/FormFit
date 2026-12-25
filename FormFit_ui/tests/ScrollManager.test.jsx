@@ -132,7 +132,7 @@ it('leaves intentional category scrolling alone and resets a card and keyboard s
 
 it('opens every internal footer destination from a scrolled page and preserves its route', async () => {
   start('/data-retention');
-  const paths = [...document.querySelectorAll('footer a[href]:not([href="/sitemap.xml"])')]
+  const paths = [...document.querySelectorAll('footer a[href^="/"]:not([href="/sitemap.xml"])')]
     .map(link => link.pathname);
   expect(paths).toHaveLength(20);
   for (const path of paths) {

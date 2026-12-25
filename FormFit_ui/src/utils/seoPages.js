@@ -5,10 +5,12 @@ import { aboutCopy } from '../features/foundation/content/aboutContent.js';
 import { contactCopy } from '../features/foundation/content/contactContent.js';
 import { articleBySlug, articles, articlesCopy } from '../features/foundation/content/articlesContent.js';
 import { legalContent } from '../pages/legal/content.js';
+import { examCategories } from '../data/examCategories.js';
 
 const languageOf = language => (language === 'hi' ? 'hi' : 'en');
 
 export const publicPaths = [
+  ...examCategories.map(category => category.path),
   ...categories.map(category => '/' + category + '-tools'),
   '/', '/exam-photo-resizer', '/all-tools', '/about', '/contact', '/faq', '/articles',
   ...articles.map(article => `/articles/${article.slug}`),
@@ -19,6 +21,15 @@ export const publicPaths = [
 export function pageMetadata(path, language = 'en') {
   const lang = languageOf(language);
   const t = foundationTranslations[lang] || foundationTranslations.en;
+  const exam = examCategories.find(item => item.path === path);
+  if (exam) {
+    const label = lang === 'hi' ? 'फ़ोटो, हस्ताक्षर और PDF टूल्स' : 'Photo, Signature & PDF Tools';
+    return {
+      path, indexable: true, image: exam.image,
+      title: `${exam.name[lang]} ${label} | FormFit`,
+      description: `${exam.description[lang]} ${exam.exams[lang]}.`,
+    };
+  }
   const directory = categories.find(category => path === '/' + category + '-tools');
   const tool = registry.find(item => item.route === path);
   const article = path.startsWith('/articles/') ? articleBySlug.get(path.slice('/articles/'.length)) : null;
@@ -46,11 +57,10 @@ export function pageMetadata(path, language = 'en') {
   else if (path === '/about') { title = `${t.about} | FormFit`; description = aboutCopy[lang].metaDescription; indexable = true; }
   else if (path === '/contact') { title = `${contactCopy[lang].metaTitle} | FormFit`; description = contactCopy[lang].metaDescription; }
   else if (path === '/faq') { title = `${faqPageCopy[lang].heading} | FormFit`; description = t.faqDescription; indexable = true; }
-  else if (path === '/articles') { title = `${articlesCopy[lang].heading} | FormFit`; description = t.articlesIntro; indexable = true; }
+  else if (path === '/articles') { return { path, title: articlesCopy[lang].heading + ' | FormFit', description: articlesCopy[lang].intro, indexable: true, image: '/guides/compress-image-to-exact-kb.jpg' }; }
   else if (article) {
     title = `${article.title[lang] || article.title.en} | FormFit`;
-    description = article.excerpt[lang] || article.excerpt.en;
-    indexable = true;
+    return { path, title, description: article.excerpt[lang], indexable: true, ogType: 'article', image: '/guides/' + article.slug + '.jpg' };
   } else if (legalContent[path]) { const content = legalContent[path][lang] || legalContent[path].en; title = `${content[0]} | FormFit`; description = content[1][0]; indexable = true; }
   else { title = `${t.notFound} | FormFit`; description = t.disclaimer; }
   return { path, title, description, indexable };

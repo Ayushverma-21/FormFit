@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadEnv } from 'vite';
@@ -9,6 +9,7 @@ const root = process.cwd();
 const env = { ...loadEnv('production', root, 'VITE_'), ...process.env };
 const site = siteOrigin(env.VITE_SITE_URL);
 const output = path.resolve(root, 'dist');
+await cp(path.resolve(root, 'src/assets/exams'), path.join(output, 'exams'), { recursive: true });
 const template = await readFile(path.join(output, 'index.html'), 'utf8');
 const { render } = await import(pathToFileURL(path.resolve(root, 'dist-ssr/entry-server.js')).href);
 const pages = publicPaths.map(route => pageMetadata(route));

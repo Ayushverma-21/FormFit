@@ -8,6 +8,8 @@ import FAQPage from '../features/foundation/FAQPage';
 import ContactPage from '../features/foundation/ContactPage';
 import AboutPage from '../features/foundation/AboutPage';
 import ArticlesPage, { ArticlePage } from '../features/foundation/ArticlesPage';
+import { examCategories } from '../data/examCategories';
+import ExamCategoryPage from '../pages/exam-tools/ExamCategoryPage';
 import CategoryDirectory from '../features/foundation/CategoryDirectory';
 import { categories, foundationTools, fileSizeTools } from '../features/foundation/catalog';
 import { toolAliases } from '../features/foundation/toolRoutes';
@@ -163,6 +165,7 @@ export default function FoundationRoutes() {
             <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/all-tools" element={<DirectoryPage />} />
+            {examCategories.map(category => <Route key={category.path} path={category.path} element={<ExamCategoryPage category={category} />} />)}
             {categories.map(category => <Route key={category} path={'/' + category + '-tools'} element={<CategoryDirectory category={category} />} />)}
             <Route path="/bulk-resize" element={<Navigate to="/bulk-image-resizer" replace />} />
             {Object.entries(toolElements).map(([slug, element]) => (

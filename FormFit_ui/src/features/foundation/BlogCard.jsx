@@ -1,36 +1,40 @@
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Clock3 } from 'lucide-react';
+import { ArrowRight, Clock3 } from 'lucide-react';
 import { articlesCopy } from './content/articlesContent';
-import { categoryTitle, formatDate, pick, readingLabel } from './articleDisplay';
+import { categoryTitle, formatDate, readingLabel } from './articleDisplay';
+import ArticleThumbnail from './ArticleThumbnail';
 
-export default memo(function BlogCard({ article, lang }) {
-  const title = pick(article.title, lang);
-  const date = article.updated && formatDate(article.updated, lang);
-  const updated = date && articlesCopy[lang].updated.replace('{{date}}', date);
+export function ArticleByline({ article, lang, full = false }) {
+  const hi = lang === 'hi';
+  const date = value => <time dateTime={value}>{formatDate(value, lang)}</time>;
+  return <div className="ff-summary flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-5">
+    <span className="font-semibold text-ff-heading">{hi ? 'FormFit संपादकीय टीम' : 'FormFit Editorial Team'}</span>
+    {article.published && <span>{hi ? 'प्रकाशित' : 'Published'} {date(article.published)}</span>}
+    {full && !article.published && <span>{hi ? 'पहली प्रकाशन तिथि उपलब्ध नहीं है' : 'Original publication date unavailable'}</span>}
+    {(full || !article.published) && <span>{hi ? 'अपडेट' : 'Updated'} {date(article.updated)}</span>}
+  </div>;
+}
 
-  return (
-    <article className="h-full min-w-0">
-      <Link to={`/articles/${article.slug}`} className="ff-listing overflow-hidden" aria-label={title}>
-        <div className="aspect-video shrink-0 overflow-hidden">
-          <img className="ff-cover h-full w-full object-cover" src={`/guides/${article.slug}.svg`}
-            alt="" width="480" height="270" loading="lazy" decoding="async" />
+export default memo(function BlogCard({ article, lang, returnSearch = '', heading: Heading = 'h3' }) {
+  const title = article.title[lang];
+  return <article className="h-full min-w-0">
+    <Link to={`/articles/${article.slug}`} state={{ returnSearch }} className="ff-listing overflow-hidden" aria-label={title}>
+      <ArticleThumbnail article={article} lang={lang} />
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="ff-action rounded-md bg-ff-accent-bg px-2 py-1 font-semibold dark:text-ff-accent">{categoryTitle(article.category, lang)}</span>
+          <span className="ff-summary inline-flex items-center gap-1"><Clock3 size={14} aria-hidden="true" />{readingLabel(article, lang)}</span>
         </div>
-        <div className="flex flex-1 flex-col p-5">
-          <div className="flex items-start justify-between gap-2">
-            <span className="ff-action text-xs font-semibold leading-5">{categoryTitle(article.category, lang)}</span>
-            <ArrowUpRight className="ff-card-arrow" size={18} aria-hidden="true" />
-          </div>
-          <h3 className="mt-2 line-clamp-2 text-lg font-bold leading-7 tracking-tight" title={title}>{title}</h3>
-          <p className="ff-summary mb-5 mt-2 line-clamp-3 text-sm leading-6">{pick(article.excerpt, lang)}</p>
-          <div className="ff-summary mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs leading-5">
-            <span className="inline-flex items-center gap-1.5">
-              <Clock3 size={14} aria-hidden="true" />{readingLabel(article, lang)}
-            </span>
-            {date && <time dateTime={article.updated} aria-label={updated} title={updated}>{date}</time>}
-          </div>
+        <Heading className="mt-3 text-xl font-bold leading-7 tracking-tight">{title}</Heading>
+        <p className="ff-summary mb-5 mt-2 text-sm leading-6">{article.excerpt[lang]}</p>
+        <div className="mt-auto border-t border-ff-border pt-3">
+          <ArticleByline article={article} lang={lang} />
+          <span className="ff-action mt-3 flex items-center justify-between text-sm font-semibold">
+            {articlesCopy[lang].readGuide}<ArrowRight className="ff-card-arrow" size={18} aria-hidden="true" />
+          </span>
         </div>
-      </Link>
-    </article>
-  );
+      </div>
+    </Link>
+  </article>;
 });

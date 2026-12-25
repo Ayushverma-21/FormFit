@@ -44,7 +44,7 @@ export default function NavigationMenus({ mobile = false, panel, toggle }) {
   const path = canonicalPath(pathname);
   const current = registry.find(tool => tool.route === path)?.category
     ?? categories.find(category => path === '/' + category + '-tools')
-    ?? (path === '/exam-photo-resizer' ? 'exam' : undefined);
+    ?? (path === '/exam-photo-resizer' || path.startsWith('/exam-tools/') ? 'exam' : undefined);
   const expand = key => setSection(previous => key === previous ? '' : key);
   return <nav id={mobile ? 'mobile-navigation' : 'desktop-navigation'} aria-label={t('menu')}
     data-section-open={mobile && section ? 'true' : undefined}

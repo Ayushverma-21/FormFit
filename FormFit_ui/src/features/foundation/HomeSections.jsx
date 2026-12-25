@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
+import ExamCategorySection from '../../components/exams/ExamCategorySection';
 import ToolCard from './ToolCard';
 import BlogCard from './BlogCard';
 import { fileSizeTools } from './catalog';
@@ -46,18 +47,9 @@ export default function HomeSections() {
         </ol>
       </section>
 
-      <section aria-labelledby="exam-overview" className="ff-card rounded-2xl border-slate-200/90 p-6 shadow-none dark:border-ff-border sm:p-8">
+      <section aria-labelledby="exam-overview" className="text-ff-heading">
         <h2 id="exam-overview" className="text-2xl font-bold tracking-tight">{t('exam')}</h2>
-        <p className="mt-2.5 max-w-3xl text-slate-600 dark:text-ff-heading">{t('examPreview')}</p>
-        <ul className="mt-5 flex flex-wrap gap-2.5">
-          {['SSC', 'RRB', 'UPSC', 'IBPS / SBI', 'JEE / NEET / CUET', 'UP Police'].map(name => (
-            <li key={name} className="rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-sm font-medium text-slate-700 dark:border-ff-border dark:bg-ff-card dark:text-ff-heading">
-              {name}
-            </li>
-          ))}
-        </ul>
-        <h3 className="mt-6 text-sm font-semibold text-slate-900 dark:text-ff-heading">{t('verifiedTitle')}</h3>
-        <p className="mt-1.5 text-sm text-slate-600 dark:text-ff-heading">{t('verifiedEmpty')}</p>
+        <div className="mt-4"><ExamCategorySection /></div>
         <Link to="/exam-photo-signature" className="ff-btn-secondary mt-5">{t('exam-photo-signature.0')}</Link>
       </section>
 

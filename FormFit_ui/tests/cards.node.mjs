@@ -54,7 +54,7 @@ function columns(selector, width) {
 for (const width of [320, 360, 375, 390, 414, 480, 640, 768, 1024, 1280, 1440, 1920]) {
   const expected = width < 480 ? 1 : width < 1024 ? 2 : 3;
   assert.equal(columns('.ff-tool-grid', width), width >= 1280 ? 4 : expected, 'tools at ' + width);
-  assert.equal(columns('.ff-blog-grid', width), expected, 'articles at ' + width);
+  assert.equal(columns('.ff-blog-grid', width), width < 768 ? 1 : width < 1024 ? 2 : 3, 'articles at ' + width);
 }
 
 const directory = page('/all-tools');
@@ -67,11 +67,12 @@ for (const tool of [...foundationTools, ...fileSizeTools]) {
   assert.ok(existsSync('dist' + (tool.path ?? '/' + tool.slug) + '/index.html'), tool.slug);
 }
 const index = page('/articles');
-assert.equal(index.querySelectorAll('.ff-blog-grid .ff-listing').length, articles.length);
+assert.equal(index.querySelectorAll('.ff-blog-grid .ff-listing').length, 6);
 for (const article of articles) {
   const src = '/guides/' + article.slug + '.svg';
-  const img = index.querySelector('img[src="' + src + '"]');
-  assert.equal(img.getAttribute('loading'), 'lazy');
+  const img = page('/articles/' + article.slug).querySelector('img[src="' + src + '"]');
+  assert.equal(img.getAttribute('loading'), 'eager');
+  assert.ok(img.alt);
   const image = await loadImage('dist' + src);
   assert.equal(image.width / image.height, 16 / 9);
   assert.equal(image.width, img.width);
@@ -83,9 +84,9 @@ for (const doc of [home, directory, index, ...articles.map(item => page('/articl
   for (const link of doc.querySelectorAll('a.ff-listing')) {
     const href = link.getAttribute('href');
     assert.ok(existsSync('dist' + href + '/index.html'), href);
-    assert.ok(link.getAttribute('aria-label').includes(link.querySelector('h3').textContent));
+    assert.ok(link.getAttribute('aria-label').includes(link.querySelector('h2,h3').textContent));
     assert.equal(link.querySelector('a, button, input'), null);
     links++;
   }
 }
-console.log('PASS compiled card grids at twelve widths, six SVGs decoded and ' + links + ' prerendered links checked.');
+console.log('PASS compiled card grids at twelve widths, 24 SVGs decoded and ' + links + ' prerendered links checked.');

@@ -16,12 +16,12 @@ export function pageHtml(template, rendered, meta, site) {
     <link rel="canonical" href="${escapeMarkup(canonical)}" />
     <meta property="og:title" content="${escapeMarkup(meta.title)}" />
     <meta property="og:description" content="${escapeMarkup(meta.description)}" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="${escapeMarkup(site.origin)}/formfit-indigo.png" />
+    <meta property="og:type" content="${escapeMarkup(meta.ogType || 'website')}" />
+    <meta property="og:image" content="${escapeMarkup(site.origin + (meta.image || '/formfit-indigo.png'))}" />
     <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'FormFit', url: site.origin + '/' }).replace(/</g, '\\u003c')}</script>
     <meta property="og:url" content="${escapeMarkup(canonical)}" />`;
   return template.replace(/<title>[\s\S]*?<\/title>/gi, '')
-    .replace(/<meta\b[^>]*(?:name|property)=["'](?:description|robots|og:title|og:description|og:type|og:url)["'][^>]*>/gi, '')
+    .replace(/<meta\b[^>]*(?:name|property)=["'](?:description|robots|og:title|og:description|og:type|og:image|og:url)["'][^>]*>/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
     .replace('</head>', `${tags}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${rendered}</div>`);

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 const SITE_URL = import.meta.env.VITE_SITE_URL || 'http://localhost:3000';
 
-export default function useDocumentHead({ title, description, canonicalPath = '/', ogType = 'website' }) {
+export default function useDocumentHead({ title, description, canonicalPath = '/', ogType = 'website', image = '/formfit-indigo.png' }) {
   useEffect(() => {
     if (title) {
       document.title = title;
@@ -25,6 +25,8 @@ export default function useDocumentHead({ title, description, canonicalPath = '/
     setMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
 
     const canonicalHref = `${SITE_URL.replace(/\/$/, '')}${canonicalPath}`;
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalHref);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', new URL(image, SITE_URL).href);
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
@@ -32,5 +34,5 @@ export default function useDocumentHead({ title, description, canonicalPath = '/
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', canonicalHref);
-  }, [title, description, canonicalPath, ogType]);
+  }, [title, description, canonicalPath, ogType, image]);
 }

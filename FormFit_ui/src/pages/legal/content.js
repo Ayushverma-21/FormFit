@@ -1,7 +1,13 @@
 export const legalContent = {
   '/editorial-policy': {
-    en: ['Editorial Policy', ['FormFit guides explain file preparation. Examples illustrate settings and do not establish official requirements.', 'Check the latest notice from the issuing authority before submitting. Its instructions take precedence over examples here.', 'To flag an error, use Contact and include the page URL and a public source. Please leave personal documents out of your message.']],
-    hi: ['संपादकीय नीति', ['FormFit की गाइड फ़ाइल तैयार करने में मदद करती हैं। उदाहरण आधिकारिक नियम नहीं हैं।', 'आवेदन से पहले संबंधित संस्था की नवीनतम सूचना जाँचें। उसी के निर्देश मानें।', 'त्रुटि बताने के लिए संपर्क पेज पर पेज का लिंक और सार्वजनिक स्रोत दें। निजी दस्तावेज़ न भेजें।']],
+    en: ['Editorial Policy', ['FormFit guides start with a specific file problem. The FormFit Editorial Team byline identifies the site as the publisher. It makes no claim about individual qualifications.',
+      'Technical checks compare instructions with the current tool controls, processing code and relevant test cases. Examples illustrate decisions. They do not promise a file size, successful upload or acceptance.',
+      'AI assists with drafting, translation and illustrations. Checks include comparing claims against code or linked sources and running automated checks on content, links and page output. These checks can miss errors. We do not claim independent human review.',
+      'Exam guides name the cycle, cite an official notice or authority FAQ and show the verification date. Other cycles remain unverified. When a source changes, the correction process is to check the replacement, revise both languages and record the change date or withdraw the disputed instruction.', 'Check the latest notice from the issuing authority before submitting. Its instructions take precedence over examples here.', 'To flag an error, use Contact and include the page URL and a public source. Please leave personal documents out of your message.']],
+    hi: ['संपादकीय नीति', ['FormFit की गाइड फ़ाइल की किसी खास समस्या से शुरू होती हैं। संपादकीय टीम नाम प्रकाशक की पहचान है। इससे किसी व्यक्ति की योग्यता का दावा नहीं किया जाता।',
+      'तकनीकी निर्देशों को टूल के विकल्पों, कोड और संबंधित परीक्षणों से मिलाया जाता है। उदाहरण फ़ाइल आकार या आवेदन स्वीकृति की गारंटी नहीं देते।',
+      'लेखन, अनुवाद और चित्रों में एआई की सहायता ली गई है। दावों की कोड या स्रोत से तुलना और सामग्री, लिंक व पेज की स्वचालित जाँच में भी गलतियाँ छूट सकती हैं। स्वतंत्र मानवीय समीक्षा का दावा नहीं है।',
+      'परीक्षा लेखों में वर्ष, आधिकारिक अधिसूचना या प्रश्नोत्तर और जाँच की तिथि दी जाती है। अन्य चक्र अपुष्ट हैं। स्रोत बदलने पर नई सूचना जाँचकर दोनों भाषाओं में सुधार व तारीख दर्ज करना या विवादित निर्देश हटाना हमारी प्रक्रिया है।', 'आवेदन से पहले संबंधित संस्था की नवीनतम सूचना जाँचें। उसी के निर्देश मानें।', 'त्रुटि बताने के लिए संपर्क पेज पर पेज का लिंक और सार्वजनिक स्रोत दें। निजी दस्तावेज़ न भेजें।']],
   },
   '/terms': {
     en: ['Terms and Conditions', [

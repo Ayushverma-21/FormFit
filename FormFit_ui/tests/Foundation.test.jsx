@@ -276,8 +276,12 @@ describe('Supported foundation release', () => {
     mount();
     const footer = screen.getByRole('contentinfo', { name: 'FormFit footer' });
     expect(within(footer).getAllByRole('navigation')).toHaveLength(4);
-    expect(footer.querySelectorAll('a')).toHaveLength(21);
-    expect(new Set([...footer.querySelectorAll('a')].map(a => a.pathname)).size).toBe(21);
+    const navigationLinks = footer.querySelectorAll('a[href^="/"]');
+    expect(navigationLinks).toHaveLength(21);
+    expect(new Set([...navigationLinks].map(a => a.pathname)).size).toBe(21);
+    const email = within(footer).getByRole('link', { name: CONTACT_EMAIL });
+    expect(email).toHaveAttribute('href', 'mailto:' + CONTACT_EMAIL);
+    expect(footer.querySelector('.ff-footer-brand p').nextElementSibling).toBe(email);
     expect([...footer.querySelectorAll('#footer-popular a')].map(a => a.pathname)).toEqual([
       '/image-compressor','/compress-image-to-kb','/photo-resizer','/merge-pdf','/passport-photo-maker',
     ]);
@@ -434,19 +438,19 @@ describe('Supported foundation release', () => {
     window.history.replaceState({}, '', '/articles');
     mount();
     expect(screen.getByRole('heading', { name: 'Practical guides for photos, signatures and PDFs', level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('6 articles');
-    for (const article of articles) {
+    expect(screen.getByRole('status')).toHaveTextContent('24 articles');
+    for (const article of articles.slice(0, 6)) {
       const link = screen.getByRole('link', { name: article.title.en });
       expect(link).toHaveAttribute('href', '/articles/' + article.slug);
       expect(link.querySelector('img')).toHaveAttribute('src', '/guides/' + article.slug + '.svg');
       expect(link.querySelector('time')).toHaveAttribute('datetime', article.updated);
       expect(link).toHaveTextContent(article.readMinutes.en + ' min read');
     }
-    fireEvent.click(screen.getByRole('button', { name: 'Exam documents' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Exam Guides' }));
     expect(new URLSearchParams(window.location.search).get('category')).toBe('exam');
-    expect(screen.getByRole('status')).toHaveTextContent('1 article');
+    expect(screen.getByRole('status')).toHaveTextContent('5 articles');
     expect(screen.getByRole('link', { name: 'Exam photo and signature checklist: verify before you upload' })).toHaveAttribute('href', '/articles/exam-photo-signature-checklist');
-    fireEvent.click(screen.getByRole('button', { name: 'All topics' }));
+    fireEvent.click(screen.getByRole('button', { name: 'All Articles' }));
     fireEvent.change(screen.getByLabelText('Search articles'), { target: { value: 'HEIC' } });
     expect(new URLSearchParams(window.location.search).get('q')).toBe('HEIC');
     expect(screen.getByRole('status')).toHaveTextContent('1 article');
@@ -455,13 +459,13 @@ describe('Supported foundation release', () => {
     expect(screen.getByRole('status')).toHaveTextContent('0 articles');
     expect(screen.getByText('No articles match your search. Try another keyword or choose a different topic.')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Search articles'), { target: { value: '' } });
-    fireEvent.click(screen.getByRole('button', { name: 'All topics' }));
+    fireEvent.click(screen.getByRole('button', { name: 'All Articles' }));
     chooseHindi(screen.getByLabelText('Language'));
     await waitFor(() => expect(document.documentElement.lang).toBe('hi'));
     expect(screen.getByRole('heading', { name: 'फ़ोटो, हस्ताक्षर और PDF के व्यावहारिक गाइड', level: 1 })).toBeInTheDocument();
     expect(screen.getByLabelText('लेख खोजें')).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('6 लेख');
-    for (const article of articles) {
+    expect(screen.getByRole('status')).toHaveTextContent('24 लेख');
+    for (const article of articles.slice(0, 6)) {
       const link = screen.getByRole('link', { name: article.title.hi });
       expect(link).toHaveTextContent(article.readMinutes.hi + ' मिनट पढ़ें');
     }
@@ -492,7 +496,7 @@ describe('Supported foundation release', () => {
     expect(screen.getByRole('heading', { name: 'What is still planned', level: 2 })).toBeInTheDocument();
     expect(document.querySelector('a[href="/background-remover"]')).not.toBeNull();
     expect(document.querySelector('a[href="/excel-to-pdf"]')).not.toBeNull();
-    expect(document.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(document.querySelector('main a[href^="mailto:"]')).toBeNull();
     expect(document.querySelector('a[href^="tel:"]')).toBeNull();
     expect(screen.getByText(/FormFit publishes one public contact channel/)).toBeInTheDocument();
     expect(document.title).toBe('About FormFit | FormFit');

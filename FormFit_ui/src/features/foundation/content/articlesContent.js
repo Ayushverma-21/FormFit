@@ -1,8 +1,17 @@
+import compression from './compressionGuides.js';
+import images from './imagesGuides.js';
+import pdf from './pdfGuides.js';
+import exam from './examGuides.js';
+import privacy from './privacyGuides.js';
+import education from './educationGuides.js';
+
 export const articleCategories = [
-  { id: 'images', title: { en: 'Images & compression', hi: 'इमेज और कंप्रेशन' } },
-  { id: 'exam', title: { en: 'Exam documents', hi: 'परीक्षा दस्तावेज़' } },
-  { id: 'pdf', title: { en: 'PDF workflows', hi: 'PDF कार्यप्रवाह' } },
-  { id: 'privacy', title: { en: 'Privacy & local processing', hi: 'प्राइवेसी और स्थानीय प्रोसेसिंग' } },
+  { id: 'compression', title: { en: 'Image Compression', hi: 'इमेज कंप्रेशन' } },
+  { id: 'images', title: { en: 'Image Tools', hi: 'इमेज टूल्स' } },
+  { id: 'pdf', title: { en: 'PDF Tools', hi: 'PDF टूल्स' } },
+  { id: 'exam', title: { en: 'Exam Guides', hi: 'परीक्षा गाइड' } },
+  { id: 'privacy', title: { en: 'Privacy', hi: 'गोपनीयता' } },
+  { id: 'education', title: { en: 'Educational Guides', hi: 'शैक्षिक गाइड' } },
 ];
 
 export const articlesCopy = {
@@ -13,7 +22,7 @@ export const articlesCopy = {
     searchLabel: 'Search articles',
     searchPlaceholder: 'Search guides by title or topic…',
     filterLabel: 'Filter article categories',
-    all: 'All topics',
+    all: 'All Articles',
     resultCount: '{{count}} articles',
     resultCountOne: '1 article',
     empty: 'No articles match your search. Try another keyword or choose a different topic.',
@@ -42,7 +51,7 @@ export const articlesCopy = {
     searchLabel: 'लेख खोजें',
     searchPlaceholder: 'शीर्षक या विषय से गाइड खोजें…',
     filterLabel: 'लेख श्रेणियाँ छानें',
-    all: 'सभी विषय',
+    all: 'सभी लेख',
     resultCount: '{{count}} लेख',
     resultCountOne: '1 लेख',
     empty: 'आपकी खोज से मेल खाता कोई लेख नहीं। दूसरा शब्द या दूसरा विषय आज़माएँ।',
@@ -75,12 +84,12 @@ function readingMinutes(article, lang) {
   return Math.max(1, Math.ceil((words?.length ?? 0) / 200));
 }
 
-export const articles = [
+const originalGuides = [
   {
     slug: 'compress-image-to-exact-kb',
-    category: 'images',
+    category: 'compression',
     icon: 'Gauge',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     title: {
       en: 'How to compress an image to an exact KB target',
       hi: 'इमेज को सटीक KB लक्ष्य तक कैसे कंप्रेस करें',
@@ -89,6 +98,7 @@ export const articles = [
       en: 'A practical workflow for hitting a file-size limit without guessing, plus what to do when a target cannot be reached.',
       hi: 'अनुमान लगाए बिना फ़ाइल साइज़ की सीमा पूरी करने का सीधा तरीका, और जब लक्ष्य पूरा न हो तो क्या करें।',
     },
+    alt: { en: 'Image file with a compression gauge', hi: 'कंप्रेशन पैमाने के साथ इमेज' },
     sections: [
       {
         heading: { en: 'Start with the real limit', hi: 'असली सीमा से शुरू करें' },
@@ -139,6 +149,13 @@ export const articles = [
           },
         ],
       },
+      {
+        heading: { en: 'What if the portal still rejects it?', hi: 'पोर्टल फिर भी अस्वीकार करे तो?' },
+        paragraphs: [{
+          en: 'For a 50 KB maximum, inspect the bytes in the downloaded file. A rounded label can hide an overrun. Leave a little headroom if the permitted range allows, and confirm you selected the new copy.',
+          hi: '50 KB सीमा के लिए डाउनलोड की बाइट जाँचें। गोल संख्या अधिक आकार छिपा सकती है। अनुमति हो तो थोड़ी गुंजाइश रखें और नई प्रति ही चुनें।',
+        }],
+      },
     ],
     toolSlugs: ['compress-image-to-kb', 'image-compressor', 'bulk-image-compressor', 'resize-image-to-50kb'],
   },
@@ -146,7 +163,7 @@ export const articles = [
     slug: 'exam-photo-signature-checklist',
     category: 'exam',
     icon: 'GraduationCap',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     title: {
       en: 'Exam photo and signature checklist: verify before you upload',
       hi: 'परीक्षा फ़ोटो और हस्ताक्षर चेकलिस्ट: अपलोड से पहले जाँचें',
@@ -155,6 +172,7 @@ export const articles = [
       en: 'What to confirm in the official notification, how to prepare both files separately, and why you should inspect the real output.',
       hi: 'आधिकारिक अधिसूचना में क्या पुष्टि करें, दोनों फ़ाइलें अलग कैसे तैयार करें और वास्तविक आउटपुट क्यों जाँचना चाहिए।',
     },
+    alt: { en: 'Portrait frame and signed checklist', hi: 'फ़ोटो फ़्रेम और हस्ताक्षरित सूची' },
     sections: [
       {
         heading: { en: 'Read the current notification first', hi: 'पहले वर्तमान अधिसूचना पढ़ें' },
@@ -197,6 +215,13 @@ export const articles = [
           { en: 'You confirmed every number against an official source.', hi: 'आपने हर नंबर की पुष्टि किसी आधिकारिक स्रोत से की है।' },
         ],
       },
+      {
+        heading: { en: 'Can one folder cover two exams?', hi: 'क्या एक फ़ोल्डर दो परीक्षाओं में चलेगा?' },
+        paragraphs: [{
+          en: 'Keep originals together but separate exports by exam and year. For instance, SSC CGL 2026 uses live capture while IBPS PO XV 2025 also requested a saved portrait. Mark each row complete only after checking that portal’s preview.',
+          hi: 'मूल साथ रखें पर निर्यात परीक्षा और वर्ष से बाँटें। SSC CGL 2026 में लाइव फ़ोटो है जबकि IBPS PO XV 2025 में सहेजी फ़ोटो भी चाहिए थी। संबंधित पोर्टल का प्रीव्यू देखकर ही सूची पूरी करें।',
+        }],
+      },
     ],
     toolSlugs: ['exam-photo-signature', 'passport-photo-maker', 'signature-resizer', 'photo-resizer'],
   },
@@ -204,7 +229,7 @@ export const articles = [
     slug: 'merge-split-organize-pdf',
     category: 'pdf',
     icon: 'Files',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     title: {
       en: 'Merge, split and organize PDFs in your browser',
       hi: 'अपने ब्राउज़र में PDF जोड़ें, विभाजित करें और व्यवस्थित करें',
@@ -213,6 +238,7 @@ export const articles = [
       en: 'How to combine documents, extract selected pages and reorder a PDF in your browser, plus what rewriting changes.',
       hi: 'ब्राउज़र में दस्तावेज़ जोड़ने, चुने हुए पेज निकालने और PDF का क्रम बदलने का तरीका, और PDF दोबारा सेव करने पर क्या बदलता है।',
     },
+    alt: { en: 'Three numbered sheets combined into one PDF', hi: 'एक PDF में जुड़े तीन पन्ने' },
     sections: [
       {
         heading: { en: 'Combine documents in the right order', hi: 'सही क्रम में दस्तावेज़ जोड़ें' },
@@ -240,10 +266,17 @@ export const articles = [
         heading: { en: 'What rewriting a PDF changes', hi: 'PDF दोबारा लिखने पर क्या बदलता है' },
         paragraphs: [
           {
-            en: 'Saving a new PDF rewrites the document structure. That can invalidate digital signatures and may change forms, annotations, bookmarks or accessibility information, so always keep the original and review the output. These tools also cannot open password-protected PDFs; Office conversions, OCR, repair, password protection and PDF signing are marked Coming Soon.',
-            hi: 'नई PDF सेव करने पर दस्तावेज़ की संरचना दोबारा लिखी जाती है। इससे डिजिटल हस्ताक्षर अमान्य हो सकते हैं और फ़ॉर्म, टिप्पणियाँ, बुकमार्क या एक्सेसिबिलिटी जानकारी बदल सकती है, इसलिए मूल फ़ाइल रखें और आउटपुट जाँचें। ये टूल पासवर्ड से सुरक्षित PDF नहीं खोल सकते; Office रूपांतरण, OCR, मरम्मत, पासवर्ड सुरक्षा और PDF हस्ताक्षर जल्द आ रहे हैं।',
+            en: 'Saving a new PDF rewrites the document structure. That can invalidate digital signatures and may change forms, annotations, bookmarks or accessibility information, so always keep the original and review the output. These tools also cannot open password-protected PDFs; OCR, repair, password protection and PDF signing are marked Coming Soon.',
+            hi: 'नई PDF सेव करने पर दस्तावेज़ की संरचना दोबारा लिखी जाती है। इससे डिजिटल हस्ताक्षर अमान्य हो सकते हैं और फ़ॉर्म, टिप्पणियाँ, बुकमार्क या एक्सेसिबिलिटी जानकारी बदल सकती है, इसलिए मूल फ़ाइल रखें और आउटपुट जाँचें। ये टूल पासवर्ड से सुरक्षित PDF नहीं खोल सकते; OCR, मरम्मत, पासवर्ड सुरक्षा और PDF हस्ताक्षर जल्द आ रहे हैं।',
           },
         ],
+      },
+      {
+        heading: { en: 'How do I spot a wrong range?', hi: 'गलत पन्ने कैसे पहचानें?' },
+        paragraphs: [{
+          en: 'Suppose the file has an unnumbered cover followed by chapters 1 and 2. Extract the second physical page to get chapter 1. Compare its first line with the original and check the last page too, especially after deleting blanks.',
+          hi: 'बिना नंबर के कवर के बाद अध्याय 1 और 2 हों तो अध्याय 1 के लिए फ़ाइल का दूसरा पन्ना निकालें। पहली पंक्ति और अंतिम पन्ना मूल से मिलाएँ, खासकर खाली पन्ने हटाने के बाद।',
+        }],
       },
     ],
     toolSlugs: ['merge-pdf', 'split-pdf', 'organize-pdf', 'remove-pdf-pages', 'extract-pdf-pages', 'pdf-page-counter'],
@@ -252,7 +285,7 @@ export const articles = [
     slug: 'pdf-to-jpg-and-images-to-pdf',
     category: 'pdf',
     icon: 'FileImage',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     title: {
       en: 'PDF to JPG and images to PDF: choosing the right direction',
       hi: 'PDF से JPG और इमेज से PDF: सही दिशा कैसे चुनें',
@@ -261,6 +294,7 @@ export const articles = [
       en: 'When to turn images into a PDF, when to render pages as images, and what changes to text and sharpness to expect.',
       hi: 'इमेज को PDF कब बनाना है, पेजों को इमेज कब बनाना है, और टेक्स्ट व स्पष्टता में क्या बदलाव अपेक्षित हैं।',
     },
+    alt: { en: 'Photograph and typeset PDF connected by a two-way arrow', hi: 'फ़ोटो और PDF के बीच दोतरफ़ा तीर' },
     sections: [
       {
         heading: { en: 'When images should become one PDF', hi: 'इमेज को एक PDF कब बनाना चाहिए' },
@@ -297,6 +331,13 @@ export const articles = [
           },
         ],
       },
+      {
+        heading: { en: 'Which version should I send?', hi: 'कौन सी प्रति भेजें?' },
+        paragraphs: [{
+          en: 'For two receipts going into one upload field, make a two-page PDF if accepted. For a single JPG field, render only the requested page. Zoom in on the smallest amount and check the decimal point before sending.',
+          hi: 'एक खाने में दो रसीदों के लिए अनुमति हो तो दो पन्नों की PDF बनाएँ। JPG माँगने पर केवल संबंधित पन्ना निकालें। भेजने से पहले सबसे छोटी राशि का दशमलव जाँचें।',
+        }],
+      },
     ],
     toolSlugs: ['jpg-to-pdf', 'pdf-to-jpg', 'rotate-pdf', 'add-page-numbers', 'pdf-watermark', 'pdf-compressor'],
   },
@@ -304,7 +345,7 @@ export const articles = [
     slug: 'heic-to-jpg-iphone-photos',
     category: 'images',
     icon: 'Camera',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     title: {
       en: 'Converting iPhone HEIC photos for online forms',
       hi: 'ऑनलाइन फ़ॉर्म के लिए iPhone HEIC फ़ोटो कैसे बदलें',
@@ -313,6 +354,7 @@ export const articles = [
       en: 'Why some portals reject HEIC files, how to convert them to JPG, PNG or WebP locally, and why the reverse conversion is still pending.',
       hi: 'कुछ पोर्टल HEIC फ़ाइलें क्यों अस्वीकार करते हैं, उन्हें स्थानीय रूप से JPG, PNG या WebP में कैसे बदलें, और उल्टा रूपांतरण अभी क्यों लंबित है।',
     },
+    alt: { en: 'Phone photograph exported as a JPG print', hi: 'फ़ोन की फ़ोटो से निकली JPG' },
     sections: [
       {
         heading: { en: 'Why HEIC can be a problem', hi: 'HEIC समस्या क्यों बन सकता है' },
@@ -336,10 +378,17 @@ export const articles = [
         heading: { en: 'HEIC encoding is still Coming Soon', hi: 'HEIC एन्कोडिंग अभी जल्द आ रही है' },
         paragraphs: [
           {
-            en: 'Converting JPG, PNG or WebP to HEIC is marked Coming Soon. No reliable browser HEIC encoder is bundled yet, so the page honestly shows its status and does not accept a file. Renaming a JPG file to .heic does not change its format and will not create a real HEIC image.',
-            hi: 'JPG, PNG या WebP को HEIC में बदलना जल्द आ रहा है। अभी कोई भरोसेमंद ब्राउज़र HEIC एन्कोडर शामिल नहीं है, इसलिए पेज ईमानदारी से अपनी स्थिति दिखाता है और फ़ाइल स्वीकार नहीं करता। JPG फ़ाइल का नाम .heic करने से फ़ॉर्मेट नहीं बदलता और असली HEIC इमेज नहीं बनती।',
+            en: 'Converting JPG, PNG or WebP to HEIC is marked Coming Soon. No reliable browser HEIC encoder is bundled yet, so the page does not accept a file. Renaming a JPG file to .heic does not change its format and will not create a real HEIC image.',
+            hi: 'JPG, PNG या WebP को HEIC में बदलना जल्द आ रहा है। अभी कोई भरोसेमंद ब्राउज़र HEIC एन्कोडर शामिल नहीं है, इसलिए पेज फ़ाइल स्वीकार नहीं करता। JPG फ़ाइल का नाम .heic करने से फ़ॉर्मेट नहीं बदलता और असली HEIC इमेज नहीं बनती।',
           },
         ],
+      },
+      {
+        heading: { en: 'What if the converter cannot open a photo?', hi: 'कन्वर्टर फ़ोटो न खोले तो क्या करें?' },
+        paragraphs: [{
+          en: 'Download the full original from your photo library first. Try one file with other tabs closed. If that variant still fails, export a JPEG from the device that took it. Check orientation and colours side by side before uploading.',
+          hi: 'पहले लाइब्रेरी से पूरी मूल फ़ाइल डाउनलोड करें। बाकी टैब बंद करके एक फ़ोटो आज़माएँ। असफल हो तो उसी डिवाइस से JPEG निकालें। अपलोड से पहले रंग और दिशा साथ रखकर मिलाएँ।',
+        }],
       },
     ],
     toolSlugs: ['heic-converter', 'universal-image-converter', 'jpg-to-png', 'jpg-to-webp'],
@@ -348,7 +397,7 @@ export const articles = [
     slug: 'browser-local-file-processing',
     category: 'privacy',
     icon: 'ShieldCheck',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     title: {
       en: 'How browser-local processing keeps files on your device',
       hi: 'ब्राउज़र-स्थानीय प्रोसेसिंग आपकी फ़ाइलें डिवाइस पर कैसे रखती है',
@@ -357,6 +406,7 @@ export const articles = [
       en: 'What “runs in your browser” means at FormFit, what preferences are stored, and where the honest limits are.',
       hi: 'FormFit में “आपके ब्राउज़र में चलता है” का क्या मतलब है, कौन सी पसंद सेव होती है और वास्तविक सीमाएँ क्या हैं।',
     },
+    alt: { en: 'Browser window enclosing files and a lock', hi: 'ब्राउज़र के अंदर फ़ाइल और ताला' },
     sections: [
       {
         heading: { en: 'What runs in the browser', hi: 'ब्राउज़र में क्या चलता है' },
@@ -385,10 +435,33 @@ export const articles = [
           },
         ],
       },
+      {
+        heading: { en: 'How can I check a particular operation?', hi: 'किसी एक प्रक्रिया को कैसे जाँचें?' },
+        paragraphs: [{
+          en: 'Use a harmless test image. In developer tools open Network, clear the log, resize the sample and inspect any new requests and payloads. Fetching a script is different from sending a file. This check covers only the tested path, version and browser.',
+          hi: 'साधारण नमूना लें। डेवलपर टूल में नेटवर्क लॉग साफ़ करें, आकार बदलें और नए अनुरोध व उनकी सामग्री जाँचें। स्क्रिप्ट लेना और फ़ाइल भेजना अलग हैं। जाँच केवल उसी प्रक्रिया, संस्करण और ब्राउज़र पर लागू है।',
+        }],
+      },
     ],
     toolSlugs: ['image-compressor', 'merge-pdf', 'pdf-page-counter', 'heic-converter'],
   },
+];
+
+const ssc = { label: 'SSC CGL 2026 · §9.4–9.6', url: 'https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2025.pdf#page=18' };
+const ibps = { label: 'IBPS CRP PO/MT XV · 2025', url: 'https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XV_10.7.25.pdf#page=38' };
+const rrb = { label: 'RRB CEN 06/2025 · FAQ §14.4–14.5.1', url: 'https://www.rrbcdg.gov.in/uploads/2025/06-NTPCG/062025NTPCG-ApplicationFAQs.pdf#page=15' };
+const references = {
+  'exam-photo-signature-checklist': [ssc, ibps],
+  'ssc-cgl-live-photo': [ssc],
+  'rrb-ntpc-signature': [rrb],
+  'ibps-po-two-photos': [ibps],
+  'application-upload-errors': [ibps],
+};
+
+export const articles = [
+  ...originalGuides, ...compression, ...images, ...exam, ...pdf, ...privacy, ...education,
 ].map(article => ({
+  ...(references[article.slug] && { sources: references[article.slug], verified: '2026-12-25' }),
   ...article,
   readMinutes: { en: readingMinutes(article, 'en'), hi: readingMinutes(article, 'hi') },
 }));

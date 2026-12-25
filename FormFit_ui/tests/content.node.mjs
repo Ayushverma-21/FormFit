@@ -65,8 +65,8 @@ for (const lang of ['en', 'hi']) {
   }
 }
 
-assert.equal(articleCategories.length, 4);
-assert.equal(articles.length, 6);
+assert.equal(articleCategories.length, 6);
+assert.equal(articles.length, 24);
 assert.equal(articleBySlug.size, articles.length);
 assert.equal(new Set(articles.map(article => article.slug)).size, articles.length);
 const categoryIds = new Set(articleCategories.map(category => category.id));
@@ -145,4 +145,4 @@ for (const [path, entry] of Object.entries(legalContent)) {
 }
 assert.doesNotMatch(legalContent['/terms'].en[1].join(' '), /does not provide file-processing downloads/i);
 
-console.log('PASS content integrity: 6 guides, 20 FAQs, About/Contact and legal copy in EN/HI, real related-tool slugs and wired internal links');
+console.log('PASS content integrity: 24 guides, 20 FAQs, About/Contact and legal copy in EN/HI, real related-tool slugs and wired internal links');

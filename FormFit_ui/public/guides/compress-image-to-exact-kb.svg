@@ -1,14 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" color="#0369a1" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <rect width="480" height="270" fill="#e0f2fe"/>
-  <circle cx="240" cy="135" r="109" fill="currentColor" opacity=".07"/>
-  <circle cx="240" cy="135" r="132" stroke="currentColor" opacity=".12"/>
-  <path d="M86 176h18m-9-9v18M368 63h12m-6-6v12" stroke="currentColor" opacity=".45" stroke-width="3"/>
-  <g transform="translate(158 76) rotate(-7 77 56)">
-  <rect width="154" height="112" rx="13" fill="white"/>
-  <rect x="10" y="10" width="134" height="92" rx="7" fill="#bae6fd"/>
-  <circle cx="108" cy="35" r="14" fill="#fff7cd"/>
-  <path d="M10 82 52 39Q56 35 60 39L123 102H17Q10 102 10 95" fill="#818cf8"/>
-  <path d="M54 102 101 60Q105 56 109 60L144 89V95Q144 102 137 102" fill="#4f46e5"/>
-  </g>
-  <path d="M123 78v30H93m264 84v-30h30M123 108 85 70m272 92 38 38" stroke="currentColor" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" stroke-linejoin="round">
+<defs>
+<pattern id="mesh" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" stroke="#6989a4" stroke-width="2" fill="none"/></pattern>
+<pattern id="check" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#fff"/><path fill="#cad4dc" d="M0 0h20v20H0zM20 20h20v20H20z"/></pattern>
+</defs>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#172e4b"/><g opacity=".16"><rect x="0" y="0" width="960" height="540" rx="0" fill="url(#mesh)"/></g>
+<g transform="translate(98 109) rotate(-4) scale(1.2)"><rect x="10" y="14" width="352" height="258" rx="6" fill="#122436" fill-opacity="0.16"/><rect x="0" y="0" width="352" height="258" rx="6" fill="#fffdf5"/><g transform="translate(16 16) rotate(0) scale(1)"><rect x="0" y="0" width="320" height="220" rx="0" fill="#90cbef"/><circle cx="230" cy="66" r="38" fill="#ffcf64"/><path fill="#367590" d="M0 146L94 57 150 111 179 89 320 180V220H0Z"/><path fill="#fffdf5" d="M62 87L94 57 125 87 98 76 88 85 81 77Z"/><path fill="#205057" d="M0 111Q80 190 205 145L320 97V220H0Z"/><path fill="#66c9b9" d="M0 177H320V220H0Z"/><path fill="#152b47" d="M0 137L100 220H0Z M320 147L167 220H320Z"/><path d="M119 189h76m-66 14h32" fill="none" stroke="#fffdf5" stroke-width="4"/></g></g><g transform="translate(431 265) rotate(0) scale(1)"><path d="M0 0h92M61 -31L92 0 61 31" fill="none" stroke="#f36b46" stroke-width="12"/></g><text x="563" y="280" fill="#fffdf5" font-size="134" font-family="Arial, sans-serif" font-weight="700">50</text><text x="719" y="278" fill="#ffcf64" font-size="52" font-family="Arial, sans-serif" font-weight="700">KB</text><rect x="568" y="326" width="260" height="18" rx="9" fill="#617893"/><rect x="568" y="326" width="211" height="18" rx="9" fill="#4ec7b6"/><path d="M788 302v65" fill="none" stroke="#ffcf64" stroke-width="6"/>
 </svg>
