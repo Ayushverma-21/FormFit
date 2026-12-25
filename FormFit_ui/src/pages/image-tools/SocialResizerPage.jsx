@@ -130,17 +130,17 @@ export default function SocialResizerPage() {
           <>
             <fieldset disabled={busy} className="ff-card min-w-0 space-y-4 p-5">
               <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-                <span><span className="font-semibold text-slate-900 dark:text-ff-heading">{source.name}</span>
-                  <span className="ml-2 text-xs text-slate-500 dark:text-ff-muted">{source.width}×{source.height} px · {formatBytes(source.sizeBytes)}</span></span>
-                <button type="button" onClick={reset} className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#DC2626] dark:text-ff-error dark:hover:text-ff-error">
+                <span><span className="font-semibold text-ff-heading">{source.name}</span>
+                  <span className="ml-2 text-xs text-ff-muted">{source.width}×{source.height} px · {formatBytes(source.sizeBytes)}</span></span>
+                <button type="button" onClick={reset} className="inline-flex items-center gap-1 text-xs font-semibold text-ff-muted hover:text-ff-error">
                   <RotateCcw className="h-3.5 w-3.5" /> Reset
                 </button>
               </div>
               <div>
-                <span className="text-sm font-medium text-slate-700 dark:text-ff-heading">Platform presets</span>
+                <span className="text-sm font-medium text-ff-heading">Platform presets</span>
                 <div className="mt-2 grid gap-2 sm:grid-cols-2">
                   {SOCIAL_PRESETS.map((preset) => (
-                    <label key={preset.id} className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm dark:border-ff-border">
+                    <label key={preset.id} className="flex items-center gap-2 rounded-lg border border-ff-outline-border px-3 py-2 text-sm">
                       <input type="checkbox" checked={selected.includes(preset.id)} onChange={() => togglePreset(preset.id)} />
                       <span>{preset.label} ({preset.width}×{preset.height})</span>
                     </label>
@@ -148,25 +148,25 @@ export default function SocialResizerPage() {
                 </div>
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
-                <label className="text-sm text-slate-600 dark:text-ff-heading">Fit mode
+                <label className="text-sm text-ff-muted">Fit mode
                   <select aria-label="Fit mode" className="ff-input mt-1" value={fitMode} onChange={(e) => { setFitMode(e.target.value); setResults([]); }}>
                     <option value="cover">Cover (crop to fill)</option>
                     <option value="contain">Contain (fit whole image)</option>
                     <option value="blur-pad">Blur-pad (blurred background)</option>
                   </select>
                 </label>
-                <label className="text-sm text-slate-600 dark:text-ff-heading">JPG quality ({quality}%)
+                <label className="text-sm text-ff-muted">JPG quality ({quality}%)
                   <input aria-label="JPG quality" type="range" min="10" max="100" value={quality}
-                    onChange={(e) => setQuality(Number(e.target.value))} className="mt-2 w-full accent-[#2563EB] dark:accent-ff-accent" />
+                    onChange={(e) => setQuality(Number(e.target.value))} className="mt-2 w-full accent-ff-accent" />
                 </label>
                 <div className="grid grid-cols-2 gap-2">
-                  <label className="text-xs text-slate-500 dark:text-ff-muted">Focal X ({focalX}%)
+                  <label className="text-xs text-ff-muted">Focal X ({focalX}%)
                     <input aria-label="Focal X" type="range" min="0" max="100" value={focalX} disabled={fitMode !== 'cover'}
-                      onChange={(e) => { setFocalX(Number(e.target.value)); setResults([]); }} className="mt-1 w-full accent-[#2563EB] dark:accent-ff-accent" />
+                      onChange={(e) => { setFocalX(Number(e.target.value)); setResults([]); }} className="mt-1 w-full accent-ff-accent" />
                   </label>
-                  <label className="text-xs text-slate-500 dark:text-ff-muted">Focal Y ({focalY}%)
+                  <label className="text-xs text-ff-muted">Focal Y ({focalY}%)
                     <input aria-label="Focal Y" type="range" min="0" max="100" value={focalY} disabled={fitMode !== 'cover'}
-                      onChange={(e) => { setFocalY(Number(e.target.value)); setResults([]); }} className="mt-1 w-full accent-[#2563EB] dark:accent-ff-accent" />
+                      onChange={(e) => { setFocalY(Number(e.target.value)); setResults([]); }} className="mt-1 w-full accent-ff-accent" />
                   </label>
                 </div>
               </div>
@@ -179,7 +179,7 @@ export default function SocialResizerPage() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   {results.map((r) => (
                     <div key={r.preset.id} className="ff-card p-4">
-                      <div className="mb-2 flex justify-between text-xs font-semibold text-slate-500 dark:text-ff-muted">
+                      <div className="mb-2 flex justify-between text-xs font-semibold text-ff-muted">
                         <span>{r.preset.label}</span><span>{r.preset.width}×{r.preset.height} · {formatBytes(r.blob.size)}</span>
                       </div>
                       <img src={r.url} alt={r.preset.label} className="max-h-48 w-auto rounded-lg" />

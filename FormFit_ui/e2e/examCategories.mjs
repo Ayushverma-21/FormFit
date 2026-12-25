@@ -43,10 +43,10 @@ try {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   for (const theme of ['dark', 'light']) {
-    await page.selectOption('#theme', theme);
+    await page.locator('#theme').click();
     await page.waitForFunction(dark => document.documentElement.classList.contains('dark') === dark, theme === 'dark');
     await page.waitForTimeout(300);
-    assert.equal(await cards.first().evaluate(n => getComputedStyle(n).backgroundColor), theme === 'dark' ? 'rgb(22, 27, 34)' : 'rgb(255, 255, 255)');
+    assert.equal(await cards.first().evaluate(n => getComputedStyle(n).backgroundColor), theme === 'dark' ? 'rgb(21, 30, 46)' : 'rgb(255, 255, 255)');
   }
   const neighbor = () => cards.nth(1).evaluate(n => [n.offsetLeft,n.offsetTop,n.offsetHeight]);
   const before = await neighbor();

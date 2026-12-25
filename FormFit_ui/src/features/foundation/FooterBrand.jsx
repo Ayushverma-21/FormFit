@@ -13,7 +13,7 @@ export default function FooterBrand() {
       </Link>
       <div className="flex min-w-0 max-w-sm flex-col items-start gap-[18px] text-sm leading-[1.6]">
         <p>{t('footerDescription')}</p>
-        <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex max-w-full items-center gap-2 !duration-200">
+        <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex max-w-full items-center gap-2 !duration-[260ms]">
           <Mail size={16} aria-hidden="true" />
           <span>{CONTACT_EMAIL}</span>
         </a>

@@ -10,14 +10,16 @@ const server = await preview({preview:{host:'127.0.0.1',port:5197,strictPort:tru
 const origin = new URL(server.resolvedUrls.local[0]).origin;
 const transparent = 'rgba(0, 0, 0, 0)';
 const dark = {
-  rest: ['rgb(139, 148, 158)',transparent],
-  hover: ['rgb(230, 237, 243)','rgb(33, 38, 45)'],
-  active: ['rgb(165, 180, 252)','rgb(33, 38, 45)'],
+  rest: ['rgb(148, 163, 184)',transparent],
+  hover: ['rgb(241, 245, 249)','rgb(28, 41, 59)'],
+  active: ['rgb(45, 212, 191)','rgb(28, 41, 59)'],
+  mark: 'rgb(45, 212, 191)',
 };
 const light = {
-  rest: ['rgb(30, 41, 59)',transparent],
-  hover: ['rgb(79, 70, 229)','rgb(241, 245, 249)'],
-  active: ['rgb(79, 70, 229)','rgb(237, 233, 254)'],
+  rest: ['rgb(15, 23, 42)',transparent],
+  hover: ['rgb(15, 118, 110)','rgb(240, 253, 250)'],
+  active: ['rgb(15, 118, 110)','rgb(240, 253, 250)'],
+  mark: 'rgb(13, 148, 136)',
 };
 
 async function verify(browser, name, width) {
@@ -66,7 +68,7 @@ async function verify(browser, name, width) {
     for(const [i,state] of states.entries()) {
       const label = name + ' ' + width + ' ' + path + ' item ' + i;
       assert.equal(state.active,i===active,label);
-      assert.equal(state.mark.includes('rgb(99, 102, 241)'),i===active,label);
+      assert.equal(state.mark.includes(palette.mark),i===active,label);
       assert.equal(state.transform,'none',label);
       assert.ok(state.transitions.every(key=>['color','background-color','border-color','opacity','none'].includes(key)),label);
       assert.deepEqual(state.paint,i===active?palette.active:i===hovered?palette.hover:palette.rest,label);
@@ -74,7 +76,9 @@ async function verify(browser, name, width) {
   }
   try {
     await page.goto(origin+'/image-tools');
-    await page.getByRole('button',{name:'Reject All'}).click();
+    await page.getByRole('button',{name:'Accept All'}).click();
+    await page.locator('#theme').click();
+    await page.locator('html.dark').waitFor();
     await page.evaluate(()=>document.fonts.ready);
     await show();
     await settle();
@@ -163,7 +167,7 @@ async function verify(browser, name, width) {
       await page.reload();
       await page.locator('html.dark').waitFor();
       await check('/exam-photo-resizer',3);
-      await page.selectOption('#theme','light');
+      await page.locator('#theme').click();
       await page.locator('html:not(.dark)').waitFor();
       await check('/exam-photo-resizer',3,-1,light);
       await exam.hover();

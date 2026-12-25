@@ -23,12 +23,12 @@ export default memo(function BlogCard({ article, lang, returnSearch = '', headin
       <ArticleThumbnail article={article} lang={lang} />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="ff-action rounded-md bg-ff-accent-bg px-2 py-1 font-semibold dark:text-ff-accent">{categoryTitle(article.category, lang)}</span>
+          <span className="ff-action rounded-md bg-ff-accent-bg px-2 py-1 font-semibold">{categoryTitle(article.category, lang)}</span>
           <span className="ff-summary inline-flex items-center gap-1"><Clock3 size={14} aria-hidden="true" />{readingLabel(article, lang)}</span>
         </div>
         <Heading className="mt-3 text-xl font-bold leading-7 tracking-tight">{title}</Heading>
         <p className="ff-summary mb-5 mt-2 text-sm leading-6">{article.excerpt[lang]}</p>
-        <div className="mt-auto border-t border-ff-border pt-3">
+        <div className="mt-auto border-t border-ff-divider pt-3">
           <ArticleByline article={article} lang={lang} />
           <span className="ff-action mt-3 flex items-center justify-between text-sm font-semibold">
             {articlesCopy[lang].readGuide}<ArrowRight className="ff-card-arrow" size={18} aria-hidden="true" />

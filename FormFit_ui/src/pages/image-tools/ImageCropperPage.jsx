@@ -107,7 +107,7 @@ export default function ImageCropperPage() {
           <fieldset disabled={busy} className="ff-card min-w-0 overflow-hidden">
             {free ? <FreeCrop source={source} area={croppedPixels} onChange={pixels => {
               if (!busy) { setCroppedPixels(pixels); setResult(null); }
-            }} /> : <div className={`relative h-80 w-full bg-slate-900 sm:h-96 ${busy ? 'pointer-events-none' : ''}`} inert={busy ? '' : undefined}>
+            }} /> : <div className={`relative h-80 w-full bg-ff-scrim sm:h-96 ${busy ? 'pointer-events-none' : ''}`} inert={busy ? '' : undefined}>
               <Cropper
                 image={source.url}
                 crop={crop}
@@ -120,7 +120,7 @@ export default function ImageCropperPage() {
             </div>}
             <div className="space-y-4 p-5">
               <div className="flex flex-wrap gap-2">
-                <button type="button" aria-pressed={free} className="rounded-lg border px-3 py-1.5 text-xs aria-pressed:bg-indigo-600 aria-pressed:text-white dark:aria-pressed:bg-ff-button"
+                <button type="button" aria-pressed={free} className="rounded-lg border border-ff-outline-border px-3 py-1.5 text-xs aria-pressed:bg-ff-button aria-pressed:text-ff-button-ink"
                   onClick={() => {
                     setFree(true); setResult(null);
                     setCroppedPixels({x:0,y:0,width:source.width,height:source.height});
@@ -128,12 +128,13 @@ export default function ImageCropperPage() {
                 {ASPECTS.map((a) => (
                   <button
                     key={a.label}
+                    aria-pressed={!free && aspect === a.value}
                     type="button"
                     onClick={() => { if (!free && aspect === a.value) return; setFree(false); setAspect(a.value); setResult(null); setCroppedPixels(null); }}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
                       !free && aspect === a.value
-                        ? 'bg-[#2563EB] text-white dark:bg-ff-button'
-                        : 'border border-slate-200 dark:border-ff-border'
+                        ? 'border border-ff-button bg-ff-button text-ff-button-ink'
+                        : 'border border-ff-outline-border'
                     }`}
                   >
                     {a.label}
@@ -148,7 +149,7 @@ export default function ImageCropperPage() {
               </label>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className={free ? "hidden" : "flex items-center gap-3"}>
-                  <ZoomIn className="h-4 w-4 text-slate-500 dark:text-ff-muted" />
+                  <ZoomIn className="h-4 w-4 text-ff-muted" />
                   <input
                     type="range"
                     aria-label="Crop zoom"
@@ -157,7 +158,7 @@ export default function ImageCropperPage() {
                     step={0.05}
                     value={zoom}
                     onChange={(e) => setZoom(Number(e.target.value))}
-                    className="w-full accent-[#2563EB] dark:accent-ff-accent"
+                    className="w-full accent-ff-accent"
                   />
                 </div>
                 <select
@@ -195,9 +196,9 @@ export default function ImageCropperPage() {
 
           {result && (
             <div className="ff-card p-5">
-              <div className="mb-3 flex justify-between text-xs font-semibold text-slate-500 dark:text-ff-muted">
+              <div className="mb-3 flex justify-between text-xs font-semibold text-ff-muted">
                 <span>Cropped Output</span>
-                <span className="text-[#16A34A] dark:text-ff-success">
+                <span className="text-ff-success">
                   {result.width}×{result.height} px • {formatBytes(result.blob.size)}
                 </span>
               </div>

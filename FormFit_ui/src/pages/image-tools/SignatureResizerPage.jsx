@@ -156,7 +156,7 @@ export default function SignatureResizerPage() {
       ) : (
         <div className="space-y-6">
           <fieldset disabled={isProcessing} onChange={() => setResult(null)} className="ff-card min-w-0 p-5 sm:p-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 dark:border-ff-border">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-ff-divider pb-4">
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={handleAutoTrim} className="ff-btn-secondary px-3 py-1.5 text-xs">
                   <Scissors className="h-3.5 w-3.5" />
@@ -176,7 +176,7 @@ export default function SignatureResizerPage() {
                   setResult(null);
                   setCropArea(null);
                 }}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#DC2626] dark:text-ff-error dark:hover:text-ff-error"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-ff-muted hover:text-ff-error"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset</span>
@@ -185,40 +185,40 @@ export default function SignatureResizerPage() {
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label htmlFor="signature-control-1" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Width (px)</label>
+                <label htmlFor="signature-control-1" className="mb-1 block text-xs text-ff-muted">Width (px)</label>
                 <input id="signature-control-1" type="number" min="10" value={widthPx} onChange={(e) => setWidthPx(e.target.value)} className="ff-input" />
               </div>
               <div>
-                <label htmlFor="signature-control-2" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Height (px)</label>
+                <label htmlFor="signature-control-2" className="mb-1 block text-xs text-ff-muted">Height (px)</label>
                 <input id="signature-control-2" type="number" min="10" value={heightPx} onChange={(e) => setHeightPx(e.target.value)} className="ff-input" />
               </div>
               <div>
-                <label htmlFor="signature-control-3" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Min KB (opt.)</label>
+                <label htmlFor="signature-control-3" className="mb-1 block text-xs text-ff-muted">Min KB (opt.)</label>
                 <input id="signature-control-3" type="number" min="0" value={targetMinKb} onChange={(e) => setTargetMinKb(e.target.value)} className="ff-input" />
               </div>
               <div>
-                <label htmlFor="signature-control-4" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Max KB (opt.)</label>
+                <label htmlFor="signature-control-4" className="mb-1 block text-xs text-ff-muted">Max KB (opt.)</label>
                 <input id="signature-control-4" type="number" min="1" value={targetMaxKb} onChange={(e) => setTargetMaxKb(e.target.value)} className="ff-input" />
               </div>
             </div>
 
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <div>
-                <div className="flex justify-between text-xs text-slate-500 dark:text-ff-muted">
+                <div className="flex justify-between text-xs text-ff-muted">
                   <span>Brightness</span>
                   <span>{brightness}%</span>
                 </div>
-                <input aria-label="Brightness" type="range" min="60" max="150" value={brightness} onChange={(e) => setBrightness(Number(e.target.value))} className="mt-1 w-full accent-[#2563EB] dark:accent-ff-accent" />
+                <input aria-label="Brightness" type="range" min="60" max="150" value={brightness} onChange={(e) => setBrightness(Number(e.target.value))} className="mt-1 w-full accent-ff-accent" />
               </div>
               <div>
-                <div className="flex justify-between text-xs text-slate-500 dark:text-ff-muted">
+                <div className="flex justify-between text-xs text-ff-muted">
                   <span>Contrast</span>
                   <span>{contrast}%</span>
                 </div>
-                <input aria-label="Contrast" type="range" min="60" max="180" value={contrast} onChange={(e) => setContrast(Number(e.target.value))} className="mt-1 w-full accent-[#2563EB] dark:accent-ff-accent" />
+                <input aria-label="Contrast" type="range" min="60" max="180" value={contrast} onChange={(e) => setContrast(Number(e.target.value))} className="mt-1 w-full accent-ff-accent" />
               </div>
               <div>
-                <label htmlFor="signature-control-5" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Output Format</label>
+                <label htmlFor="signature-control-5" className="mb-1 block text-xs text-ff-muted">Output Format</label>
                 <select id="signature-control-5" value={outputFormat} onChange={(e) => setOutputFormat(e.target.value)} className="ff-input">
                   <option value="image/jpeg">JPG</option>
                   <option value="image/png">PNG</option>
@@ -232,11 +232,11 @@ export default function SignatureResizerPage() {
                 <span>Black and white conversion</span>
               </label>
               <label className="inline-flex items-center gap-2">
-                <input type="checkbox" checked={grayscale} onChange={(e) => setGrayscale(e.target.checked)} className="rounded accent-[#2563EB] dark:accent-ff-accent" />
+                <input type="checkbox" checked={grayscale} onChange={(e) => setGrayscale(e.target.checked)} className="rounded accent-ff-accent" />
                 <span>Grayscale conversion</span>
               </label>
               <label className="inline-flex items-center gap-2">
-                <input type="checkbox" checked={whiteBackground} onChange={(e) => setWhiteBackground(e.target.checked)} className="rounded accent-[#2563EB] dark:accent-ff-accent" />
+                <input type="checkbox" checked={whiteBackground} onChange={(e) => setWhiteBackground(e.target.checked)} className="rounded accent-ff-accent" />
                 <span>Force white background</span>
               </label>
             </div>
@@ -248,12 +248,12 @@ export default function SignatureResizerPage() {
               </button>
             </div>
           </fieldset>
-          <p className="text-sm text-slate-600 dark:text-ff-heading">Cropping, scaling and contrast adjustments can remove faint strokes. Review the output against your original before submitting it.</p>
+          <p className="text-sm text-ff-muted">Cropping, scaling and contrast adjustments can remove faint strokes. Review the output against your original before submitting it.</p>
 
           {errorInfo && (
-            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 dark:border-ff-error-border dark:bg-ff-error-bg dark:text-ff-error">
+            <div role="alert" className="rounded-xl border border-ff-error-border bg-ff-error-bg p-4 text-sm text-ff-heading">
               <div className="flex items-start gap-2">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#DC2626] dark:text-ff-error" />
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-ff-error" />
                 <div>
                   <p className="font-semibold">{errorInfo.reason}</p>
                   {errorInfo.suggestions?.length > 0 && (
@@ -268,34 +268,34 @@ export default function SignatureResizerPage() {
 
           <div className="grid gap-5 md:grid-cols-2">
             <div className="ff-card p-4">
-              <div className="mb-2 flex justify-between text-xs font-semibold uppercase text-slate-500 dark:text-ff-muted">
+              <div className="mb-2 flex justify-between text-xs font-semibold uppercase text-ff-muted">
                 <span>Original Signature</span>
                 <span>{source.width}×{source.height} px • {formatBytes(source.sizeBytes)}</span>
               </div>
-              <div className="flex h-48 items-center justify-center rounded-lg bg-slate-100 p-3 dark:bg-ff-card">
+              <div className="flex h-48 items-center justify-center rounded-lg ff-preview bg-ff-hover p-3">
                 <img src={source.url} alt="Original signature" className="max-h-full max-w-full object-contain" />
               </div>
             </div>
 
             <div className="ff-card p-4">
-              <div className="mb-2 flex justify-between text-xs font-semibold uppercase text-slate-500 dark:text-ff-muted">
+              <div className="mb-2 flex justify-between text-xs font-semibold uppercase text-ff-muted">
                 <span>Processed Signature</span>
                 {result && (
-                  <span className="text-[#16A34A] dark:text-ff-success">
+                  <span className="text-ff-success">
                     {result.width}×{result.height} px • {formatBytes(result.actualBytes)}
                   </span>
                 )}
               </div>
-              <div className="flex h-48 items-center justify-center rounded-lg bg-slate-100 p-3 dark:bg-ff-card">
+              <div className="flex h-48 items-center justify-center rounded-lg ff-preview bg-ff-hover p-3">
                 {result ? (
                   <img src={result.url} alt="Processed signature" className="max-h-full max-w-full object-contain" />
                 ) : (
-                  <span className="text-xs text-slate-400 dark:text-ff-muted">Preview appears after processing</span>
+                  <span className="text-xs text-ff-muted">Preview appears after processing</span>
                 )}
               </div>
               {result && (
                 <div className="mt-3 space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#16A34A] dark:text-ff-success">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-ff-success">
                     <CheckCircle2 className="h-4 w-4" />
                     <span>Validated: {formatBytes(result.actualBytes)}</span>
                   </div>

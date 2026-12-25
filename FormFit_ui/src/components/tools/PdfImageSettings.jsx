@@ -7,7 +7,7 @@ export function InputThumbnail({ file }) {
     setUrl(source);
     return () => URL.revokeObjectURL(source);
   }, [file]);
-  return url && <img src={url} alt={file.name} loading="lazy" className="h-16 w-16 rounded object-contain" />;
+  return url && <img src={url} alt={file.name} loading="lazy" className="ff-preview h-16 w-16 rounded object-contain" />;
 }
 
 export default function PdfImageSettings({ value, onChange, disabled, text }) {

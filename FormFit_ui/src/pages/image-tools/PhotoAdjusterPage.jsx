@@ -149,19 +149,19 @@ export default function PhotoAdjusterPage() {
         <div className="space-y-5">
           <fieldset disabled={exporting} className="ff-card min-w-0 space-y-4 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-              <span><span className="font-semibold text-slate-900 dark:text-ff-heading">{source.name}</span>
-                <span className="ml-2 text-xs text-slate-500 dark:text-ff-muted">{source.width}×{source.height} px · {formatBytes(source.sizeBytes)}</span></span>
-              <button type="button" onClick={reset} className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#DC2626] dark:text-ff-error dark:hover:text-ff-error">
+              <span><span className="font-semibold text-ff-heading">{source.name}</span>
+                <span className="ml-2 text-xs text-ff-muted">{source.width}×{source.height} px · {formatBytes(source.sizeBytes)}</span></span>
+              <button type="button" onClick={reset} className="inline-flex items-center gap-1 text-xs font-semibold text-ff-muted hover:text-ff-error">
                 <RotateCcw className="h-3.5 w-3.5" /> Reset
               </button>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {SLIDERS.map(({ key, label, min, max, step, unit }) => (
-                <label key={key} className="text-sm text-slate-600 dark:text-ff-heading">
+                <label key={key} className="text-sm text-ff-muted">
                   <span className="flex justify-between"><span>{label}</span><span>{key === 'exposure' ? `${Number(adj[key]).toFixed(1)} EV` : `${adj[key]}${unit}`}</span></span>
                   <input aria-label={label} type="range" min={min} max={max} step={step} value={adj[key]}
                     onChange={(e) => setAdj((prev) => ({ ...prev, [key]: Number(e.target.value) }))}
-                    className="mt-1 w-full accent-[#2563EB] dark:accent-ff-accent" />
+                    className="mt-1 w-full accent-ff-accent" />
                 </label>
               ))}
             </div>
@@ -169,30 +169,30 @@ export default function PhotoAdjusterPage() {
               <button type="button" className="ff-btn-secondary px-3 py-2 text-xs" onClick={() => setAdj(NEUTRAL)}>
                 Reset adjustments
               </button>
-              <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-ff-heading">
+              <label className="flex items-center gap-2 text-sm text-ff-muted">
                 <input type="checkbox" checked={showOriginal} onChange={(e) => setShowOriginal(e.target.checked)} />
                 Show original
               </label>
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Format
+              <label className="text-sm text-ff-muted">Format
                 <select aria-label="Output format" className="ml-2 ff-input inline-block w-28" value={format} onChange={(e) => setFormat(e.target.value)}>
                   <option value="image/jpeg">JPG</option>
                   <option value="image/png">PNG</option>
                   <option value="image/webp">WebP</option>
                 </select>
               </label>
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Quality ({quality}%)
+              <label className="text-sm text-ff-muted">Quality ({quality}%)
                 <input aria-label="Output quality" type="range" min="10" max="100" value={quality} disabled={format === 'image/png'}
-                  onChange={(e) => setQuality(Number(e.target.value))} className="ml-2 w-32 accent-[#2563EB] dark:accent-ff-accent" />
+                  onChange={(e) => setQuality(Number(e.target.value))} className="ml-2 w-32 accent-ff-accent" />
               </label>
             </div>
           </fieldset>
 
           <div className="ff-card p-5">
-            <div className="mb-3 flex justify-between text-xs font-semibold text-slate-500 dark:text-ff-muted">
+            <div className="mb-3 flex justify-between text-xs font-semibold text-ff-muted">
               <span>{busy ? 'Updating preview…' : showOriginal ? 'Original' : 'Adjusted preview'}</span>
               <span>{source.width}×{source.height} px</span>
             </div>
-            <div className="flex h-80 items-center justify-center rounded-lg bg-slate-100 dark:bg-ff-card">
+            <div className="flex h-80 items-center justify-center rounded-lg ff-preview bg-ff-hover">
               <img src={showOriginal || !previewUrl ? source.url : previewUrl} alt="Adjustment preview"
                 className="max-h-full max-w-full object-contain" />
             </div>

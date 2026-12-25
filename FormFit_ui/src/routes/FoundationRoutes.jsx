@@ -53,7 +53,7 @@ function NotFound() {
 
 function ToolLoading() {
   const { t } = useTranslation('foundation');
-  return <section className="mx-auto max-w-3xl px-4 py-20 text-center"><p className="text-sm text-slate-500 dark:text-ff-muted">{t('loadingTool', { defaultValue: 'Loading tool…' })}</p></section>;
+  return <section className="mx-auto max-w-3xl px-4 py-20 text-center"><p className="text-sm text-ff-muted">{t('loadingTool', { defaultValue: 'Loading tool…' })}</p></section>;
 }
 
 export default function FoundationRoutes() {

@@ -95,7 +95,7 @@ export default function ArticleLayout() {
             <section key={heading.en} id={'section-' + (i+1)} tabIndex={-1} className="mt-8 scroll-mt-24">
               <h2 className="text-2xl font-bold tracking-tight">{heading[lang]}</h2>
               {paragraphs.map(p => <p key={p.en} className="mt-3 text-[17px] leading-8">{p[lang]}</p>)}
-              {bullets && <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 marker:text-ff-accent">
+              {bullets && <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 marker:text-ff-link">
                 {bullets.map(p => <li key={p.en}>{p[lang]}</li>)}
               </ul>}
             </section>)}

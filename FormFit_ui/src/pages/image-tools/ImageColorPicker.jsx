@@ -53,10 +53,10 @@ export default function ImageColorPicker({ file, text }) {
         if (delta && point) { event.preventDefault(); pick(point.x + delta[0], point.y + delta[1]); }
       }} />
     {point && <div className="flex flex-wrap items-center gap-4" aria-live="polite">
-      <span className="h-12 w-12 rounded-xl border" style={{ backgroundColor: point.hex }} />
+      <span className="h-12 w-12 rounded-xl border border-ff-border" style={{ backgroundColor: point.hex }} />
       {[point.hex, point.rgb].map(value => <div key={value}>
         <code className="select-text">{value}</code>
-        <button type="button" className="ml-2 text-blue-700 dark:text-ff-link" onClick={() => copy(value)}>{text('Copy', 'कॉपी')}</button>
+        <button type="button" className="ml-2 text-ff-link" onClick={() => copy(value)}>{text('Copy', 'कॉपी')}</button>
       </div>)}
       <span>({point.x}, {point.y}) · {text('Opacity', 'अपारदर्शिता')} {point.opacity}%</span>
       <label className="flex items-center gap-2">{text('Compare RGB against', 'RGB की तुलना करें')}

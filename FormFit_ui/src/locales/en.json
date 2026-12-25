@@ -13,8 +13,7 @@
     "language": "Language",
     "theme": "Theme",
     "themeLight": "Light",
-    "themeDark": "Dark",
-    "themeSystem": "System"
+    "themeDark": "Dark"
   },
   "hero": {
     "badge": "Browser-based photo, signature and PDF tools",

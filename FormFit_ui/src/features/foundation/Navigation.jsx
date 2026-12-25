@@ -7,7 +7,7 @@ import { canonicalPath } from './toolRoutes';
 import NavigationMenus from './NavigationMenus';
 import ToolSearch from './ToolSearch';
 import LanguageSelector from './LanguageSelector';
-import { ThemeSelector } from './Preferences';
+import { ThemeToggle } from './Preferences';
 
 export default function Navigation() {
   const { t } = useTranslation('foundation');
@@ -75,7 +75,7 @@ export default function Navigation() {
     close();
   }
 
-  return <header ref={root} data-panel-open={panel || mobileOpen ? 'true' : undefined} className="sticky top-0 z-40 border-b border-slate-200 bg-white dark:border-ff-border dark:bg-ff-nav"
+  return <header ref={root} data-panel-open={panel || mobileOpen ? 'true' : undefined} className="ff-navbar sticky top-0 z-40 border-b bg-ff-nav"
     onClickCapture={selectLink}>
     <a href="#main" className="sr-only focus:not-sr-only">{t('skip')}</a>
     <div className="relative mx-auto flex h-16 max-w-7xl items-center gap-1 px-3 sm:px-6 lg:gap-3">
@@ -86,7 +86,7 @@ export default function Navigation() {
           aria-expanded={panel === 'search'} aria-controls="tool-finder" onClick={() => toggle('search')}><Search size={19} /></button>
         {panel === 'search' && <ToolSearch />}
         <div className="hidden lg:block"><LanguageSelector /></div>
-        <ThemeSelector />
+        <ThemeToggle />
         <button className="ff-nav-icon inline-flex lg:!hidden" data-trigger aria-label={t('menu')} aria-controls="mobile-navigation"
           aria-expanded={mobileOpen} onClick={() => { setPanel(''); setMobileOpen(open => !open); }}>
           {mobileOpen ? <X size={20} /> : <Menu size={20} />}

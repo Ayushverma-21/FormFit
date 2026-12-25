@@ -88,10 +88,10 @@ async function exercise(browser, mobile, channel) {
     assert.deepEqual(await primaryBounds(), baseline);
   }
   if (mobile) await menu.click();
-  for (const theme of ['dark', 'light', 'dark', 'system']) {
-    await header.locator('#theme').selectOption(theme);
+  for (const theme of ['dark', 'light', 'dark', 'light']) {
+    await header.locator('#theme').click();
     await page.waitForFunction(dark => document.documentElement.classList.contains('dark') === dark, theme === 'dark');
-    assert.equal(await header.locator('#theme').inputValue(), theme);
+    assert.equal(await header.locator(theme === 'dark' ? '#theme .lucide-sun' : '#theme .lucide-moon').count(), 1);
   }
   const search = header.locator('[aria-controls=tool-finder]');
   await search.dblclick();

@@ -270,17 +270,17 @@ export default function PdfToolPage({ mode = 'merge', slug: slugProp, canonicalP
       <Breadcrumbs items={[{label:t('pdf'),to:'/pdf-tools'},{label:title}]} />
 
       <header data-gsap-reveal>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-ff-link">{text('PDF tools', 'PDF टूल्स')}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ff-link">{text('PDF tools', 'PDF टूल्स')}</p>
         <h1 className="mt-2 flex items-center gap-3 text-3xl font-bold tracking-tight"><FileText aria-hidden="true" />{title}</h1>
-        <p className="mt-3 max-w-2xl leading-7 text-slate-600 dark:text-ff-heading">{description}</p>
-        <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-ff-success-bg dark:text-ff-success">
+        <p className="mt-3 max-w-2xl leading-7 text-ff-muted">{description}</p>
+        <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-ff-success-bg px-3 py-1 text-xs font-semibold text-ff-success">
           <ShieldCheck size={15} aria-hidden="true" />
           {text('Runs in your browser · No file uploads · No account', 'आपके ब्राउज़र में चलता है · कोई फ़ाइल अपलोड नहीं · खाता नहीं')}
         </p>
       </header>
 
       {mode !== 'count' && !acceptsImages && (
-        <p className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950 dark:border-ff-warning-border dark:bg-ff-warning-bg dark:text-ff-warning">
+        <p className="rounded-xl border border-ff-warning-border bg-ff-warning-bg p-4 text-sm leading-6 text-ff-warning">
           {text(
             PDF_PROCESSING_WARNING,
             'PDF बदलने से डिजिटल हस्ताक्षर अमान्य हो जाते हैं और फ़ॉर्म, टिप्पणियाँ, बुकमार्क या एक्सेसिबिलिटी जानकारी बदल सकती है। मूल फ़ाइल रखें। ऑप्टिमाइज़ करने से फ़ाइल छोटी होने की गारंटी नहीं है और इमेज डाउनसैंपल नहीं होतीं।',
@@ -289,20 +289,20 @@ export default function PdfToolPage({ mode = 'merge', slug: slugProp, canonicalP
       )}
 
       <label
-        className="ff-card block cursor-pointer border-dashed p-8 text-center transition-colors hover:border-blue-400 dark:hover:border-ff-link"
+        className="ff-card block cursor-pointer border-dashed border-ff-input-border p-8 text-center transition-colors hover:border-ff-border-hover"
         onDragOver={event => event.preventDefault()}
         onDrop={event => {
           event.preventDefault();
           addInput(event.dataTransfer.files);
         }}
       >
-        <Upload aria-hidden="true" className="mx-auto mb-3 text-blue-600 dark:text-ff-link" />
+        <Upload aria-hidden="true" className="mx-auto mb-3 text-ff-link" />
         <span className="block font-semibold">
           {multiple || acceptsImages
             ? text('Choose or drop files', 'फ़ाइलें चुनें या यहाँ छोड़ें')
             : text('Choose or drop a PDF', 'PDF चुनें या यहाँ छोड़ें')}
         </span>
-        <span className="mt-1 block text-xs leading-5 text-slate-500 dark:text-ff-muted">
+        <span className="mt-1 block text-xs leading-5 text-ff-muted">
           {acceptsImages && text('JPG or PNG images, up to 100 files and 50 MB total. Each image becomes a PDF page.', 'JPG या PNG इमेज, अधिकतम 100 फ़ाइलें और कुल 50 MB। हर इमेज एक PDF पेज बनेगी।')}
           {mode === 'merge' && text('Two or more PDFs, up to 50 MB total and 200 pages after merging.', 'दो या अधिक PDF, कुल अधिकतम 50 MB और जोड़ने के बाद 200 पेज तक।')}
           {!acceptsImages && !multiple && mode !== 'render' && text('One PDF up to 50 MB and 200 pages.', 'एक PDF, अधिकतम 50 MB और 200 पेज।')}
@@ -322,7 +322,7 @@ export default function PdfToolPage({ mode = 'merge', slug: slugProp, canonicalP
       {files.length > 0 && (
         <ol className="space-y-2">
           {files.map((file, index) => (
-            <li key={`${index}-${file.name}`} className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-3 text-sm dark:border-ff-border dark:bg-ff-card">
+            <li key={`${index}-${file.name}`} className="flex flex-wrap items-center gap-2 rounded-lg border border-ff-border bg-ff-card p-3 text-sm">
               {acceptsImages && <InputThumbnail file={file} />}
               <span className="min-w-0 flex-1 break-all">{index + 1}. {file.name} · {formatBytes(file.size)}</span>
               {multiple && index < files.length - 1 && (
@@ -376,7 +376,7 @@ export default function PdfToolPage({ mode = 'merge', slug: slugProp, canonicalP
             disabled={busy || zipping}
             onChange={event => { setSplitEvery(event.target.value); clearOutput(); }}
           />
-          <span className="mt-2 block text-xs font-normal leading-5 text-slate-500 dark:text-ff-muted">
+          <span className="mt-2 block text-xs font-normal leading-5 text-ff-muted">
             {text('Use 1 for one PDF per page, or choose a larger group size. Every output stays in this browser until you download it.', 'हर पेज की अलग PDF के लिए 1 रखें, या बड़ा समूह आकार चुनें। हर आउटपुट डाउनलोड तक इसी ब्राउज़र में रहता है।')}
           </span>
         </label>
@@ -407,7 +407,7 @@ export default function PdfToolPage({ mode = 'merge', slug: slugProp, canonicalP
             disabled={busy || zipping}
             onChange={event => { setSelection(event.target.value); clearOutput(); }}
           />
-          <span className="mt-2 block text-xs font-normal text-slate-500 dark:text-ff-muted">{selectionHint}</span>
+          <span className="mt-2 block text-xs font-normal text-ff-muted">{selectionHint}</span>
         </label>
       )}
 
@@ -441,7 +441,7 @@ export default function PdfToolPage({ mode = 'merge', slug: slugProp, canonicalP
               disabled={busy || zipping}
               onChange={event => { setRenderSelection(event.target.value); clearOutput(); }}
             />
-            <span className="mt-2 block text-xs font-normal leading-5 text-slate-500 dark:text-ff-muted">
+            <span className="mt-2 block text-xs font-normal leading-5 text-ff-muted">
               {text('Rendered pages are images, so text is no longer selectable.', 'बदले गए पेज इमेज होते हैं, इसलिए टेक्स्ट चुनने योग्य नहीं रहता।')}
             </span>
           </label>
@@ -483,19 +483,19 @@ export default function PdfToolPage({ mode = 'merge', slug: slugProp, canonicalP
           <label className="block text-sm font-medium sm:col-span-2">
             {text('Watermark text', 'वॉटरमार्क टेक्स्ट')}
             <input className="ff-input mt-2" maxLength={60} value={watermarkText} onChange={event => { setWatermarkText(event.target.value); clearOutput(); }} />
-            <span className="mt-2 block text-xs font-normal text-slate-500 dark:text-ff-muted">{text('Up to 60 characters. Placed on every page.', 'अधिकतम 60 अक्षर। हर पेज पर लगाया जाएगा।')}</span>
+            <span className="mt-2 block text-xs font-normal text-ff-muted">{text('Up to 60 characters. Placed on every page.', 'अधिकतम 60 अक्षर। हर पेज पर लगाया जाएगा।')}</span>
           </label>
           <label className="block text-sm font-medium">
             {text('Opacity', 'अपारदर्शिता')}: {Math.round(Number(watermarkOpacity) * 100)}%
-            <input className="mt-3 w-full accent-[#2563EB] dark:accent-ff-accent" type="range" min="0.05" max="0.6" step="0.05" value={watermarkOpacity} onChange={event => { setWatermarkOpacity(event.target.value); clearOutput(); }} />
+            <input className="mt-3 w-full accent-ff-accent" type="range" min="0.05" max="0.6" step="0.05" value={watermarkOpacity} onChange={event => { setWatermarkOpacity(event.target.value); clearOutput(); }} />
           </label>
           <label className="block text-sm font-medium">
             {text('Font size', 'फ़ॉन्ट आकार')}: {watermarkSize}
-            <input className="mt-3 w-full accent-[#2563EB] dark:accent-ff-accent" type="range" min="16" max="120" step="4" value={watermarkSize} onChange={event => { setWatermarkSize(event.target.value); clearOutput(); }} />
+            <input className="mt-3 w-full accent-ff-accent" type="range" min="16" max="120" step="4" value={watermarkSize} onChange={event => { setWatermarkSize(event.target.value); clearOutput(); }} />
           </label>
           <label className="block text-sm font-medium">
             {text('Angle', 'कोण')}: {watermarkAngle}°
-            <input className="mt-3 w-full accent-[#2563EB] dark:accent-ff-accent" type="range" min="-90" max="90" step="15" value={watermarkAngle} onChange={event => { setWatermarkAngle(event.target.value); clearOutput(); }} />
+            <input className="mt-3 w-full accent-ff-accent" type="range" min="-90" max="90" step="15" value={watermarkAngle} onChange={event => { setWatermarkAngle(event.target.value); clearOutput(); }} />
           </label>
         </fieldset>
       )}
@@ -511,7 +511,7 @@ export default function PdfToolPage({ mode = 'merge', slug: slugProp, canonicalP
 
       {busy && <progress className="w-full" max="100" value={progress} aria-label={text('Processing progress', 'प्रोसेसिंग प्रगति')} />}
 
-      {error && <p role="alert" className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700 dark:border-ff-error-border dark:bg-ff-error-bg dark:text-ff-error">{error}</p>}
+      {error && <p role="alert" className="rounded-lg border border-ff-error-border bg-ff-error-bg p-3 text-sm text-ff-heading">{error}</p>}
 
       {result?.info && (
         <div role="status" className="ff-card space-y-2 p-5">
@@ -528,7 +528,7 @@ export default function PdfToolPage({ mode = 'merge', slug: slugProp, canonicalP
           </p>
           <PdfPageOrganizer file={result.blob} selection="" previewOnly text={text} />
           {mode === 'optimize' && result.blob.size >= result.originalSize && (
-            <p className="text-sm leading-6 text-slate-600 dark:text-ff-heading">
+            <p className="text-sm leading-6 text-ff-muted">
               {text('This PDF did not become smaller. Keep the original if no other changes are needed.', 'यह PDF छोटी नहीं हुई। अन्य बदलाव आवश्यक नहीं हैं तो मूल फ़ाइल रखें।')}
             </p>
           )}
@@ -551,7 +551,7 @@ export default function PdfToolPage({ mode = 'merge', slug: slugProp, canonicalP
           </div>
           <ul className="space-y-2">
             {outputs.map((item, index) => (
-              <li key={`${item.name}-${index}`} className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-3 text-sm dark:border-ff-border">
+              <li key={`${item.name}-${index}`} className="flex flex-wrap items-center gap-2 rounded-lg border border-ff-border p-3 text-sm">
                 <span className="min-w-0 flex-1 break-all">
                   {item.name}{item.detail ? ` · ${item.detail}` : ''} · {formatBytes(item.blob.size)}
                 </span>

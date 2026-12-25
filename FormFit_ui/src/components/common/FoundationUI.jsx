@@ -13,5 +13,5 @@ export function Select({ label, id, children, ...props }) {
 }
 
 export function StatusMessage({ children, error = false }) {
-  return <p role={error ? 'alert' : 'status'} className={`text-sm leading-relaxed ${error ? 'text-red-700 dark:text-ff-error' : 'text-slate-600 dark:text-ff-heading'}`}>{children}</p>;
+  return <p role={error ? 'alert' : 'status'} className={`text-sm leading-relaxed ${error ? 'text-ff-error' : 'text-ff-muted'}`}>{children}</p>;
 }

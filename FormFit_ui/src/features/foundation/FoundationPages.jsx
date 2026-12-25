@@ -49,7 +49,7 @@ export function ToolDirectory({ standalone = false }) {
   }, [hash, page]);
 
   return <section id="tools" tabIndex={-1} aria-label={t('all')} className="mx-auto max-w-7xl scroll-mt-16 px-4 py-14 sm:px-6">
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-6"><div>{standalone ? <h1 className="text-3xl font-bold tracking-tight">{t('all')}</h1> : <h2 className="text-3xl font-bold tracking-tight">{t('toolsTitle')}</h2>}<p className="mt-3 max-w-xl text-slate-600 dark:text-ff-muted">{t('toolsIntro')}</p></div><div className="w-full sm:w-80"><Input id="tool-search" label={t('search')} type="search" placeholder={t('searchPlaceholder')} value={query} onChange={event => setQuery(event.target.value)} /></div></div>
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-6"><div>{standalone ? <h1 className="text-3xl font-bold tracking-tight">{t('all')}</h1> : <h2 className="text-3xl font-bold tracking-tight">{t('toolsTitle')}</h2>}<p className="mt-3 max-w-xl text-ff-muted">{t('toolsIntro')}</p></div><div className="w-full sm:w-80"><Input id="tool-search" label={t('search')} type="search" placeholder={t('searchPlaceholder')} value={query} onChange={event => setQuery(event.target.value)} /></div></div>
     <div className="ff-tool-grid" ref={grid}>
       {tools.slice(start, start + pageSize).map(tool => <ToolCard key={tool.slug} tool={tool} />)}
     </div>
@@ -65,8 +65,8 @@ export function HomePage() {
     <HomeHero />
     <ToolDirectory />
     <HomeSections />
-    <section id="approach" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6"><div data-gsap-reveal data-gsap-hover className="rounded-2xl border border-slate-200 bg-white p-7 dark:border-ff-border dark:bg-ff-card sm:p-10"><ShieldCheck size={30} className="mb-5 text-blue-600 dark:text-ff-link" /><h2 className="text-3xl font-bold">{t('approachTitle')}</h2><p className="mt-4 max-w-3xl leading-7 text-slate-600 dark:text-ff-heading">{t('approachBody')}</p><p className="mt-3 text-sm text-slate-500 dark:text-ff-muted">{t('approachNote')}</p></div></section>
-    <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6"><div className="mb-6 flex flex-wrap items-end justify-between gap-3"><h2 className="text-3xl font-bold">{t('faq')}</h2><Link to="/faq" className="text-sm font-semibold text-blue-700 hover:underline dark:text-ff-link">{t('viewAllFaqs')}</Link></div><div className="space-y-3">{t('faqs', { returnObjects: true }).map(([question, answer]) => <details key={question} className="ff-card p-5"><summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-3 leading-7 text-slate-600 dark:text-ff-heading">{answer}</p></details>)}</div></section>
+    <section id="approach" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6"><div data-gsap-reveal data-gsap-hover className="ff-card p-7 sm:p-10"><ShieldCheck size={30} className="mb-5 text-ff-link" /><h2 className="text-3xl font-bold">{t('approachTitle')}</h2><p className="mt-4 max-w-3xl leading-7 text-ff-muted">{t('approachBody')}</p><p className="mt-3 text-sm text-ff-muted">{t('approachNote')}</p></div></section>
+    <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6"><div className="mb-6 flex flex-wrap items-end justify-between gap-3"><h2 className="text-3xl font-bold">{t('faq')}</h2><Link to="/faq" className="text-sm font-semibold text-ff-link hover:underline">{t('viewAllFaqs')}</Link></div><div className="space-y-3">{t('faqs', { returnObjects: true }).map(([question, answer]) => <details key={question} className="ff-card p-5"><summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-3 leading-7 text-ff-muted">{answer}</p></details>)}</div></section>
   </>;
 }
 
@@ -74,7 +74,7 @@ export function ComingSoonPage({ tool }) {
   const { t } = useTranslation('foundation');
   const title = tool.size ? t('sizeToolTitle', { size: tool.size }) : t(`${tool.slug}.0`);
   useDocumentHead({ title: `${title} — ${t('soon')} | FormFit`, description: t('soonBody'), canonicalPath: `/${tool.slug}` });
-  return <section className="mx-auto max-w-3xl px-4 py-20"><p className="mb-4 font-medium text-blue-600 dark:text-ff-link">{t('soon')}</p><h1 className="text-4xl font-bold">{title}</h1><p className="my-6 text-lg leading-8 text-slate-600 dark:text-ff-heading">{t('soonBody')}</p><Link className="ff-btn-primary" to="/all-tools">{t('back')}</Link></section>;
+  return <section className="mx-auto max-w-3xl px-4 py-20"><p className="mb-4 font-medium text-ff-link">{t('soon')}</p><h1 className="text-4xl font-bold">{title}</h1><p className="my-6 text-lg leading-8 text-ff-muted">{t('soonBody')}</p><Link className="ff-btn-primary" to="/all-tools">{t('back')}</Link></section>;
 }
 
 export function InfoPage() {

@@ -7,7 +7,7 @@ export default function Footer() {
   const { t } = useTranslation();
 
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white dark:border-ff-border dark:bg-ff-nav">
+    <footer className="mt-16 border-t border-ff-divider bg-white dark:bg-ff-nav">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
@@ -70,7 +70,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-200 pt-6 dark:border-ff-border">
+        <div className="mt-10 border-t border-ff-divider pt-6">
           <p className="text-xs leading-relaxed text-slate-500 dark:text-ff-muted">
             {t('footer.disclaimer')}
           </p>

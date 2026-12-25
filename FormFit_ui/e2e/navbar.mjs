@@ -97,7 +97,7 @@ try {
   await desktop.locator('[aria-controls=nav-exam][data-active=true]').waitFor();
   assert.deepEqual(await boxes(), baseline);
   for (const theme of ['dark','light']) {
-    await page.selectOption('#theme', theme);
+    await page.locator('#theme').click();
     await page.waitForFunction(dark => document.documentElement.classList.contains('dark') === dark, theme === 'dark');
     assert.deepEqual(await boxes(), baseline);
   }

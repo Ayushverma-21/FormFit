@@ -15,7 +15,7 @@ export function ArticleFilters({ lang, query, category, update }) {
       {[{ id: '', title: { [lang]: copy.all } }, ...articleCategories].map(item =>
         <button key={item.id} type="button" aria-pressed={category === item.id} onClick={() => update('category', item.id)}
           className={`min-h-10 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${category === item.id
-            ? 'border-transparent bg-ff-button text-white' : 'border-ff-border bg-ff-card hover:border-ff-accent'}`}>
+            ? 'border-ff-button bg-ff-button text-ff-button-ink' : 'border-ff-outline-border bg-ff-card text-ff-heading hover:border-ff-border-hover'}`}>
           {item.title[lang]}
         </button>)}
     </div>
@@ -31,7 +31,7 @@ export function ArticlePagination({ lang, params, page, pages }) {
     const active = number === page;
     return <Link key={number} rel={rel} to={{ pathname: '/articles', search: next.toString(), hash: '#article-results' }}
       aria-current={active ? 'page' : undefined} aria-label={label}
-      className={`grid h-10 w-10 place-items-center rounded-lg border font-semibold ${active ? 'border-transparent bg-ff-button text-white' : 'border-ff-border bg-ff-card hover:border-ff-accent'}`}>
+      className={`grid h-10 w-10 place-items-center rounded-lg border font-semibold ${active ? 'border-ff-button bg-ff-button text-ff-button-ink' : 'border-ff-outline-border bg-ff-card text-ff-heading hover:border-ff-border-hover'}`}>
       {child}
     </Link>;
   }

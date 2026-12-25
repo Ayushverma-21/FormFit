@@ -53,7 +53,6 @@ describe('Phase 1: Foundation UI', () => {
     renderWithProviders(<Navbar />);
     const themeBtn = screen.getByRole('button', { name: /Theme/i });
     fireEvent.click(themeBtn);
-    fireEvent.click(screen.getByRole('button', { name: /Dark/i }));
     expect(store.getState().ui.theme).toBe('dark');
   });
 });

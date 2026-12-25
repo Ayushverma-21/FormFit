@@ -10,9 +10,9 @@ const ICONS = {
 };
 
 const STYLES = {
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-ff-success-border dark:bg-ff-success-bg dark:text-ff-success',
-  error: 'border-red-200 bg-red-50 text-red-900 dark:border-ff-error-border dark:bg-ff-error-bg dark:text-ff-error',
-  info: 'border-blue-200 bg-blue-50 text-blue-900 dark:border-ff-info-border dark:bg-ff-info-bg dark:text-ff-link',
+  success: 'border-ff-success-border bg-ff-success-bg text-ff-success',
+  error: 'border-ff-error-border bg-ff-error-bg text-ff-heading',
+  info: 'border-ff-info-border bg-ff-info-bg text-ff-link',
 };
 
 function ToastItem({ toast, onDismiss }) {
@@ -26,7 +26,7 @@ function ToastItem({ toast, onDismiss }) {
   return (
     <div
       role={toast.type === 'error' ? 'alert' : 'status'}
-      className={`flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg transition-all ${STYLES[toast.type] || STYLES.info}`}
+      className={`flex items-start gap-3 rounded-xl border px-4 py-3 shadow-[var(--ff-shadow-popover)] motion-safe:transition-colors motion-safe:duration-[260ms] ${STYLES[toast.type] || STYLES.info}`}
     >
       <Icon className="mt-0.5 h-5 w-5 shrink-0" />
       <p className="min-w-0 break-words text-sm font-medium">{toast.message}</p>

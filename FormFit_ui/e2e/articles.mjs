@@ -32,10 +32,10 @@ try {
     assert(await fits());
   }
   for (const theme of ['light','dark']) {
-    await page.selectOption('#theme',theme);
+    if (theme === 'dark') await page.locator('#theme').click();
     await page.waitForFunction(d => document.documentElement.classList.contains('dark') === d,theme==='dark');
     await page.waitForTimeout(350);
-    assert.equal(await cards.first().evaluate(el=>getComputedStyle(el).backgroundColor),theme==='dark'?'rgb(22, 27, 34)':'rgb(255, 255, 255)');
+    assert.equal(await cards.first().evaluate(el=>getComputedStyle(el).backgroundColor),theme==='dark'?'rgb(21, 30, 46)':'rgb(255, 255, 255)');
     await page.screenshot({path:'test-results/articles-'+theme+'.png'});
   }
   await page.emulateMedia({ reducedMotion:'no-preference' });

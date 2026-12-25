@@ -7,6 +7,7 @@
   line-height: 1.375rem;
 }
 .ff-language {
+  border-color: var(--ff-outline-border);
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -15,7 +16,7 @@
   max-width: 100%;
   min-height: 2.5rem;
   padding: .375rem .625rem;
-  transition: background-color 160ms, border-color 160ms;
+  transition: background-color 260ms, border-color 260ms;
 }
 .ff-language svg { flex: none; color: var(--ff-muted); }
 .ff-language-chevron { transition: transform 160ms ease; }
@@ -31,7 +32,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: .25rem;
-  box-shadow: 0 6px 20px rgb(0 0 0 / .16);
+  box-shadow: var(--ff-shadow-popover);
   --ff-enter-y: -.25rem;
 }
 .ff-language-list[data-side=top] { --ff-enter-y: .25rem; }
@@ -43,7 +44,7 @@
   border-radius: .375rem;
   padding: .5rem .625rem;
   cursor: pointer;
-  transition: background-color 160ms, color 160ms;
+  transition: background-color 260ms, color 260ms;
 }
 @media (hover: hover) {
   .ff-language:hover, .ff-language-list [aria-selected=false]:hover { background-color: var(--ff-hover); }

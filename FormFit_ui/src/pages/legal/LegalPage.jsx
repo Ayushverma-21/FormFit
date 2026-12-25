@@ -21,16 +21,16 @@ export default function LegalPage() {
 
   return <article className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
     <h1 className="mb-4 text-3xl font-bold tracking-tight">{title}</h1>
-    <p className="mb-7 text-sm text-slate-600 dark:text-ff-heading">
+    <p className="mb-7 text-sm text-ff-muted">
       {published ? (hi ? 'संस्करण ' : 'Version ') + published.number + (hi ? ' · लागू ' : ' · Effective ') + published.effective
         : hi ? 'साइट की मूल जानकारी। मालिक और कानूनी समीक्षा बाकी है।' : 'Site information pending owner and legal review.'}
     </p>
     <PolicyText text={published?.[lang] || paragraphs.join('\n')} />
-    {path === '/privacy' && <details className="my-6 rounded-xl border border-slate-200 p-4 dark:border-ff-border">
+    {path === '/privacy' && <details className="my-6 rounded-xl border border-ff-border p-4">
       <summary className="cursor-pointer font-semibold">{hi ? 'ब्राउज़र में काम करने वाले टूल' : 'Tools that process files in your browser'}</summary>
       <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
         {availableTools.map(tool =>
-          <li key={tool.slug}><Link className="underline dark:text-ff-link" to={'/' + tool.slug}>{tool.size ? t('sizeToolTitle', {size:tool.size}) : t(tool.slug + '.0')}</Link></li>)}
+          <li key={tool.slug}><Link className="text-ff-link underline" to={'/' + tool.slug}>{tool.size ? t('sizeToolTitle', {size:tool.size}) : t(tool.slug + '.0')}</Link></li>)}
       </ul>
     </details>}
     {['/cookie-policy', '/data-retention'].includes(path) && <p className="mt-6 font-medium">
@@ -39,8 +39,8 @@ export default function LegalPage() {
     {path === '/cookie-policy' && config.registry.map(entry => <section key={entry.name} className="mt-4 break-words">
       <h2 className="font-semibold">{entry.name}</h2><p>{entry[lang]} · {categoryNames[lang][entry.category]} · {entry.lifetime}</p>
     </section>)}
-    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6 dark:border-ff-border">
-      <a className="break-all underline dark:text-ff-link" href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
+    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ff-divider pt-6">
+      <a className="break-all text-ff-link underline" href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
       <button onClick={openSettings} className="ff-btn-secondary">{t('cookieSettings')}</button>
     </div>
   </article>;

@@ -102,10 +102,10 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
           await page.waitForFunction(expected=>document.documentElement.classList.contains('dark')===expected,dark);
           for(const id of ['popular','explore','resources','legal']) await openFooterGroup(page,id);
           const layout=await footer.evaluate(el=>{
-            const logo=el.querySelector('img');
+            const logo=el.querySelector('.ff-brand-logo');
             const bounds=el.getBoundingClientRect();
             return {
-              width:logo.getBoundingClientRect().width, loaded:logo.naturalWidth>0,
+              width:logo.getBoundingClientRect().width, loaded:logo.querySelector('img').naturalWidth>0,
               columns:getComputedStyle(el.querySelector('.ff-footer-grid')).gridTemplateColumns.split(' ').length,
               overflow:el.scrollWidth>el.clientWidth || [...el.querySelectorAll('a,button,select,p')].some(item=>{
                 const box=item.getBoundingClientRect();
@@ -159,7 +159,7 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
         const errors=[];
         if(document.documentElement.scrollWidth>innerWidth) errors.push('horizontal overflow');
         const header=document.querySelector('header.sticky');
-        const logo=header.querySelector('img').getBoundingClientRect();
+        const logo=header.querySelector('.ff-brand-logo').getBoundingClientRect();
         const search=header.querySelector('[aria-controls=tool-finder]').getBoundingClientRect();
         const menu=header.querySelector('[aria-controls="mobile-navigation"]');
         const nav=header.querySelector('#desktop-navigation').getBoundingClientRect();
@@ -187,7 +187,7 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
   for(const path of ['/','/all-tools','/image-tools','/pdf-tools','/exam-tools','/articles','/photo-resizer','/merge-pdf','/exam-photo-signature']) {
     await run('layout-'+(path.slice(1)||'home'),path,async(page,row)=>{
       await layout(page,row);
-      await page.selectOption('#theme','dark');
+      await page.locator('#theme').click();
       await chooseLanguage(page.locator('#language'),'hi');
       await page.waitForSelector('html.dark[lang=hi]');
       await layout(page,row);

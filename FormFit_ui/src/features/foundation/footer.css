@@ -1,10 +1,9 @@
 .ff-footer {
-  --footer-accent: #6366f1;
-  --footer-heading: #1e293b;
-  --footer-text: #64748b;
-  --footer-line: #e2e8f0;
-  background: #f1f5f9;
-  color: #607087;
+  --footer-accent: var(--ff-accent);
+  --footer-heading: var(--ff-heading);
+  --footer-text: var(--ff-muted);
+  --footer-line: var(--ff-divider);
+  background: var(--ff-footer);
   /* Small text needs slightly more contrast on the tinted surface. */
   color: color-mix(in srgb, var(--footer-text) 94%, var(--footer-heading));
   padding: 1.5rem 0 max(.875rem, env(safe-area-inset-bottom));
@@ -14,9 +13,7 @@
   --footer-accent: var(--ff-accent);
   --footer-heading: var(--ff-heading);
   --footer-text: var(--ff-muted);
-  --footer-line: var(--ff-border);
-  background: #010409;
-  background-color: var(--ff-nav);
+  background: var(--ff-footer);
   color: var(--footer-text);
 }
 .ff-footer-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -31,7 +28,7 @@
 .ff-footer-top { min-height: 2.5rem; font-weight: 600; }
 .ff-footer :is(a, button):not(.ff-language) {
   border-radius: .25rem;
-  transition: color 180ms, text-decoration-color 180ms;
+  transition: color 260ms, text-decoration-color 260ms;
 }
 .ff-footer :is(a, button):not(.ff-language):focus-visible {
   outline: 2px solid var(--footer-accent);

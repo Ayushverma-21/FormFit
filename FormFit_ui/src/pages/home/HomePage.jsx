@@ -108,9 +108,9 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="border-b border-slate-200 bg-white py-14 dark:border-ff-border dark:bg-ff-card sm:py-20">
+      <section className="border-b border-ff-divider bg-white py-14 dark:bg-ff-card sm:py-20">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-[#1E40AF] dark:border-ff-info-border dark:bg-ff-info-bg dark:text-ff-link">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-ff-info-border bg-blue-50 px-3.5 py-1 text-xs font-semibold text-[#1E40AF] dark:bg-ff-info-bg dark:text-ff-link">
             <ShieldCheck className="h-4 w-4 text-[#16A34A] dark:text-ff-success" />
             <span>{t('hero.badge')}</span>
           </div>
@@ -139,7 +139,7 @@ export default function HomePage() {
               className="ff-input h-12 rounded-xl pl-11 pr-4 text-base shadow-sm"
             />
             {searchQuery.trim() && (
-              <div className="absolute left-0 right-0 top-14 z-20 rounded-xl border border-slate-200 bg-white p-2 text-left shadow-xl dark:border-ff-border dark:bg-ff-card">
+              <div className="absolute left-0 right-0 top-14 z-20 rounded-xl border border-ff-border bg-white p-2 text-left shadow-xl dark:bg-ff-card">
                 {filteredTools.length ? (
                   filteredTools.map((tool) => (
                     <Link
@@ -227,7 +227,7 @@ export default function HomePage() {
       </section>
 
       {/* Government Examination Categories */}
-      <section className="border-y border-slate-200 bg-white py-12 dark:border-ff-border dark:bg-ff-card/60">
+      <section className="border-y border-ff-divider bg-white py-12 dark:bg-ff-card/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -248,7 +248,7 @@ export default function HomePage() {
               <Link
                 key={cat.slug}
                 to={cat.path || `/exam-tools?category=${cat.slug}`}
-                className="ff-card flex items-start justify-between gap-3 p-5 transition-colors hover:border-[#2563EB] dark:hover:border-ff-accent"
+                className="ff-card flex items-start justify-between gap-3 p-5 transition-colors hover:border-ff-border-hover"
               >
                 <div>
                   <h3 className="font-semibold text-slate-900 dark:text-ff-heading">{cat.name}</h3>
@@ -314,7 +314,7 @@ export default function HomePage() {
       </section>
 
       {/* Recently Verified Exam Requirements */}
-      <section className="border-y border-slate-200 bg-white py-12 dark:border-ff-border dark:bg-ff-card/60">
+      <section className="border-y border-ff-divider bg-white py-12 dark:bg-ff-card/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-ff-heading">
             {t('home.recentVerifiedTitle')}
@@ -328,7 +328,7 @@ export default function HomePage() {
               <Link
                 key={exam.notification.id}
                 to={`/exam-tools?exam=${exam.slug}`}
-                className="ff-card flex flex-col justify-between p-4 transition-colors hover:border-[#2563EB] dark:hover:border-ff-accent"
+                className="ff-card flex flex-col justify-between p-4 transition-colors hover:border-ff-border-hover"
               >
                 <div>
                   <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#16A34A] dark:text-ff-success dark:bg-ff-success-bg">

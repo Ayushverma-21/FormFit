@@ -13,23 +13,13 @@ export default function App() {
   useEffect(() => { document.documentElement.lang = i18n.resolvedLanguage || 'en'; }, [i18n.resolvedLanguage]);
 
   useEffect(() => {
-    const applyTheme = () => {
-      const prefersDark =
-        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const shouldDark = theme === 'dark' || (theme === 'system' && prefersDark);
-      document.documentElement.classList.toggle('dark', shouldDark);
-      document.documentElement.style.colorScheme = shouldDark ? 'dark' : 'light';
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', shouldDark ? '#010409' : '#F8F9FF');
-    };
-    applyTheme();
-
-    if (theme === 'system' && window.matchMedia) {
-      const mq = window.matchMedia('(prefers-color-scheme: dark)');
-      mq.addEventListener('change', applyTheme);
-      return () => mq.removeEventListener('change', applyTheme);
-    }
-    return undefined;
+    const root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
+    root.style.colorScheme = theme;
+    const background = getComputedStyle(root).getPropertyValue('--ff-bg').trim();
+    root.style.backgroundColor = background;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
+    document.querySelector('link[rel="icon"]')?.setAttribute('href', theme === 'dark' ? '/favicon-dark.svg' : '/favicon.svg');
   }, [theme]);
 
   return (

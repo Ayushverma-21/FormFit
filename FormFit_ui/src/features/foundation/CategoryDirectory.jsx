@@ -24,12 +24,12 @@ export default function CategoryDirectory({ category }) {
     <Breadcrumbs items={[{label:t('all'),to:'/all-tools'},{label:t(category)}]} />
     <div className="flex flex-wrap items-center gap-3">
       <h1 className="text-3xl font-bold tracking-tight">{t(category)}</h1>
-      <span className="rounded-full bg-violet-100 px-3 py-1 text-sm font-semibold text-indigo-800 dark:bg-ff-accent-bg dark:text-ff-accent">{count} {hi ? 'उपलब्ध टूल' : 'available tools'}</span>
+      <span className="rounded-full border border-ff-accent-border bg-ff-accent-bg px-3 py-1 text-sm font-semibold text-ff-link">{count} {hi ? 'उपलब्ध टूल' : 'available tools'}</span>
     </div>
-    <p className="mt-3 max-w-2xl">{meta.description}</p>
-    <p className="mt-2 flex items-center gap-2 text-sm text-slate-600 dark:text-ff-heading"><ShieldCheck size={16} />{t('footerLocal')}</p>
+    <p className="mt-3 max-w-2xl text-ff-muted">{meta.description}</p>
+    <p className="mt-2 flex items-center gap-2 text-sm text-ff-muted"><ShieldCheck size={16} />{t('footerLocal')}</p>
     <nav aria-label={t(category)} className="mt-5 flex flex-wrap gap-2">
-      {sections.map(({key}) => <a key={key} href={'#' + key} className="ff-nav-link bg-indigo-50 dark:bg-ff-card"
+      {sections.map(({key}) => <a key={key} href={'#' + key} className="ff-nav-link bg-ff-accent-bg"
         onClick={e => {
           e.preventDefault();
           const target = document.getElementById(key);

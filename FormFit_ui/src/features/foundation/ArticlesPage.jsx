@@ -49,7 +49,7 @@ export default function ArticlesPage() {
       <p className="ff-summary mt-3 max-w-3xl text-pretty leading-7">{copy.intro}</p>
     </header>
     <ArticleFilters {...{ lang, query, category, update }} />
-    <div id="article-results" tabIndex={-1} className="mt-5 flex min-h-12 scroll-mt-24 flex-wrap items-center justify-between gap-2 border-t border-ff-border text-sm">
+    <div id="article-results" tabIndex={-1} className="mt-5 flex min-h-12 scroll-mt-24 flex-wrap items-center justify-between gap-2 border-t border-ff-divider text-sm">
       <p role="status" className="ff-summary">
         {filtered.length === 1 ? copy.resultCountOne : copy.resultCount.replace('{{count}}', filtered.length)}
         {pages > 1 && ` · ${start + 1}–${Math.min(start + pageSize, filtered.length)}`}
@@ -62,7 +62,7 @@ export default function ArticlesPage() {
       {filtered.slice(start, start + pageSize).map(article => <BlogCard heading="h2" key={article.slug} article={article} lang={lang} returnSearch={params.toString()} />)}
     </div> : <p className="ff-card p-6">{copy.empty}</p>}
     <ArticlePagination {...{ lang, params, page, pages }} />
-    <footer className="ff-summary mt-10 border-t border-ff-border pt-5 text-sm leading-6">
+    <footer className="ff-summary mt-10 border-t border-ff-divider pt-5 text-sm leading-6">
       {copy.generalNote} <Link className="ff-action underline" to="/editorial-policy">{lang === 'hi' ? 'संपादकीय नीति' : 'Editorial policy'}</Link>
     </footer>
   </div>;

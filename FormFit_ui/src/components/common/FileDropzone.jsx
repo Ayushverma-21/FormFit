@@ -71,8 +71,8 @@ export default function FileDropzone({
       aria-label={title || t('common.uploadPrompt')}
       className={`group flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
         isDragging
-          ? 'border-[#2563EB] bg-blue-50/70 dark:border-ff-focus dark:bg-ff-info-bg'
-          : 'border-slate-300 bg-slate-50/70 hover:border-[#2563EB] hover:bg-blue-50/30 dark:border-ff-border dark:bg-ff-card/40 dark:hover:border-ff-link dark:hover:bg-ff-info-bg'
+          ? 'border-ff-focus bg-ff-accent-bg'
+          : 'border-ff-input-border bg-ff-bg hover:border-ff-border-hover hover:bg-ff-accent-bg'
       } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
     >
       <input
@@ -88,17 +88,17 @@ export default function FileDropzone({
           e.target.value = '';
         }}
       />
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-[#2563EB] transition-transform group-hover:scale-105 dark:bg-ff-info-bg dark:text-ff-link">
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-ff-accent-bg text-ff-link motion-safe:transition-transform motion-safe:group-hover:scale-105">
         <UploadCloud className="h-6 w-6" />
       </div>
-      <p className="text-base font-semibold text-slate-900 dark:text-ff-heading">
+      <p className="text-base font-semibold text-ff-heading">
         {title || t('common.uploadPrompt')}
       </p>
-      <p className="mt-1 text-xs text-slate-500 dark:text-ff-muted">
+      <p className="mt-1 text-xs text-ff-muted">
         {hint || t('common.uploadHint')}
       </p>
       {maxSizeLabel && (
-        <span className="mt-2 inline-block rounded-full bg-slate-200/80 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:bg-ff-hover dark:text-ff-heading">
+        <span className="mt-2 inline-block rounded-full bg-ff-hover px-2.5 py-0.5 text-xs font-medium text-ff-heading">
           {maxSizeLabel}
         </span>
       )}

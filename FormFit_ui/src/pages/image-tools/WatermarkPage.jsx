@@ -156,7 +156,7 @@ export default function WatermarkPage() {
         {items.length > 0 && (
           <fieldset onChange={clearOutputs} disabled={busy} className="ff-card min-w-0 space-y-4 p-5">
             <div className="grid gap-4 sm:grid-cols-3">
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Watermark type
+              <label className="text-sm text-ff-muted">Watermark type
                 <select aria-label="Watermark type" className="ff-input mt-1" value={kind} onChange={(e) => setKind(e.target.value)}>
                   <option value="text">Text</option>
                   <option value="logo">Logo image</option>
@@ -164,62 +164,62 @@ export default function WatermarkPage() {
               </label>
               {kind === 'text' ? (
                 <>
-                  <label className="text-sm text-slate-600 dark:text-ff-heading">Watermark text
+                  <label className="text-sm text-ff-muted">Watermark text
                     <input aria-label="Watermark text" className="ff-input mt-1" value={text} onChange={(e) => setText(e.target.value)} />
                   </label>
-                  <label className="text-sm text-slate-600 dark:text-ff-heading">Font
+                  <label className="text-sm text-ff-muted">Font
                     <select aria-label="Watermark font" className="ff-input mt-1" value={font} onChange={(e) => setFont(e.target.value)}>
                       {Object.entries(WATERMARK_FONTS).map(([key, label]) => (
                         <option key={key} value={key}>{key === 'sans' ? 'Sans (Arial)' : key === 'serif' ? 'Serif (Georgia)' : key === 'mono' ? 'Mono (Courier)' : 'Trebuchet'}</option>
                       ))}
                     </select>
                   </label>
-                  <label className="text-sm text-slate-600 dark:text-ff-heading">Color
+                  <label className="text-sm text-ff-muted">Color
                     <input aria-label="Watermark color" type="color" value={color}
-                      onChange={(e) => setColor(e.target.value)} className="mt-1 block h-9 w-16 cursor-pointer rounded border border-slate-300 dark:border-ff-border" />
+                      onChange={(e) => setColor(e.target.value)} className="mt-1 block h-9 w-16 cursor-pointer rounded border border-ff-input-border" />
                   </label>
                 </>
               ) : (
                 <div className="sm:col-span-2">
-                  <span className="text-sm text-slate-600 dark:text-ff-heading">Logo image (transparent PNG works best)</span>
+                  <span className="text-sm text-ff-muted">Logo image (transparent PNG works best)</span>
                   <div className="mt-1">
                     <FileDropzone accept="image/png,image/webp,image/jpeg" paste={false} onFilesSelected={handleLogo}
                       title={logo ? `Logo: ${logo.name}` : 'Choose logo image'} hint="" />
                   </div>
                 </div>
               )}
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Size ({sizePercent}% of shorter side)
+              <label className="text-sm text-ff-muted">Size ({sizePercent}% of shorter side)
                 <input aria-label="Watermark size" type="range" min="2" max="30" value={sizePercent}
-                  onChange={(e) => setSizePercent(Number(e.target.value))} className="mt-2 w-full accent-[#2563EB] dark:accent-ff-accent" />
+                  onChange={(e) => setSizePercent(Number(e.target.value))} className="mt-2 w-full accent-ff-accent" />
               </label>
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Opacity ({opacity}%)
+              <label className="text-sm text-ff-muted">Opacity ({opacity}%)
                 <input aria-label="Watermark opacity" type="range" min="5" max="100" value={opacity}
-                  onChange={(e) => setOpacity(Number(e.target.value))} className="mt-2 w-full accent-[#2563EB] dark:accent-ff-accent" />
+                  onChange={(e) => setOpacity(Number(e.target.value))} className="mt-2 w-full accent-ff-accent" />
               </label>
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Angle ({angle}°)
+              <label className="text-sm text-ff-muted">Angle ({angle}°)
                 <input aria-label="Watermark angle" type="range" min="-45" max="45" value={angle}
-                  onChange={(e) => setAngle(Number(e.target.value))} className="mt-2 w-full accent-[#2563EB] dark:accent-ff-accent" />
+                  onChange={(e) => setAngle(Number(e.target.value))} className="mt-2 w-full accent-ff-accent" />
               </label>
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Position
+              <label className="text-sm text-ff-muted">Position
                 <select aria-label="Watermark position" className="ff-input mt-1" value={position} onChange={(e) => setPosition(e.target.value)}>
                   <option value="tile">Tile repeat</option>
                   {WATERMARK_POSITIONS.map((pos) => <option key={pos} value={pos}>{gridLabel(pos)}</option>)}
                 </select>
               </label>
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Edge margin ({marginPercent}%)
+              <label className="text-sm text-ff-muted">Edge margin ({marginPercent}%)
                 <input aria-label="Edge margin" type="range" min="0" max="20" value={marginPercent}
-                  onChange={(e) => setMarginPercent(Number(e.target.value))} className="mt-2 w-full accent-[#2563EB] dark:accent-ff-accent" />
+                  onChange={(e) => setMarginPercent(Number(e.target.value))} className="mt-2 w-full accent-ff-accent" />
               </label>
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Output format
+              <label className="text-sm text-ff-muted">Output format
                 <select aria-label="Output format" className="ff-input mt-1" value={format} onChange={(e) => setFormat(e.target.value)}>
                   <option value="image/jpeg">JPG</option>
                   <option value="image/webp">WebP</option>
                   <option value="image/png">PNG</option>
                 </select>
               </label>
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Quality ({quality}%)
+              <label className="text-sm text-ff-muted">Quality ({quality}%)
                 <input aria-label="Output quality" type="range" min="10" max="100" value={quality} disabled={format === 'image/png'}
-                  onChange={(e) => setQuality(Number(e.target.value))} className="mt-2 w-full accent-[#2563EB] dark:accent-ff-accent" />
+                  onChange={(e) => setQuality(Number(e.target.value))} className="mt-2 w-full accent-ff-accent" />
               </label>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -239,8 +239,8 @@ export default function WatermarkPage() {
           <ul className="space-y-2">
             {items.map((item) => (
               <li key={item.id} className="ff-card flex flex-wrap items-center gap-3 p-3 text-sm">
-                <span className="min-w-0 flex-1 truncate font-medium text-slate-900 dark:text-ff-heading">{item.file.name}</span>
-                <span className="text-xs text-slate-500 dark:text-ff-muted">
+                <span className="min-w-0 flex-1 truncate font-medium text-ff-heading">{item.file.name}</span>
+                <span className="text-xs text-ff-muted">
                   {item.status === 'done' && `${formatBytes(item.result.blob.size)} · ${item.result.width}×${item.result.height} px`}
                   {item.status === 'processing' && 'Watermarking…'}
                   {item.status === 'queued' && 'Queued'}
@@ -252,7 +252,7 @@ export default function WatermarkPage() {
                     <Download className="h-3.5 w-3.5" /> Download
                   </button>
                 )}
-                {item.status === 'failed' && <span role="alert" className="w-full text-xs text-red-600 dark:text-ff-error">{item.error}</span>}
+                {item.status === 'failed' && <span role="alert" className="w-full text-xs text-ff-error">{item.error}</span>}
               </li>
             ))}
           </ul>

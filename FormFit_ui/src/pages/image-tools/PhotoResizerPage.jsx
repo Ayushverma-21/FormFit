@@ -306,7 +306,7 @@ export default function PhotoResizerPage({
         <div className="space-y-6">
           {/* Controls Card */}
           <fieldset disabled={isProcessing} onChange={() => setResult(null)} className="ff-card min-w-0 p-5 sm:p-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-ff-border">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-ff-divider pb-4">
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -344,7 +344,7 @@ export default function PhotoResizerPage({
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#DC2626] dark:text-ff-error dark:hover:text-ff-error"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-ff-muted hover:text-ff-error"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Choose Different Image</span>
@@ -355,7 +355,7 @@ export default function PhotoResizerPage({
               {!compressorOnly && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-slate-900 dark:text-ff-heading">
+                    <span className="text-sm font-semibold text-ff-heading">
                       Dimensions &amp; Units
                     </span>
                     <button
@@ -368,7 +368,7 @@ export default function PhotoResizerPage({
                         setLockAspect(value => !value);
                         setResult(null);
                       }}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] dark:text-ff-link"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-ff-link"
                     >
                       {lockAspect ? <Lock className="h-3.5 w-3.5" /> : <Unlock className="h-3.5 w-3.5" />}
                       <span>{lockAspect ? 'Aspect Locked' : 'Aspect Unlocked'}</span>
@@ -377,7 +377,7 @@ export default function PhotoResizerPage({
 
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     <div>
-                      <label htmlFor="photo-control-1" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Width</label>
+                      <label htmlFor="photo-control-1" className="mb-1 block text-xs text-ff-muted">Width</label>
                       <input id="photo-control-1"
                         type="number"
                         step="any"
@@ -388,7 +388,7 @@ export default function PhotoResizerPage({
                       />
                     </div>
                     <div>
-                      <label htmlFor="photo-control-2" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Height</label>
+                      <label htmlFor="photo-control-2" className="mb-1 block text-xs text-ff-muted">Height</label>
                       <input id="photo-control-2"
                         type="number"
                         step="any"
@@ -399,7 +399,7 @@ export default function PhotoResizerPage({
                       />
                     </div>
                     <div>
-                      <label htmlFor="photo-control-3" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Unit</label>
+                      <label htmlFor="photo-control-3" className="mb-1 block text-xs text-ff-muted">Unit</label>
                       <select id="photo-control-3"
                         value={unit}
                         onChange={(e) => handleUnitChange(e.target.value)}
@@ -422,7 +422,7 @@ export default function PhotoResizerPage({
                   </div>
                   {unit !== 'px' && (
                     <div>
-                      <label htmlFor="photo-control-4" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Print DPI</label>
+                      <label htmlFor="photo-control-4" className="mb-1 block text-xs text-ff-muted">Print DPI</label>
                       <select id="photo-control-4"
                         value={dpi}
                         onChange={(e) => setDpi(Number(e.target.value))}
@@ -435,18 +435,18 @@ export default function PhotoResizerPage({
                       </select>
                     </div>
                   )}
-                  <p className="text-sm text-slate-500 dark:text-ff-muted">DPI converts print dimensions to pixels. It does not certify compliance or set the file’s resolution metadata.</p>
+                  <p className="text-sm text-ff-muted">DPI converts print dimensions to pixels. It does not certify compliance or set the file’s resolution metadata.</p>
                 </div>
               )}
 
               <div className="space-y-3">
-                <span className="block text-sm font-semibold text-slate-900 dark:text-ff-heading">
+                <span className="block text-sm font-semibold text-ff-heading">
                   File Size &amp; Format
                 </span>
 
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   <div>
-                    <label htmlFor="photo-control-5" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Min {sizeUnit} (opt.)</label>
+                    <label htmlFor="photo-control-5" className="mb-1 block text-xs text-ff-muted">Min {sizeUnit} (opt.)</label>
                     <input id="photo-control-5"
                       type="number"
                       min="0"
@@ -457,7 +457,7 @@ export default function PhotoResizerPage({
                     />
                   </div>
                   <div>
-                    <label htmlFor="photo-control-6" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Max {sizeUnit} (opt.)</label>
+                    <label htmlFor="photo-control-6" className="mb-1 block text-xs text-ff-muted">Max {sizeUnit} (opt.)</label>
                     <input id="photo-control-6"
                       type="number"
                       min="1"
@@ -468,7 +468,7 @@ export default function PhotoResizerPage({
                     />
                   </div>
                   <div>
-                    <label htmlFor="photo-control-7" className="mb-1 block text-xs text-slate-500 dark:text-ff-muted">Format</label>
+                    <label htmlFor="photo-control-7" className="mb-1 block text-xs text-ff-muted">Format</label>
                     <select id="photo-control-7"
                       value={outputFormat}
                       onChange={(e) => setOutputFormat(e.target.value)}
@@ -495,12 +495,13 @@ export default function PhotoResizerPage({
                   {TARGET_PRESETS_KB.map((kb) => (
                     <button
                       key={kb}
+                      aria-pressed={Number(maxKb) * (sizeUnit === 'MB' ? 1024 : 1) === kb}
                       type="button"
                       onClick={() => { setSizeUnit('KB'); setMinKb(value => value && sizeUnit === 'MB' ? String(Number(value) * 1024) : value); setMaxKb(String(kb)); setResult(null); }}
                       className={`rounded-md px-2 py-1 text-[11px] font-medium ${
                         Number(maxKb) * (sizeUnit === 'MB' ? 1024 : 1) === kb
-                          ? 'bg-[#2563EB] text-white dark:bg-ff-button'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-ff-card dark:text-ff-heading dark:hover:bg-ff-hover'
+                          ? 'bg-ff-button text-ff-button-ink'
+                          : 'ring-1 ring-inset ring-ff-outline-border bg-ff-hover text-ff-heading hover:bg-ff-accent-bg'
                       }`}
                     >
                       ≤ {kb === 1024 ? '1 MB' : `${kb} KB`}
@@ -510,7 +511,7 @@ export default function PhotoResizerPage({
 
                 {outputFormat !== 'image/png' && (
                   <div>
-                    <div className="flex justify-between text-xs text-slate-500 dark:text-ff-muted">
+                    <div className="flex justify-between text-xs text-ff-muted">
                       <span>Initial Quality</span>
                       <span>{quality}%</span>
                     </div>
@@ -520,7 +521,7 @@ export default function PhotoResizerPage({
                       max="100"
                       value={quality}
                       onChange={(e) => setQuality(Number(e.target.value))}
-                      className="mt-1 w-full accent-[#2563EB] dark:accent-ff-accent"
+                      className="mt-1 w-full accent-ff-accent"
                     />
                   </div>
                 )}
@@ -547,10 +548,10 @@ export default function PhotoResizerPage({
           {errorInfo && (
             <div
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 dark:border-ff-error-border dark:bg-ff-error-bg dark:text-ff-error"
+              className="rounded-xl border border-ff-error-border bg-ff-error-bg p-4 text-sm text-ff-heading"
             >
               <div className="flex items-start gap-2.5">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#DC2626] dark:text-ff-error" />
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-ff-error" />
                 <div>
                   <p className="font-semibold">Target Constraints Cannot Be Satisfied</p>
                   <p className="mt-1">{errorInfo.reason}</p>
@@ -569,13 +570,13 @@ export default function PhotoResizerPage({
           {/* Previews */}
           <div className="grid gap-5 md:grid-cols-2">
             <div className="ff-card p-4">
-              <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase text-slate-500 dark:text-ff-muted">
+              <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase text-ff-muted">
                 <span>Original</span>
                 <span>
                   {source.width} × {source.height} px • {formatBytes(source.sizeBytes)}
                 </span>
               </div>
-              <div className="flex h-64 items-center justify-center overflow-hidden rounded-lg bg-slate-100 dark:bg-ff-card">
+              <div className="flex h-64 items-center justify-center overflow-hidden rounded-lg ff-preview bg-ff-hover">
                 <img
                   src={source.url}
                   alt="Original upload preview"
@@ -585,17 +586,17 @@ export default function PhotoResizerPage({
             </div>
 
             <div className="ff-card p-4">
-              <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase text-slate-500 dark:text-ff-muted">
+              <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase text-ff-muted">
                 <span>Processed Output</span>
                 {result ? (
-                  <span className="text-[#16A34A] dark:text-ff-success">
+                  <span className="text-ff-success">
                     {result.width} × {result.height} px • {formatBytes(result.actualBytes)}
                   </span>
                 ) : (
                   <span>Pending processing</span>
                 )}
               </div>
-              <div className="flex h-64 items-center justify-center overflow-hidden rounded-lg bg-slate-100 dark:bg-ff-card">
+              <div className="flex h-64 items-center justify-center overflow-hidden rounded-lg ff-preview bg-ff-hover">
                 {result ? (
                   compressorOnly ? <ImageComparison before={source.url} after={result.url} /> : <img
                     src={result.url}
@@ -603,7 +604,7 @@ export default function PhotoResizerPage({
                     className="max-h-full max-w-full object-contain"
                   />
                 ) : (
-                  <p className="text-xs text-slate-400 dark:text-ff-muted">
+                  <p className="text-xs text-ff-muted">
                     Click &ldquo;Process &amp; Validate&rdquo; to generate verified output
                   </p>
                 )}
@@ -611,9 +612,9 @@ export default function PhotoResizerPage({
 
               {result && (
                 <div className="mt-4 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-900 dark:bg-ff-success-bg dark:text-ff-success">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-ff-success-bg px-3 py-2 text-xs text-ff-success">
                     <span className="inline-flex items-center gap-1.5 font-semibold">
-                      <CheckCircle2 className="h-4 w-4 text-[#16A34A] dark:text-ff-success" />
+                      <CheckCircle2 className="h-4 w-4 text-ff-success" />
                       Validated: {formatBytes(result.actualBytes)} ({result.width}×{result.height} px)
                     </span>
                     <span>
@@ -624,7 +625,7 @@ export default function PhotoResizerPage({
                   </div>
 
                   {result.warnings.map((w) => (
-                    <p key={w} className="text-xs text-amber-600 dark:text-ff-warning">
+                    <p key={w} className="text-xs text-ff-warning">
                       Note: {w}
                     </p>
                   ))}

@@ -1,12 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-const normalizeTheme = value => ['light', 'dark', 'system'].includes(value) ? value : 'system';
+const normalizeTheme = value => value === 'dark' ? 'dark' : 'light';
 const normalizeLanguage = value => ['en', 'hi'].includes(value) ? value : 'en';
 
 const uiSlice = createSlice({
   name: 'ui',
   initialState: {
-    theme: 'system',
+    theme: 'light',
     language: 'en',
     toasts: [],
     publicSettings: null,

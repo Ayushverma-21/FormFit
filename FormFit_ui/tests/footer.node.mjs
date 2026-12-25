@@ -12,12 +12,13 @@ const footer = doc.querySelector('footer');
 const css = postcss.parse([...doc.querySelectorAll('link[rel=stylesheet][href^="/"]')]
   .map(node => read(node.getAttribute('href'))).join('\n'));
 const logo = footer.querySelector('.ff-footer-brand a');
-const image = await loadImage('dist' + logo.querySelector('source').getAttribute('srcset'));
-assert.equal(image.width / image.height, 3);
+const image = await loadImage('dist' + logo.querySelector('img').getAttribute('src'));
+assert.deepEqual([image.width, image.height], [1078, 242]);
 assert.equal(logo.getAttribute('href'), '/');
 const targets = [...footer.querySelectorAll('a')].map(a => a.getAttribute('href'));
 assert.equal(targets.length, new Set(targets).size);
 assert.equal(targets.length, 21);
+assert.ok(!targets.includes('/sitemap.xml'));
 assert.equal(footer.querySelectorAll('nav').length, 4);
 assert.equal(footer.querySelectorAll('.ff-footer-group button[aria-controls]').length, 4);
 for (const button of footer.querySelectorAll('.ff-footer-group button[aria-controls]')) {
@@ -36,6 +37,16 @@ function value(selector, property, width) {
   });
   return result;
 }
+function token(selector, property) {
+  let result;
+  css.walkRules(rule => {
+    if (!rule.selectors.includes(selector)) return;
+    if (rule.parent.type === 'atrule' && /^(media|supports)$/.test(rule.parent.name)) return;
+    rule.walkDecls(property, decl => { result = decl.value; });
+  });
+  return result;
+}
+const resolve = (declaration, scope) => declaration.replace(/var\((--[\w-]+)\)/g, (_, name) => token(scope, name));
 const widths = [320,375,390,480,768,1024,1280,1440,1920];
 for (const width of widths) {
   const layout = value('.ff-footer-grid','grid-template-columns',width);
@@ -43,8 +54,8 @@ for (const width of widths) {
   assert.equal(columns,width < 768 ? 1 : width < 1024 ? 2 : 5);
   assert.equal(value('.ff-footer-panel','visibility',width),width < 768 ? 'hidden' : undefined);
   assert.equal(value('.ff-footer-panel[data-expanded=true]','visibility',width),width < 768 ? 'visible' : undefined);
-  assert.equal(value('.ff-footer','background',width),'#f1f5f9');
-  assert.equal(value('.dark .ff-footer','background',width),'#010409');
+  assert.equal(resolve(value('.ff-footer','background',width),':root').toLowerCase(),'#f1f5f9');
+  assert.equal(resolve(value('.dark .ff-footer','background',width),'.dark').toLowerCase(),'#080d17');
   assert.equal(value('.ff-footer','overflow-wrap',width),'anywhere');
 }
 assert.equal(value('.w-\\[168px\\]','width',320),'168px');

@@ -7,13 +7,11 @@ import {
   ChevronDown,
   Globe,
   Menu,
-  Monitor,
-  Moon,
   Search,
-  Sun,
   X,
 } from '../common/icons';
-import { setLanguage, setTheme } from '../../store/uiSlice';
+import { ThemeToggle } from '../../features/foundation/Preferences';
+import { setLanguage } from '../../store/uiSlice';
 import { ALL_TOOLS, TOOL_CATEGORIES } from '../../utils/toolsCatalog';
 
 export default function Navbar() {
@@ -21,7 +19,7 @@ export default function Navbar() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const { theme, language } = useSelector((state) => state.ui);
+  const { language } = useSelector((state) => state.ui);
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
@@ -55,11 +53,6 @@ export default function Navbar() {
     setActiveDropdown(null);
   };
 
-  const handleThemeChange = (nextTheme) => {
-    dispatch(setTheme(nextTheme));
-    setActiveDropdown(null);
-  };
-
   const searchResults = searchQuery.trim()
     ? ALL_TOOLS.filter(
         (tool) =>
@@ -69,16 +62,10 @@ export default function Navbar() {
       ).slice(0, 8)
     : [];
 
-  const renderThemeIcon = () => {
-    if (theme === 'dark') return <Moon className="h-4 w-4" />;
-    if (theme === 'light') return <Sun className="h-4 w-4" />;
-    return <Monitor className="h-4 w-4" />;
-  };
-
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-ff-border dark:bg-ff-nav/95"
+      className="sticky top-0 z-40 border-b border-ff-divider bg-white/95 backdrop-blur dark:bg-ff-nav/95"
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
@@ -107,7 +94,7 @@ export default function Navbar() {
               <ChevronDown className="h-4 w-4" />
             </button>
             {activeDropdown === 'image' && (
-              <div className="absolute left-0 top-full mt-2 w-72 rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-ff-border dark:bg-ff-card">
+              <div className="absolute left-0 top-full mt-2 w-72 rounded-xl border border-ff-border bg-white p-2 shadow-xl dark:bg-ff-card">
                 <div className="grid gap-0.5">
                   {imageTools.map((tool) => (
                     <Link
@@ -120,7 +107,7 @@ export default function Navbar() {
                   ))}
                   <Link
                     to="/all-tools?category=image"
-                    className="mt-1 border-t border-slate-100 px-3 py-2 text-xs font-semibold text-[#2563EB] dark:text-ff-link dark:border-ff-border"
+                    className="mt-1 border-t border-ff-divider px-3 py-2 text-xs font-semibold text-[#2563EB] dark:text-ff-link"
                   >
                     {t('home.viewAll')} {t('nav.imageTools')} →
                   </Link>
@@ -141,7 +128,7 @@ export default function Navbar() {
               <ChevronDown className="h-4 w-4" />
             </button>
             {activeDropdown === 'pdf' && (
-              <div className="absolute left-0 top-full mt-2 w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-ff-border dark:bg-ff-card">
+              <div className="absolute left-0 top-full mt-2 w-64 rounded-xl border border-ff-border bg-white p-2 shadow-xl dark:bg-ff-card">
                 <div className="grid gap-0.5">
                   {pdfTools.map((tool) => (
                     <Link
@@ -169,7 +156,7 @@ export default function Navbar() {
               <ChevronDown className="h-4 w-4" />
             </button>
             {activeDropdown === 'exam' && (
-              <div className="absolute left-0 top-full mt-2 w-72 rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-ff-border dark:bg-ff-card">
+              <div className="absolute left-0 top-full mt-2 w-72 rounded-xl border border-ff-border bg-white p-2 shadow-xl dark:bg-ff-card">
                 <div className="grid gap-0.5">
                   {examTools.map((tool) => (
                     <Link
@@ -217,7 +204,7 @@ export default function Navbar() {
               <span>{language}</span>
             </button>
             {activeDropdown === 'lang' && (
-              <div className="absolute right-0 top-full mt-2 w-36 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-ff-border dark:bg-ff-card">
+              <div className="absolute right-0 top-full mt-2 w-36 rounded-xl border border-ff-border bg-white p-1.5 shadow-xl dark:bg-ff-card">
                 <button
                   type="button"
                   onClick={() => handleLanguageChange('en')}
@@ -246,40 +233,7 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Theme Switcher */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setActiveDropdown(activeDropdown === 'theme' ? null : 'theme')}
-              className="inline-flex items-center gap-1 rounded-lg p-2 text-slate-700 hover:bg-slate-100 dark:text-ff-heading dark:hover:bg-ff-hover"
-              aria-label={t('nav.theme')}
-            >
-              {renderThemeIcon()}
-            </button>
-            {activeDropdown === 'theme' && (
-              <div className="absolute right-0 top-full mt-2 w-36 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-ff-border dark:bg-ff-card">
-                {[
-                  { value: 'light', label: t('nav.themeLight'), Icon: Sun },
-                  { value: 'dark', label: t('nav.themeDark'), Icon: Moon },
-                  { value: 'system', label: t('nav.themeSystem'), Icon: Monitor },
-                ].map(({ value, label, Icon }) => (
-                  <button
-                    key={value}
-                    type="button"
-                    onClick={() => handleThemeChange(value)}
-                    className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm ${
-                      theme === value
-                        ? 'bg-blue-50 font-semibold text-[#2563EB] dark:text-ff-link dark:bg-ff-info-bg'
-                        : 'text-slate-700 hover:bg-slate-100 dark:text-ff-heading dark:hover:bg-ff-hover'
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    <span>{label}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          <ThemeToggle onToggle={() => setActiveDropdown(null)} />
 
           {/* Mobile Hamburger */}
           <button
@@ -296,7 +250,7 @@ export default function Navbar() {
 
       {/* Expandable Search Bar */}
       {searchOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 dark:border-ff-border dark:bg-ff-card">
+        <div className="border-t border-ff-divider bg-white px-4 py-3 dark:bg-ff-card">
           <div className="mx-auto max-w-3xl">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400 dark:text-ff-muted" />
@@ -317,7 +271,7 @@ export default function Navbar() {
               />
             </div>
             {searchQuery.trim() && (
-              <div className="mt-2 max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm dark:border-ff-border dark:bg-ff-card">
+              <div className="mt-2 max-h-64 overflow-y-auto rounded-xl border border-ff-border bg-white p-1.5 shadow-sm dark:bg-ff-card">
                 {searchResults.length ? (
                   searchResults.map((tool) => (
                     <Link
@@ -346,7 +300,7 @@ export default function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-slate-200 bg-white px-4 py-4 dark:border-ff-border dark:bg-ff-card lg:hidden"
+          className="border-t border-ff-divider bg-white px-4 py-4 dark:bg-ff-card lg:hidden"
         >
           <div className="flex flex-col gap-1">
             <Link to="/" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-ff-hover">

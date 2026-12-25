@@ -10,8 +10,8 @@ const output = 'test-results/language';
 mkdirSync(output, { recursive: true });
 const rgb = hex => 'rgb(' + hex.match(/../g).map(value => parseInt(value, 16)).join(', ') + ')';
 const palettes = {
-  light: ['FFFFFF','E2E8F0','1E293B','F1F5F9','EDE9FE','4F46E5','6366F1'],
-  dark: ['161B22','30363D','E6EDF3','21262D','21262D','A5B4FC','818CF8'],
+  light: ['FFFFFF','64748B','0F172A','F0FDFA','F0FDFA','0F766E','0D9488'],
+  dark: ['151E2E','64748B','F1F5F9','1C293B','1C293B','2DD4BF','2DD4BF'],
 };
 async function check(browser, engine, width) {
   const mobile = width < 1024;
@@ -42,6 +42,7 @@ async function check(browser, engine, width) {
   for (const mode of ['light','dark']) {
     const [bg,line,text,hover,selected,ink,focus] = palettes[mode].map(rgb);
     await page.mouse.move(0,0);
+    await footer.evaluate(el => el.blur());
     const native = page.locator('#photo-control-3');
     assert.equal(await css(native,'colorScheme'),mode);
     assert.equal(await css(native.locator('option:not(:checked)').first(),'color'),text);
@@ -106,17 +107,17 @@ async function check(browser, engine, width) {
       await act(footer);
       await page.emulateMedia({colorScheme:'dark'});
       await page.locator('html.dark').waitFor();
-      assert.equal(await css(popup,'backgroundColor'),rgb('161B22'));
+      assert.equal(await css(popup,'backgroundColor'),rgb('151E2E'));
       await footer.press('Escape');
     }
   }
-  await page.locator('#theme').selectOption('dark');
+  await page.locator('#theme').click();
   await chooseLanguage(footer,'hi');
   await waitLang('hi');
   await page.reload();
   await waitLang('hi');
   assert.equal(await footer.getAttribute('value'),'hi');
-  assert.equal(await page.locator('#theme').inputValue(),'dark');
+  assert.equal(await page.locator('#theme .lucide-sun').count(), 1);
   assert.equal(page.url(),origin + path);
   assert.deepEqual(errors,[]);
   console.log(engine,width,'language selector passed');

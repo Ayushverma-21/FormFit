@@ -30,7 +30,7 @@ export default function BackgroundPreview({source,output,mask,editable,busy,colo
       </figure>
       <figure className="min-w-0">
         <figcaption className="mb-2 text-sm">{say('After','बाद में')}{output && ' · '+dimensions+' · '+formatBytes(output.blob.size)}</figcaption>
-        <div className="rounded-lg bg-slate-200 dark:bg-ff-hover">
+        <div className="rounded-lg bg-ff-hover">
           <canvas ref={mask} width="1" height="1" className={imageClass}
             style={{display:editable && (mode || !output)?'block':'none',backgroundColor:colour||'transparent',
               touchAction:mode?'none':'auto',cursor:mode?'crosshair':'auto'}}
@@ -50,7 +50,7 @@ export default function BackgroundPreview({source,output,mask,editable,busy,colo
     {editable && <fieldset disabled={busy} className="flex flex-wrap items-center gap-2 text-sm">
       <legend className="mb-2">{say('Refine the cutout on the right or below','दाईं ओर या नीचे फ़ोटो सुधारें')}</legend>
       {[['',say('Preview','प्रीव्यू')],['erase',say('Erase','मिटाएँ')],['restore',say('Restore','वापस लाएँ')]].map(([key,label])=>
-        <button key={key} type="button" className="ff-btn-secondary aria-pressed:ring-2 aria-pressed:ring-indigo-400 dark:aria-pressed:ring-ff-accent"
+        <button key={key} type="button" className="ff-btn-secondary aria-pressed:ring-2 aria-pressed:ring-ff-focus"
           aria-pressed={mode===key} onClick={()=>setMode(key)}>{label}</button>)}
       {mode && <label>{say('Brush size','ब्रश आकार')} {size}%
         <input type="range" min="1" max="24" value={size} className="ml-2 w-24" onChange={e=>setSize(Number(e.target.value))}/>

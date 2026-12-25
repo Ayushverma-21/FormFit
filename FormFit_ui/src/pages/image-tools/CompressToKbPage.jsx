@@ -111,19 +111,19 @@ export default function CompressToKbPage() {
       ) : (
         <div className="space-y-5">
           <fieldset disabled={busy} className="ff-card min-w-0 space-y-4 p-5">
-            <p className="text-sm text-slate-600 dark:text-ff-heading">
+            <p className="text-sm text-ff-muted">
               The maximum is a ceiling. Files can be smaller and are never padded.
               Portal limits use 1,000 bytes per maximum KB and 1,024 bytes per minimum KB.
             </p>
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-              <span><span className="break-all font-semibold text-slate-900 dark:text-ff-heading">{source.name}</span>
-                <span className="ml-2 text-xs text-slate-500 dark:text-ff-muted">{source.width}×{source.height} px · {source.inputType} · {formatBytes(source.sizeBytes)}</span></span>
-              <button type="button" onClick={reset} className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#DC2626] dark:text-ff-error dark:hover:text-ff-error">
+              <span><span className="break-all font-semibold text-ff-heading">{source.name}</span>
+                <span className="ml-2 text-xs text-ff-muted">{source.width}×{source.height} px · {source.inputType} · {formatBytes(source.sizeBytes)}</span></span>
+              <button type="button" onClick={reset} className="inline-flex items-center gap-1 text-xs font-semibold text-ff-muted hover:text-ff-error">
                 <RotateCcw className="h-3.5 w-3.5" /> Reset
               </button>
             </div>
             <div>
-              <span className="text-sm text-slate-600 dark:text-ff-heading">Target size presets</span>
+              <span className="text-sm text-ff-muted">Target size presets</span>
               <div className="mt-2 flex flex-wrap gap-2">
                 {PRESETS_KB.map((kb) => (
                   <button key={kb} type="button" onClick={() => { setMaxKb(String(kb)); setResult(null); }}
@@ -134,15 +134,15 @@ export default function CompressToKbPage() {
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Max KB
+              <label className="text-sm text-ff-muted">Max KB
                 <input aria-label="Maximum KB" className="ff-input mt-1" type="number" min="1" step="1" value={maxKb}
                   onChange={(e) => { setMaxKb(e.target.value); setResult(null); }} placeholder="Custom maximum" />
               </label>
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Min KB (optional)
+              <label className="text-sm text-ff-muted">Min KB (optional)
                 <input aria-label="Minimum KB" className="ff-input mt-1" type="number" min="0" step="1" value={minKb}
                   onChange={(e) => { setMinKb(e.target.value); setResult(null); }} placeholder="No minimum" />
               </label>
-              <label className="text-sm text-slate-600 dark:text-ff-heading">Output format
+              <label className="text-sm text-ff-muted">Output format
                 <select aria-label="Output format" className="ff-input mt-1" value={format}
                   onChange={(e) => { setFormat(e.target.value); setResult(null); }}>
                   <option value="image/jpeg">JPG</option>
@@ -151,7 +151,7 @@ export default function CompressToKbPage() {
                 </select>
               </label>
             </div>
-            <label className="flex items-start gap-2 text-sm text-slate-600 dark:text-ff-heading">
+            <label className="flex items-start gap-2 text-sm text-ff-muted">
               <input type="checkbox" className="mt-0.5" checked={allowReduction && format !== 'image/png'} disabled={format === 'image/png'}
                 onChange={(e) => { setAllowReduction(e.target.checked); setResult(null); }} />
               <span>Allow smaller dimensions if quality alone cannot hit the limit{format === 'image/png' ? ' (not available for lossless PNG)' : ''}</span>
@@ -166,12 +166,12 @@ export default function CompressToKbPage() {
             <div className="ff-card p-5" role="status">
               {result.achievable ? (
                 <>
-                  <div className="mb-3 flex justify-between text-xs font-semibold text-slate-500 dark:text-ff-muted">
-                    <span className="text-[#16A34A] dark:text-ff-success">Verified result</span>
+                  <div className="mb-3 flex justify-between text-xs font-semibold text-ff-muted">
+                    <span className="text-ff-success">Verified result</span>
                     <span>{result.width}×{result.height} px · {result.blob.type} · {formatBytes(result.blob.size)} ({result.blob.size} bytes)</span>
                   </div>
                   {result.url && <ImageComparison before={source.url} after={result.url} />}
-                  {result.reducedDimensions && <p className="mt-3 text-xs text-amber-600 dark:text-ff-warning">{result.warnings?.join(' ')}</p>}
+                  {result.reducedDimensions && <p className="mt-3 text-xs text-ff-warning">{result.warnings?.join(' ')}</p>}
                   <button type="button" className="ff-btn-primary mt-4 w-full"
                     onClick={() => downloadBlob(result.blob, outputName)}>
                     <Download className="h-4 w-4" /> Download ({formatBytes(result.blob.size)})
@@ -179,9 +179,9 @@ export default function CompressToKbPage() {
                 </>
               ) : (
                 <>
-                  <p className="font-semibold text-red-600 dark:text-ff-error">Target could not be reached</p>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-ff-heading">{result.reason}</p>
-                  {result.suggestions?.map((s) => <p key={s} className="mt-1 text-sm text-slate-500 dark:text-ff-muted">{s}</p>)}
+                  <p className="font-semibold text-ff-error">Target could not be reached</p>
+                  <p className="mt-1 text-sm text-ff-muted">{result.reason}</p>
+                  {result.suggestions?.map((s) => <p key={s} className="mt-1 text-sm text-ff-muted">{s}</p>)}
                 </>
               )}
             </div>

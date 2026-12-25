@@ -6,12 +6,10 @@ import { availableTools, categories } from '../src/features/foundation/catalog.j
 const issues = new Set();
 const external = new Set();
 const scripts = new Set();
-const logo = '/formfit-indigo.png';
-const smallLogo = '/formfit-indigo-480.webp';
-assert.ok(readFileSync('dist' + smallLogo).length < 50000);
-assert.deepEqual(readFileSync('dist' + smallLogo),readFileSync('public' + smallLogo));
+const logo = '/formfit-themes.png';
 assert.deepEqual(readFileSync('dist' + logo), readFileSync('public' + logo));
-assert.equal(JSON.parse(readFileSync('dist/manifest.webmanifest', 'utf8')).icons[0].src, logo);
+assert.equal(JSON.parse(readFileSync('dist/manifest.webmanifest', 'utf8')).icons[0].src, '/favicon.svg');
+assert.ok(existsSync('dist/favicon.svg') && existsSync('dist/favicon-dark.svg'));
 let links=0;
 for (const route of publicPaths) {
   const doc=parse(readFileSync('dist'+route+'/index.html','utf8'));
@@ -24,10 +22,10 @@ for (const route of publicPaths) {
   visit(doc);
   const check=(condition,reason)=>{if(!condition)issues.add(route+' '+reason);};
   const tags = name=>list.filter(([tag])=>tag===name);
-  check(tags('link').some(([,a])=>a.rel==='icon' && a.href===logo), 'browser icon');
+  check(tags('link').some(([,a])=>a.rel==='icon' && a.href==='/favicon.svg'), 'browser icon');
   for (const region of ['header', 'footer']) {
     check(tags('img').some(([,a,node])=>{
-      if (a.src !== logo || a.width !== '2172' || a.height !== '724') return false;
+      if (a.src !== logo || a.width !== '1078' || a.height !== '242') return false;
       let home = false;
       for (let parent=node.parentNode; parent; parent=parent.parentNode) {
         if (parent.tagName==='a') home = parent.attrs.some(attr=>attr.name==='href' && attr.value==='/');
@@ -41,7 +39,6 @@ for (const route of publicPaths) {
   check(tags('h1').length===1,'heading');
   check(tags('button').filter(([,a])=>a['aria-controls']==='mobile-navigation').length===1,'one menu toggle');
   check(tags('nav').filter(([,a])=>a.id==='desktop-navigation').length===1,'one desktop navigation');
-  check(tags('source').filter(([,a])=>a.srcset===smallLogo).length===2,'optimized logos');
   const tool = availableTools.find(item => item.route === route);
   if (tool || categories.some(category => route === '/' + category + '-tools')) {
     const breadcrumbs = tags('script').filter(([,a])=>a.type==='application/ld+json')

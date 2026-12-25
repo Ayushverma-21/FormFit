@@ -211,14 +211,14 @@ export default function ExamToolkitPage({
       <div className="space-y-6">
         {/* Preset Selector */}
         <div className="ff-card p-5 sm:p-6">
-          <div className="mb-4 flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-ff-heading">
-            <GraduationCap className="h-5 w-5 text-[#2563EB] dark:text-ff-link" />
+          <div className="mb-4 flex items-center gap-2 text-sm font-bold text-ff-heading">
+            <GraduationCap className="h-5 w-5 text-ff-link" />
             <span>Step 1–4: Select Verified Examination Preset</span>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-ff-muted">1. Category</label>
+              <label className="mb-1 block text-xs font-medium text-ff-muted">1. Category</label>
               <select
                 aria-label="Examination category"
                 value={selectedCat}
@@ -238,7 +238,7 @@ export default function ExamToolkitPage({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-ff-muted">2. Examination</label>
+              <label className="mb-1 block text-xs font-medium text-ff-muted">2. Examination</label>
               <select
                 aria-label="Examination"
                 value={selectedExam}
@@ -256,7 +256,7 @@ export default function ExamToolkitPage({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-ff-muted">
+              <label className="mb-1 block text-xs font-medium text-ff-muted">
                 3. Notification Cycle
               </label>
               <select
@@ -282,7 +282,7 @@ export default function ExamToolkitPage({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-ff-muted">
+              <label className="mb-1 block text-xs font-medium text-ff-muted">
                 4. Document Type
               </label>
               <select
@@ -305,7 +305,7 @@ export default function ExamToolkitPage({
           </div>
 
           {selectedExam && notifications.length === 0 && (
-            <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-ff-warning-border dark:bg-ff-warning-bg dark:text-ff-warning">
+            <div className="mt-4 flex items-start gap-2 rounded-lg border border-ff-warning-border bg-ff-warning-bg p-3 text-xs text-ff-warning">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
                 No verified preset is published for this examination yet (unverified drafts are hidden). Use the custom{' '}
@@ -324,13 +324,13 @@ export default function ExamToolkitPage({
         {/* Active Verified Requirement Summary */}
         {activeReq && activeNotif && (
           <div className="ff-card p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-ff-border">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ff-divider pb-3">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-[#16A34A] dark:text-ff-success dark:bg-ff-success-bg">
+                <span className="inline-flex items-center gap-1 rounded-full bg-ff-success-bg px-2.5 py-0.5 text-xs font-semibold text-ff-success">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   Verified Preset
                 </span>
-                <span className="text-xs text-slate-500 dark:text-ff-muted">
+                <span className="text-xs text-ff-muted">
                   Last verified:{' '}
                   {activeNotif.last_verified_at
                     ? new Date(activeNotif.last_verified_at).toLocaleDateString()
@@ -341,7 +341,7 @@ export default function ExamToolkitPage({
                 href={activeNotif.official_source_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] dark:text-ff-link hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-ff-link hover:underline"
               >
                 <span>Official Source</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -351,9 +351,9 @@ export default function ExamToolkitPage({
             {activeReq.upload_method === 'live_camera' && (
               <div
                 role="alert"
-                className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-ff-warning-border dark:bg-ff-warning-bg dark:text-ff-warning"
+                className="mt-4 flex items-start gap-2.5 rounded-xl border border-ff-warning-border bg-ff-warning-bg p-4 text-sm text-ff-warning"
               >
-                <Camera className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-ff-warning" />
+                <Camera className="mt-0.5 h-5 w-5 shrink-0 text-ff-warning" />
                 <div>
                   <p className="font-bold">Live Camera Capture Notice</p>
                   <p className="mt-0.5 text-xs leading-relaxed">
@@ -364,29 +364,29 @@ export default function ExamToolkitPage({
             )}
 
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-lg bg-slate-50 p-3 dark:bg-ff-card/60">
-                <dt className="text-xs text-slate-500 dark:text-ff-muted">File Size Range</dt>
+              <div className="rounded-lg border border-ff-border bg-ff-bg p-3">
+                <dt className="text-xs text-ff-muted">File Size Range</dt>
                 <dd className="mt-0.5 font-semibold">
                   {formatBytes(activeReq.min_file_size_bytes)} –{' '}
                   {formatBytes(activeReq.max_file_size_bytes)}
                 </dd>
               </div>
-              <div className="rounded-lg bg-slate-50 p-3 dark:bg-ff-card/60">
-                <dt className="text-xs text-slate-500 dark:text-ff-muted">Dimensions</dt>
+              <div className="rounded-lg border border-ff-border bg-ff-bg p-3">
+                <dt className="text-xs text-ff-muted">Dimensions</dt>
                 <dd className="mt-0.5 font-semibold">
                   <span className="block">Width: {describeDimensionRange(activeReq.min_width, activeReq.max_width, activeReq.dimension_unit)}</span>
                   <span className="block">Height: {describeDimensionRange(activeReq.min_height, activeReq.max_height, activeReq.dimension_unit)}</span>
                   {activeReq.dpi ? <span className="block">{activeReq.dpi} DPI specified</span> : null}
                 </dd>
               </div>
-              <div className="rounded-lg bg-slate-50 p-3 dark:bg-ff-card/60">
-                <dt className="text-xs text-slate-500 dark:text-ff-muted">Allowed Formats</dt>
+              <div className="rounded-lg border border-ff-border bg-ff-bg p-3">
+                <dt className="text-xs text-ff-muted">Allowed Formats</dt>
                 <dd className="mt-0.5 font-semibold uppercase">
                   {(activeReq.allowed_formats || []).join(', ')}
                 </dd>
               </div>
-              <div className="rounded-lg bg-slate-50 p-3 dark:bg-ff-card/60">
-                <dt className="text-xs text-slate-500 dark:text-ff-muted">Background</dt>
+              <div className="rounded-lg border border-ff-border bg-ff-bg p-3">
+                <dt className="text-xs text-ff-muted">Background</dt>
                 <dd className="mt-0.5 font-semibold">
                   {activeReq.background_requirement || 'See official instructions'}
                 </dd>
@@ -394,14 +394,14 @@ export default function ExamToolkitPage({
             </dl>
 
             {activeReq.instructions && (
-              <p className="mt-3 text-xs text-slate-600 dark:text-ff-muted">
+              <p className="mt-3 text-xs text-ff-muted">
                 <strong>Instructions:</strong> {activeReq.instructions}
               </p>
             )}
           </div>
         )}
 
-        <p className="rounded-xl border border-amber-300 dark:border-ff-warning-border p-4 text-sm">Checks cover file size, pixel dimensions and image format only. DPI metadata, background, identity, document content and portal acceptance are not verified. Physical dimensions are converted using the stated DPI with pixel rounding; no DPI is assumed. Image proportions are preserved; incompatible dimensions require a crop you review before processing. Review the original notification and final file.</p>
+        <p className="rounded-xl border border-ff-warning-border p-4 text-sm">Checks cover file size, pixel dimensions and image format only. DPI metadata, background, identity, document content and portal acceptance are not verified. Physical dimensions are converted using the stated DPI with pixel rounding; no DPI is assumed. Image proportions are preserved; incompatible dimensions require a crop you review before processing. Review the original notification and final file.</p>
 
         {/* Upload & Process Workspace */}
         {activeReq && (
@@ -417,7 +417,7 @@ export default function ExamToolkitPage({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="text-sm">
                     <span className="font-semibold">{source.name}</span>
-                    <span className="ml-2 text-xs text-slate-500 dark:text-ff-muted">
+                    <span className="ml-2 text-xs text-ff-muted">
                       {source.width}×{source.height} px • {formatBytes(source.sizeBytes)}
                     </span>
                   </div>
@@ -447,9 +447,9 @@ export default function ExamToolkitPage({
                 </div>
 
                 {errorInfo && (
-                  <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 dark:border-ff-error-border dark:bg-ff-error-bg dark:text-ff-error">
+                  <div role="alert" className="rounded-xl border border-ff-error-border bg-ff-error-bg p-4 text-sm text-ff-heading">
                     <div className="flex items-start gap-2">
-                      <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#DC2626] dark:text-ff-error" />
+                      <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-ff-error" />
                       <div>
                         <p className="font-semibold">{errorInfo.reason}</p>
                         {errorInfo.suggestions?.map((s) => (
@@ -461,20 +461,20 @@ export default function ExamToolkitPage({
                 )}
 
                 {result && (
-                  <div className="grid gap-4 border-t border-slate-200 pt-4 dark:border-ff-border sm:grid-cols-2">
-                    <div className="flex h-48 items-center justify-center rounded-lg bg-slate-100 dark:bg-ff-card">
+                  <div className="grid gap-4 border-t border-ff-divider pt-4 sm:grid-cols-2">
+                    <div className="flex h-48 items-center justify-center rounded-lg ff-preview bg-ff-hover">
                       <img src={result.url} alt="Exam preset output" className="max-h-full max-w-full object-contain" />
                     </div>
                     <div className="flex flex-col justify-between">
                       <div className="space-y-1 text-sm">
-                        <p className="inline-flex items-center gap-1.5 font-semibold text-[#16A34A] dark:text-ff-success">
+                        <p className="inline-flex items-center gap-1.5 font-semibold text-ff-success">
                           <CheckCircle2 className="h-4 w-4" />
                           <span>File size, pixel dimensions and format checked</span>
                         </p>
-                        <p className="text-xs text-slate-600 dark:text-ff-muted">
+                        <p className="text-xs text-ff-muted">
                           Actual Size: <strong>{formatBytes(result.actualBytes)}</strong>
                         </p>
-                        <p className="text-xs text-slate-600 dark:text-ff-muted">
+                        <p className="text-xs text-ff-muted">
                           Actual Dimensions: <strong>{result.width} × {result.height} px</strong>
                         </p>
                       </div>

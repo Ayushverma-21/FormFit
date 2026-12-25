@@ -116,7 +116,7 @@ export default function BackgroundPage() {
           colour={colour} say={say} invalidate={()=>setOutput(null)} edited={()=>setRevision(v=>Math.max(2,v+1))} />
       </>}
       {stage && <div role="status">{messages[stage]}<progress className="ml-2 w-24" aria-label={messages[stage]} /></div>}
-      {error && <p className="break-words text-red-700 dark:text-ff-error" role="alert">{error}</p>}
+      {error && <p className="break-words text-ff-error" role="alert">{error}</p>}
       <div className="flex flex-wrap gap-3">
         {photo && !editable && <button className="ff-btn-primary" disabled={!!stage} onClick={process}>
           {say('Remove background','पृष्ठभूमि हटाएँ')}</button>}

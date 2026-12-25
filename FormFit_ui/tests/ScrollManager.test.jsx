@@ -95,7 +95,7 @@ it('preserves settings and query edits, and prioritizes saved offsets on hashed 
   move(440);
   window.scrollTo.mockClear();
   await act(async () => { navigate('?q=image',{replace:true}); });
-  fireEvent.change(document.querySelector('#theme'), {target:{value:'dark'}});
+  fireEvent.click(document.querySelector('#theme'));
   await act(async () => { await i18n.changeLanguage('hi'); });
   expect(window.scrollTo).not.toHaveBeenCalled();
   await act(async () => { navigate('?page=2#tools'); });
@@ -132,7 +132,7 @@ it('leaves intentional category scrolling alone and resets a card and keyboard s
 
 it('opens every internal footer destination from a scrolled page and preserves its route', async () => {
   start('/data-retention');
-  const paths = [...document.querySelectorAll('footer a[href^="/"]:not([href="/sitemap.xml"])')]
+  const paths = [...document.querySelectorAll('footer a[href^="/"]')]
     .map(link => link.pathname);
   expect(paths).toHaveLength(20);
   for (const path of paths) {

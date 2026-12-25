@@ -79,12 +79,13 @@ export default function AllToolsPage() {
         ].map((tab) => (
           <button
             key={tab.key}
+            aria-pressed={category === tab.key}
             type="button"
             onClick={() => selectCategory(tab.key)}
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
               category === tab.key
-                ? 'bg-[#2563EB] text-white dark:bg-ff-button'
-                : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-ff-border dark:bg-ff-card dark:text-ff-heading dark:hover:bg-ff-hover'
+                ? 'border border-ff-button bg-ff-button text-white'
+                : 'border border-ff-outline-border bg-white text-slate-700 hover:bg-slate-50 dark:bg-ff-card dark:text-ff-heading dark:hover:bg-ff-hover'
             }`}
           >
             {tab.label}

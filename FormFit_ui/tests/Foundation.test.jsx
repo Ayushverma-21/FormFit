@@ -113,7 +113,7 @@ describe('Supported foundation release', () => {
     await waitFor(() => expect(document.documentElement.lang).toBe('hi'));
     expect(screen.getByLabelText('टूल खोजें')).toHaveValue('PDF');
     expect(localStorage.getItem('formfit_lang')).toBe('hi');
-    fireEvent.change(screen.getByLabelText('थीम'), { target: { value: 'dark' } });
+    fireEvent.click(within(screen.getByRole('banner')).getByRole('button', { name: 'डार्क थीम पर जाएँ' }));
     expect(document.documentElement).toHaveClass('dark');
     expect(localStorage.getItem('formfit_theme')).toBe('dark');
     localStorage.clear();
@@ -277,8 +277,8 @@ describe('Supported foundation release', () => {
     const footer = screen.getByRole('contentinfo', { name: 'FormFit footer' });
     expect(within(footer).getAllByRole('navigation')).toHaveLength(4);
     const navigationLinks = footer.querySelectorAll('a[href^="/"]');
-    expect(navigationLinks).toHaveLength(21);
-    expect(new Set([...navigationLinks].map(a => a.pathname)).size).toBe(21);
+    expect(navigationLinks).toHaveLength(20);
+    expect(new Set([...navigationLinks].map(a => a.pathname)).size).toBe(20);
     const email = within(footer).getByRole('link', { name: CONTACT_EMAIL });
     expect(email).toHaveAttribute('href', 'mailto:' + CONTACT_EMAIL);
     expect(footer.querySelector('.ff-footer-brand p').nextElementSibling).toBe(email);
@@ -286,11 +286,11 @@ describe('Supported foundation release', () => {
       '/image-compressor','/compress-image-to-kb','/photo-resizer','/merge-pdf','/passport-photo-maker',
     ]);
     expect(footer.querySelector('.ff-footer-brand a')).toHaveAttribute('href','/');
-    expect(footer.querySelector('.ff-footer-brand img')).toHaveAttribute('src','/formfit-indigo.png');
+    expect(footer.querySelector('.ff-footer-brand img')).toHaveAttribute('src','/formfit-themes.png');
     expect(footer.querySelector('small')).toHaveTextContent('© ' + new Date().getFullYear() + ' FormFit.');
     expect(footer.querySelector('.ff-footer-bottom p')).toHaveTextContent('Government of India');
     fireEvent.click(footer.querySelector('[aria-controls="footer-legal"]'));
-    for (const path of ['image-tools','pdf-tools','exam-tools','about','contact','faq','articles','privacy','terms','cookie-policy','disclaimer','editorial-policy','data-retention','sitemap.xml']) {
+    for (const path of ['image-tools','pdf-tools','exam-tools','about','contact','faq','articles','privacy','terms','cookie-policy','disclaimer','editorial-policy','data-retention']) {
       expect(footer.querySelector('a[href="/' + path + '"]')).toBeTruthy();
     }
     for (const tool of foundationTools.filter(t => t.status === 'coming-soon')) {
@@ -318,10 +318,10 @@ describe('Supported foundation release', () => {
     window.history.replaceState({}, '', '/faq');
     mount();
     const footer = screen.getByRole('contentinfo');
-    const toggle = within(footer).getByRole('button',{name:'Switch light or dark theme'});
+    const toggle = within(footer).getByRole('button',{name:'Switch to dark theme'});
     fireEvent.click(toggle);
     expect(document.documentElement).toHaveClass('dark');
-    expect(document.querySelector('#theme')).toHaveValue('dark');
+    expect(document.querySelector('#theme')).toHaveAccessibleName('Switch to light theme');
     fireEvent.click(toggle);
     expect(document.documentElement).not.toHaveClass('dark');
     chooseHindi(within(footer).getByLabelText('Footer language'));
@@ -352,7 +352,7 @@ describe('Supported foundation release', () => {
     expect(within(footer).getByRole('navigation', { name: 'टूल्स देखें' })).toBeInTheDocument();
     expect(within(footer).getByRole('link', { name: 'सभी टूल्स' })).toHaveAttribute('href', '/all-tools');
     expect(within(footer).getByRole('link', { name: 'गाइड और लेख' })).toHaveAttribute('href', '/articles');
-    expect(within(footer).getByRole('link', { name: 'XML साइटमैप' })).toHaveAttribute('href', '/sitemap.xml');
+    expect(footer.querySelector('a[href="/sitemap.xml"]')).toBeNull();
   });
   it('links home help sections to the full FAQ, articles and About pages', () => {
     mount();

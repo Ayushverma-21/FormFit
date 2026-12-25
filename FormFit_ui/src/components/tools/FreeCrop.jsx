@@ -26,9 +26,9 @@ export default function FreeCrop({ source, area, onChange }) {
         start.current = point(e);
       }} onPointerMove={drag} onLostPointerCapture={() => { start.current = null; }}>
       <img src={source.url} alt="" draggable="false" className="block max-h-80" />
-      <span className="pointer-events-none absolute border-2 border-white" style={{
+      <span className="ff-crop-guide pointer-events-none absolute border-2" style={{
         left:area.x/width*100+'%',top:area.y/height*100+'%',width:area.width/width*100+'%',
-        height:area.height/height*100+'%',boxShadow:'0 0 0 100vmax #0008',
+        height:area.height/height*100+'%',boxShadow:'0 0 0 100vmax var(--ff-crop-scrim)',
       }} />
     </div>
     <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">

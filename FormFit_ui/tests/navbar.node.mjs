@@ -32,7 +32,7 @@ for (const width of widths) {
   assert.equal(header.querySelectorAll('#desktop-navigation button').length,3);
   assert.equal(header.querySelector('#language').getAttribute('role'), 'combobox');
   assert.ok(header.querySelector('#language').classList.contains('ff-nav-icon'));
-  assert.equal(utility('#theme', 'width', width), '100%', '#theme at ' + width);
+  assert.ok(header.querySelector('button#theme.ff-nav-icon'));
 }
 let routeHighlight = false;
 css.walkRules(rule => {

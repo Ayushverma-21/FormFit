@@ -61,7 +61,7 @@ export default function ExamCategoryPage({ category }) {
     </section>
     <section className="mt-8">
       <h2 className="mb-3 text-xl font-bold">{hi ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently asked questions'}</h2>
-      {faqs.map(([q,a]) => <details className="border-b border-ff-border py-3" key={q}>
+      {faqs.map(([q,a]) => <details className="border-b border-ff-divider py-3" key={q}>
         <summary className="cursor-pointer font-medium">{q}</summary>
         <p className="mt-2 max-w-3xl">{a}</p>
       </details>)}

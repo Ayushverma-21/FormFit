@@ -61,7 +61,7 @@ export default function ImageInspectorPage({ mode = 'dimensions' }) {
     {mode === 'metadata' && <p>{text('This creates a fresh PNG from decoded pixels without copying the original EXIF data. The file may become larger and color appearance may change. Visible names or document details in the picture are not removed.', 'मूल EXIF डेटा कॉपी किए बिना पिक्सेल से नई PNG बनती है। फ़ाइल बड़ी हो सकती है और रंग बदल सकते हैं। तस्वीर में दिखाई देने वाले नाम या दस्तावेज़ की जानकारी नहीं हटती।')}</p>}
     {source && ['base64', 'monochrome', 'metadata'].includes(mode) && <button className="ff-btn-primary" disabled={busy} onClick={process}>{busy ? text('Processing…', 'प्रोसेस हो रहा है…') : text('Process', 'प्रोसेस करें')}</button>}
     <button className="ff-btn-secondary" onClick={() => { task.cancel(); setSource(null); setFile(null); setResult(null); setError(''); setBusy(false); }}>{text('Reset', 'रीसेट')}</button>
-    {error && <p role="alert" className="text-red-600 dark:text-ff-error">{error}</p>}
+    {error && <p role="alert" className="text-ff-error">{error}</p>}
     {result && <div className="ff-card space-y-4 p-5">{result.url && <img src={result.url} alt={text('Processed image', 'प्रोसेस की गई इमेज')} className="max-h-72 max-w-full" />}{result.text && <label className="block">Base64<textarea className="ff-input mt-2 h-48 break-all" readOnly value={result.text} /></label>}<p>{formatBytes(result.blob.size)}</p><button className="ff-btn-primary" onClick={() => downloadBlob(result.blob, `formfit-${mode}.${mode === 'base64' ? 'txt' : 'png'}`)}>{text('Download', 'डाउनलोड')}</button></div>}
   </section>;
 }

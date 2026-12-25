@@ -5,7 +5,7 @@ import { Cookie, X } from 'lucide-react';
 import { choices } from './consent';
 import { useCookieConsent } from './CookieConsentContext';
 
-const button = 'min-h-10 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:border-indigo-500 hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-ff-border dark:bg-ff-card dark:text-ff-heading dark:hover:border-ff-accent dark:hover:text-ff-link dark:focus-visible:ring-ff-focus';
+const button = 'min-h-10 rounded-xl border border-ff-outline-border bg-ff-card px-3 py-2 text-sm font-semibold text-ff-heading hover:border-ff-border-hover hover:text-ff-link focus-visible:ring-2 focus-visible:ring-ff-focus';
 const copy = {
   en: {
     title: 'Your privacy choices', settings: 'Cookie Settings',
@@ -59,28 +59,28 @@ function Preferences({ labels }) {
     <dialog ref={dialog} aria-labelledby="cookie-title" aria-modal="true"
       onCancel={event => { event.preventDefault(); closeSettings(); }}
       onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); closeSettings(); } }}
-      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-5 text-slate-800 shadow-xl backdrop:bg-slate-950/45 dark:border-ff-border dark:bg-ff-card dark:text-ff-heading">
+      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-ff-border bg-ff-card p-5 text-ff-heading shadow-[var(--ff-shadow-popover)] backdrop:bg-ff-scrim/60">
       <div className="flex items-center justify-between gap-2">
         <h2 id="cookie-title" className="text-xl font-bold">{labels.settings}</h2>
-        <button className="rounded-lg p-2 hover:bg-indigo-50 dark:hover:bg-ff-hover" aria-label={labels.close} onClick={closeSettings}><X size={19} /></button>
+        <button className="rounded-lg p-2 hover:bg-ff-hover" aria-label={labels.close} onClick={closeSettings}><X size={19} /></button>
       </div>
       {volatile && <p role="status">{labels.warning}</p>}
-      <div className="mb-4 divide-y divide-slate-200 dark:divide-ff-border">
+      <div className="mb-4 divide-y divide-ff-divider">
         {Object.keys(selected).map(key => (
           <label key={key} className="flex items-start justify-between gap-3 py-3">
             <span>
               <span className="block font-semibold">{labels[key][0]}</span>
-              <span id={'help-' + key} className="mt-1 block text-sm leading-5 text-slate-600 dark:text-ff-heading">{labels[key][1]}</span>
+              <span id={'help-' + key} className="mt-1 block text-sm leading-5 text-ff-muted">{labels[key][1]}</span>
             </span>
             <input type="checkbox" role="switch" aria-label={labels[key][0]} aria-describedby={'help-' + key}
               checked={selected[key]} disabled={key === 'necessary'}
               onChange={event => setSelected({ ...selected, [key]: event.target.checked })}
-              className="mt-1 h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-500 p-1 before:block before:h-4 before:w-4 before:rounded-full before:bg-white checked:bg-indigo-600 checked:before:translate-x-5 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:bg-ff-border dark:checked:bg-ff-button dark:focus-visible:ring-ff-focus dark:ring-offset-ff-bg disabled:cursor-default disabled:opacity-70" />
+              className="mt-1 h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-ff-input-border p-1 before:block before:h-4 before:w-4 before:rounded-full before:bg-ff-card checked:bg-ff-button checked:before:translate-x-5 focus-visible:ring-2 focus-visible:ring-ff-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ff-bg disabled:cursor-default disabled:opacity-70" />
           </label>
         ))}
       </div>
       <Actions labels={labels}>
-        <button className="col-span-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700 dark:bg-ff-button dark:hover:bg-ff-button-hover" onClick={() => save(selected)}>{labels.save}</button>
+        <button className="col-span-2 rounded-xl bg-ff-button px-4 py-3 text-sm font-semibold text-ff-button-ink hover:bg-ff-button-hover" onClick={() => save(selected)}>{labels.save}</button>
       </Actions>
     </dialog>
   );
@@ -93,16 +93,16 @@ export default function ConsentControls() {
   if (!ready) return null;
   return <>
     {!decided && (
-      <aside aria-label={labels.title} className="fixed inset-x-3 bottom-3 z-50 mx-auto max-h-[55dvh] max-w-4xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 text-slate-800 shadow-lg dark:border-ff-border dark:bg-ff-card dark:text-ff-heading sm:bottom-5 sm:p-5">
+      <aside aria-label={labels.title} className="fixed inset-x-3 bottom-3 z-50 mx-auto max-h-[55dvh] max-w-4xl overflow-y-auto rounded-2xl border border-ff-border bg-ff-card p-4 text-ff-heading shadow-[var(--ff-shadow-popover)] sm:bottom-5 sm:p-5">
         <div className="grid items-center gap-3 md:grid-cols-[1fr_16rem] md:gap-6">
           <div>
-            <h2 className="flex items-center gap-2 font-bold"><Cookie size={19} className="text-indigo-600 dark:text-ff-accent" />{labels.title}</h2>
-            <p className="my-2 text-sm leading-5 text-slate-600 dark:text-ff-heading">{labels.body}</p>
-            <div className="flex flex-wrap gap-x-4 text-sm font-medium text-indigo-700 underline dark:text-ff-accent">
+            <h2 className="flex items-center gap-2 font-bold"><Cookie size={19} className="text-ff-link" />{labels.title}</h2>
+            <p className="my-2 text-sm leading-5 text-ff-muted">{labels.body}</p>
+            <div className="flex flex-wrap gap-x-4 text-sm font-medium text-ff-link underline">
               <Link to="/privacy">{labels.privacy}</Link><Link to="/cookie-policy">{labels.cookies}</Link>
             </div>
           </div>
-          <Actions labels={labels}><button className="col-span-2 min-h-9 rounded-lg text-sm font-semibold text-indigo-700 hover:bg-indigo-50 dark:text-ff-accent dark:hover:bg-ff-hover" onClick={openSettings}>{labels.customize}</button></Actions>
+          <Actions labels={labels}><button className="col-span-2 min-h-9 rounded-lg text-sm font-semibold text-ff-link hover:bg-ff-hover" onClick={openSettings}>{labels.customize}</button></Actions>
         </div>
       </aside>
     )}

@@ -12,24 +12,24 @@ export default function Breadcrumbs({ items = [] }) {
     })),
   };
   return (
-    <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-ff-muted">
+    <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-ff-muted">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }} />
       <Link
         to="/"
-        className="inline-flex items-center gap-1 hover:text-[#2563EB] dark:text-ff-link dark:hover:text-ff-link"
+        className="inline-flex items-center gap-1 text-ff-link hover:underline"
       >
         <Home className="h-3.5 w-3.5" />
         <span>{t('home')}</span>
       </Link>
       {items.map((item, idx) => (
         <span key={item.label} className="inline-flex min-w-0 items-center gap-1.5">
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400 dark:text-ff-muted" />
+          <ChevronRight className="h-3.5 w-3.5 text-ff-muted" />
           {item.to && idx < items.length - 1 ? (
-            <Link to={item.to} className="hover:text-[#2563EB] dark:text-ff-link dark:hover:text-ff-link">
+            <Link to={item.to} className="hover:text-ff-link hover:underline">
               {item.label}
             </Link>
           ) : (
-            <span className="font-medium text-slate-700 dark:text-ff-heading">{item.label}</span>
+            <span className="font-medium text-ff-heading">{item.label}</span>
           )}
         </span>
       ))}

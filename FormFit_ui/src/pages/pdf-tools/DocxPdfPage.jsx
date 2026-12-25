@@ -71,16 +71,16 @@ export default function DocxPdfPage({ mode = 'docx-to-pdf' }) {
 
       <header className="mt-4">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
-        <p className="mt-3 max-w-2xl text-slate-600 dark:text-ff-heading">{description}</p>
-        <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:bg-ff-success-bg dark:text-ff-success">
+        <p className="mt-3 max-w-2xl text-ff-muted">{description}</p>
+        <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-ff-success-bg px-3 py-1.5 text-xs font-medium text-ff-success">
           <ShieldCheck size={15} aria-hidden="true" />
           {text('Runs locally in your browser. Your file is never uploaded.', 'आपके ब्राउज़र में ही चलता है। फ़ाइल कहीं अपलोड नहीं होती।')}
         </p>
       </header>
 
-      <section className="ff-card mt-8 rounded-2xl border-slate-200/90 p-6 shadow-none dark:border-ff-border sm:p-8">
+      <section className="ff-card mt-8 rounded-2xl border-ff-border p-6 shadow-none sm:p-8">
         <div
-          className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 px-6 py-10 text-center dark:border-ff-border dark:bg-ff-card/40"
+          className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ff-input-border bg-ff-bg px-6 py-10 text-center"
           onDragOver={e => e.preventDefault()}
           onDrop={e => {
             e.preventDefault();
@@ -93,18 +93,18 @@ export default function DocxPdfPage({ mode = 'docx-to-pdf' }) {
             onSelectFile(e.dataTransfer.files[0]);
           }}
         >
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-ff-info-bg dark:text-ff-link">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ff-info-bg text-ff-link">
             <Upload size={22} aria-hidden="true" />
           </span>
           <label
             htmlFor="docx-pdf-input"
-            className="mt-4 cursor-pointer text-sm font-semibold text-slate-900 dark:text-ff-heading"
+            className="mt-4 cursor-pointer text-sm font-semibold text-ff-heading"
           >
             {isDocxToPdf
               ? text('Choose a Word (.docx) file or drop it here', 'Word (.docx) फ़ाइल चुनें या यहाँ छोड़ें')
               : text('Choose a PDF file or drop it here', 'PDF फ़ाइल चुनें या यहाँ छोड़ें')}
           </label>
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-ff-muted">
+          <p className="mt-1.5 text-xs text-ff-muted">
             {isDocxToPdf
               ? text('One .docx file up to 25 MB.', 'एक .docx फ़ाइल, अधिकतम 25 MB।')
               : text('One PDF up to 50 MB and 100 pages.', 'एक PDF, अधिकतम 50 MB और 100 पेज।')}
@@ -116,10 +116,10 @@ export default function DocxPdfPage({ mode = 'docx-to-pdf' }) {
             type="file"
             accept={accept}
             onChange={e => onSelectFile(e.target.files?.[0])}
-            className="mt-4 block w-full max-w-xs cursor-pointer text-xs text-slate-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-blue-600 file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-blue-700 dark:text-ff-heading dark:file:bg-ff-button dark:hover:file:bg-ff-button-hover dark:file:text-white"
+            className="mt-4 block w-full max-w-xs cursor-pointer text-xs text-ff-muted file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-ff-button file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-ff-button-ink hover:file:bg-ff-button-hover"
           />
           {file && (
-            <p className="mt-3 text-sm font-medium text-slate-700 dark:text-ff-heading">
+            <p className="mt-3 text-sm font-medium text-ff-heading">
               {file.name} ({formatBytes(file.size)})
             </p>
           )}
@@ -145,23 +145,23 @@ export default function DocxPdfPage({ mode = 'docx-to-pdf' }) {
         </div>
 
         {error && (
-          <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-ff-error-border dark:bg-ff-error-bg dark:text-ff-error">
+          <p role="alert" className="mt-4 rounded-xl border border-ff-error-border bg-ff-error-bg px-4 py-3 text-sm text-ff-heading">
             {error}
           </p>
         )}
 
         {result && (
-          <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 dark:border-ff-success-border dark:bg-ff-success-bg">
-            <h2 className="text-base font-semibold text-emerald-900 dark:text-ff-success">
+          <div className="mt-6 rounded-2xl border border-ff-success-border bg-ff-success-bg p-5">
+            <h2 className="text-base font-semibold text-ff-success">
               {text('Your file is ready to download', 'आपकी फ़ाइल डाउनलोड के लिए तैयार है')}
             </h2>
-            <p className="mt-1.5 text-sm text-emerald-800 dark:text-ff-success">
+            <p className="mt-1.5 text-sm text-ff-success">
               {result.outName} · {formatBytes(result.blob.size)} · {result.pageCount}{' '}
               {text(result.pageCount === 1 ? 'page' : 'pages', 'पेज')} · {result.paragraphCount}{' '}
               {text('paragraphs', 'पैराग्राफ')}
             </p>
             {result.warnings?.length > 0 && (
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-amber-800 dark:text-ff-warning">
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-ff-warning">
                 {result.warnings.map(warning => <li key={warning}>{warning}</li>)}
               </ul>
             )}
@@ -177,8 +177,8 @@ export default function DocxPdfPage({ mode = 'docx-to-pdf' }) {
         )}
       </section>
 
-      <aside className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-5 text-sm leading-6 text-slate-600 dark:border-ff-border dark:bg-ff-card/50 dark:text-ff-heading">
-        <strong className="font-semibold text-slate-900 dark:text-ff-heading">
+      <aside className="mt-6 rounded-2xl border border-ff-border bg-ff-bg p-5 text-sm leading-6 text-ff-muted">
+        <strong className="font-semibold text-ff-heading">
           {text('Browser conversion limits:', 'ब्राउज़र रूपांतरण की सीमाएँ:')}
         </strong>{' '}
         {isDocxToPdf

@@ -6,8 +6,8 @@ export default function ExamCategoryFilter({ lang, selected, onSelect }) {
     {filters.map(({ slug, filter }) => (
       <button key={slug} type="button" aria-pressed={selected === slug} onClick={() => onSelect(slug)}
         className={`min-h-10 rounded-full border px-4 py-1.5 text-sm font-medium motion-safe:transition-colors ${selected === slug
-          ? 'border-ff-accent bg-ff-accent-bg text-ff-link dark:text-ff-accent'
-          : 'border-ff-border bg-ff-card text-ff-heading hover:border-ff-accent'}`}>
+          ? 'border-ff-accent bg-ff-accent-bg text-ff-link'
+          : 'border-ff-outline-border bg-ff-card text-ff-heading hover:border-ff-border-hover'}`}>
         {filter[lang]}
       </button>
     ))}

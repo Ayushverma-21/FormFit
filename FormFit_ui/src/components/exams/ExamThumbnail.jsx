@@ -8,6 +8,6 @@ export default function ExamThumbnail({ category, lang, eager = false }) {
       ? <div role="img" aria-label={category.name[lang]} className="grid h-full place-items-center text-ff-accent"><GraduationCap size={64} /></div>
       : <img src={category.image} alt={category.alt[lang]} width="640" height="360"
           loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(category.image)}
-          className="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.03]" />}
+          className="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-[260ms] motion-safe:group-hover:scale-[1.03]" />}
   </div>;
 }

@@ -55,11 +55,11 @@ export default function PdfPageOrganizer({ file, selection, onChange, disabled, 
         <span aria-live="polite">{text('Page', 'पेज')} {page} / {pdf.numPages}</span>
         <button className="ff-btn-secondary" disabled={page === pdf.numPages || loading} onClick={() => setPage(page + 1)}>{text('Next page', 'अगला पेज')}</button>
       </div>
-      <canvas ref={canvas} className={`mx-auto max-h-96 max-w-full ${loading || error ? 'hidden' : ''}`} aria-label={`${text('Preview of page', 'पेज का पूर्वावलोकन')} ${page}`} />
+      <canvas ref={canvas} className={`ff-preview mx-auto max-h-96 max-w-full ${loading || error ? 'hidden' : ''}`} aria-label={`${text('Preview of page', 'पेज का पूर्वावलोकन')} ${page}`} />
       {!previewOnly && <>
       <p>{text('Output order: move or remove pages below.', 'आउटपुट क्रम: नीचे पेज हटाएँ या क्रम बदलें।')}</p>
       {invalid && <p role="alert">{text('Correct the page selection above.', 'ऊपर पेज चयन ठीक करें।')}</p>}
-      <ol className="max-h-80 space-y-2 overflow-y-auto">{pages.map((number, index) => <li key={number} className="flex flex-wrap items-center gap-2 rounded-lg border p-2">
+      <ol className="max-h-80 space-y-2 overflow-y-auto">{pages.map((number, index) => <li key={number} className="flex flex-wrap items-center gap-2 rounded-lg border border-ff-border p-2">
         <button className="ff-btn-secondary" disabled={loading} onClick={() => setPage(number + 1)}>{text('Preview page', 'पेज देखें')} {number + 1}</button>
         <button className="ff-btn-secondary" disabled={disabled || index === 0} aria-label={`${text('Move earlier: page', 'पहले रखें: पेज')} ${number + 1}`} onClick={() => move(index, -1)}>{text('Earlier', 'पहले')}</button>
         <button className="ff-btn-secondary" disabled={disabled || index === pages.length - 1} aria-label={`${text('Move later: page', 'बाद में रखें: पेज')} ${number + 1}`} onClick={() => move(index, 1)}>{text('Later', 'बाद में')}</button>
