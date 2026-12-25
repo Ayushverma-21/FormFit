@@ -10,7 +10,6 @@ import { availableTools, fileSizeTools, foundationTools, searchTools } from '../
 import { studioTools } from '../src/features/foundation/studioCatalog';
 import { aboutCopy } from '../src/features/foundation/content/aboutContent';
 import { CONTACT_EMAIL, contactCopy } from '../src/features/foundation/content/contactContent';
-import { draftHref } from '../src/features/foundation/ConnectSection';
 import { articles } from '../src/features/foundation/content/articlesContent';
 import { ALL_TOOLS } from '../src/utils/toolsCatalog';
 import i18n from '../src/utils/i18n';
@@ -498,7 +497,7 @@ describe('Supported foundation release', () => {
     expect(document.querySelector('a[href="/excel-to-pdf"]')).not.toBeNull();
     expect(document.querySelector('main a[href^="mailto:"]')).toBeNull();
     expect(document.querySelector('a[href^="tel:"]')).toBeNull();
-    expect(screen.getByText(/FormFit publishes one public contact channel/)).toBeInTheDocument();
+    expect(screen.getByText(/Send a message through the contact form/)).toBeInTheDocument();
     expect(document.title).toBe('About FormFit | FormFit');
   });
   it('renders the Contact page with email support and help links', () => {
@@ -518,15 +517,8 @@ describe('Supported foundation release', () => {
     expect(form.checkValidity()).toBe(false);
     for (const name of ['name', 'email', 'message']) expect(form.elements[name]).toBeRequired();
     expect(form.elements.subject).not.toBeRequired();
-    const fields = new FormData(form);
-    fields.set('name', 'Test User');
-    fields.set('email', 'test@example.com');
-    fields.set('message', 'PDF & image\nSize #1');
-    const draft = new URL(draftHref(fields, contactCopy.en));
-    expect(draft.searchParams.get('subject')).toBe('FormFit enquiry');
-    expect(draft.searchParams.get('body')).toBe('PDF & image\nSize #1\r\n\r\nTest User\r\ntest@example.com');
-    fields.set('subject', 'Photo & PDF');
-    expect(new URL(draftHref(fields, contactCopy.en)).searchParams.get('subject')).toBe('Photo & PDF');
+    expect(form).toHaveAttribute('action','/api/contact');
+    expect(within(form).getByRole('button', { name: 'Send Message' })).toBeEnabled();
     expect(main.querySelector('#lets-connect a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:' + CONTACT_EMAIL + '?subject=FormFit%20enquiry');
     expect(main.querySelector('a[href^="tel:"]')).toBeNull();
     expect(document.title).toBe('Contact FormFit | FormFit');
@@ -540,7 +532,7 @@ describe('Supported foundation release', () => {
     const section = document.querySelector('#contact');
     expect(section).not.toBeNull();
     expect(within(section).getByRole('heading', { name: "Let's Connect", level: 2 })).toBeInTheDocument();
-    expect(within(section).getByRole('button', { name: 'Open email draft' })).toBeInTheDocument();
+    expect(within(section).getByRole('button', { name: 'Send Message' })).toBeInTheDocument();
     expect(within(section).getByRole('link', { name: 'Contact page' })).toHaveAttribute('href', '/contact');
     expect(within(section).getByRole('link', { name: 'Read the FAQ' })).toHaveAttribute('href', '/faq');
   });

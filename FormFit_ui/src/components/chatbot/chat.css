@@ -1,0 +1,52 @@
+.ff-chat-launch {
+  position: fixed;
+  z-index: 35;
+  bottom: 24px;
+  right: max(24px, env(safe-area-inset-right));
+  height: 56px;
+  width: 56px;
+  border: 1px solid var(--ff-button-hover);
+  border-radius: 50%;
+  color: var(--ff-button-ink);
+  background: var(--ff-button);
+  box-shadow: var(--ff-shadow-popover);
+}
+.ff-chat-launch:not([hidden]) { display: grid; place-items:center; }
+.ff-chat-launch:hover { background: var(--ff-button-hover); }
+body:has(.ff-navbar[data-panel-open], dialog[open], [role="dialog"][aria-modal="true"]) .ff-chat-launch { visibility: hidden !important; }
+body:has(.ff-chat-panel[open]) { overflow:hidden; }
+.ff-chat-panel {
+  position: fixed;
+  inset: auto max(24px, env(safe-area-inset-right)) 24px auto;
+  margin: 0;
+  padding: 0;
+  height: min(600px, calc(100dvh - 48px));
+  width: min(404px, calc(100vw - 48px));
+  max-width: none;
+  max-height: none;
+  color: var(--ff-heading);
+  background: var(--ff-card);
+  border: 1px solid var(--ff-border);
+  border-radius: 16px;
+  box-shadow: var(--ff-shadow-popover);
+}
+.ff-chat-panel[open] { display:flex; flex-direction:column; overflow:hidden; }
+.ff-chat-panel::backdrop { background: rgb(var(--ff-scrim-rgb) / 16%); }
+.ff-chat-action { display:inline-grid; place-items:center; width:40px; height:40px; flex-shrink:0; border-radius:10px; }
+.ff-chat-action:hover { color:var(--ff-link); background:var(--ff-hover); }
+.ff-chat-panel :focus-visible { outline:2px solid var(--ff-focus); outline-offset:2px; }
+.ff-chat-panel [role=log] { overflow-wrap:anywhere; overscroll-behavior:contain; }
+@media (max-width: 600px), (max-height: 520px) {
+  .ff-chat-launch {right:max(14px,env(safe-area-inset-right));}
+  .ff-chat-panel {
+    inset: calc(var(--chat-top, 0px) + env(safe-area-inset-top)) auto auto env(safe-area-inset-left);
+    width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));
+    height: calc(var(--chat-height, 100dvh) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    border-radius: 0;
+  }
+  .ff-chat-action { height:44px; width:44px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ff-chat-launch, .ff-chat-panel[open] { animation:ff-chat-appear .18s ease-out; }
+  @keyframes ff-chat-appear { from {opacity:0;transform:translateY(6px)} to {opacity:1;transform:none} }
+}

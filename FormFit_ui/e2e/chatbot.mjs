@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+import { preview } from 'vite';
+import { chooseLanguage } from './language.mjs';
+import { mkdirSync } from 'node:fs';
+
+const server = process.env.CHAT_TEST_ORIGIN ? null : await preview({preview:{host:'127.0.0.1',port:4220,strictPort:true}});
+const origin = process.env.CHAT_TEST_ORIGIN || new URL(server.resolvedUrls.local[0]).origin;
+assert.match(origin,/^http:\/\/(localhost|127\.0\.0\.1):\d+$/);
+const browser=await chromium.launch();
+mkdirSync('test-results/chat',{recursive:true});
+try {
+  for (const width of [1280,320,768]) {
+    const page=await browser.newPage({viewport:{width,height:800}, reducedMotion:'reduce',permissions:['clipboard-write','clipboard-read']});
+    page.setDefaultTimeout(8000);
+    const issues=[];
+    page.on('pageerror',error=>issues.push(error.message));
+    await page.goto(origin+'/');
+    const launch=page.locator('button.ff-chat-launch');
+    assert.equal(await launch.count(),0);
+    await page.getByRole('button',{name:'Reject All'}).click();
+    await launch.waitFor();
+    const panel=page.locator('.ff-chat-panel');
+    const log=panel.locator('[role=log]');
+    assert.equal(await panel.count(),0);
+    await launch.click();
+    await panel.waitFor();
+    const bounds=await panel.boundingBox();
+    assert.ok(bounds.x>=0 && bounds.width<=width && bounds.height<=800);
+    if(width>600) assert.equal(bounds.width,404);
+    await panel.screenshot({path:'test-results/chat/'+width+'-initial.png'});
+    await panel.getByText('How to compress an image?').click();
+    await log.getByRole('link',{name:'Image Compressor'}).waitFor();
+    assert.equal(await panel.locator('[role=alert]').count(),0);
+    await panel.getByRole('button',{name:'Copy response'}).click();
+    assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/KB/);
+    await panel.getByRole('button',{name:'Minimize chat'}).click();
+    await launch.click();
+    await log.locator('a[href="/image-compressor"]').click();
+    await page.waitForURL('**/image-compressor');
+    await page.locator('#theme').click();
+    await page.locator('html.dark').waitFor();
+    await launch.click();
+    await log.locator('a[href="/image-compressor"]').waitFor();
+    await panel.getByRole('button',{name:'Clear chat'}).click();
+    await panel.getByText('How do I use this tool?').click();
+    await log.locator('a[href="/image-compressor"]').waitFor();
+    await panel.screenshot({path:'test-results/chat/'+width+'-dark.png'});
+    const ask=async text=>{
+      await panel.locator('textarea').fill(text);
+      await panel.locator('textarea').press('Enter');
+    };
+    await ask('<img src=x onerror=alert(1)>');
+    await log.locator('a[href="/contact"]').waitFor();
+    assert.equal(await log.locator('img,script').count(),0);
+    await log.locator('a[href="/contact"]').click();
+    await page.waitForURL('**/contact');
+    const form=page.locator('form[action="/api/contact"]');
+    assert.equal(await form.locator('textarea').inputValue(),'');
+    await chooseLanguage(page.locator('#footer-language'),'hi');
+    await page.locator('html[lang=hi]').waitFor();
+    await launch.click();
+    await panel.locator('button[title="चैट साफ़ करें"]').click();
+    await ask('फोटो को 20 केबी कैसे कंप्रेस करें?');
+    await log.locator('a[href="/resize-image-to-20kb"]').waitFor();
+    assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth));
+    await page.keyboard.press('Escape');
+    await launch.waitFor();
+    assert.equal(await panel.isVisible(),false);
+    assert.equal(await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]).includes('onerror')),false);
+    await launch.click();
+    await panel.getByRole('button',{name:'चैट बंद करें'}).click();
+    await launch.waitFor();
+    await page.goto(origin+'/jpg-to-pdf?private=never-send');
+    await page.route('**/api/chat',async route=>{
+      const input=route.request().postDataJSON();
+      assert.equal(input.path,'/jpg-to-pdf');
+      assert.ok(!JSON.stringify(input).includes('never-send'));
+      await route.abort();
+    });
+    await launch.click();
+    await ask('How can I convert my jpg to pdf and choose page order?');
+    await log.locator('a[href="/jpg-to-pdf"]').waitFor();
+    assert.equal(await panel.locator('[role=alert]').count(),0);
+    assert.deepEqual(issues,[]);
+    await page.close();
+    console.log(width,'chat passed');
+  }
+} finally {
+  await browser.close();
+  server?.httpServer.close();
+}

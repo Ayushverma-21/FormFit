@@ -1,0 +1,15 @@
+.env*
+**/.env*
+.npm-cache/
+/*.png
+**/.vercel/
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/coverage/
+**/test-results/
+**/.browser-verification/
+FormFit_ui/chrome-*
+FormFit_ui/public/pdf-standard-fonts/
+FormFit_ui/tests/
+FormFit_ui/e2e/

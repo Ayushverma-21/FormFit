@@ -29,6 +29,8 @@ htmlcov/
 .env
 .env.local
 .env.*.local
+.vercel/
+FormFit_ui/shared/chatbot/knowledge.json
 
 # OS & Editors
 .DS_Store

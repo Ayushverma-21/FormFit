@@ -1,6 +1,6 @@
 # FormFit
 
-FormFit is a static React website for image, exam and PDF preparation. It needs Node 22 and npm for development. Visitors need only a browser. No login, database, Python service or API key is required.
+FormFit is a React website for image, exam and PDF preparation. It needs Node 22 and npm for development. The tools run locally in the browser. Contact and assistant requests have separate Vercel Node.js functions.
 
 ## Develop on Windows
 
@@ -10,7 +10,21 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open http://localhost:3000. For production output run `npm.cmd run build` then `npm.cmd run preview` after stopping the development server. Publish only `FormFit_ui/dist`. Build-time rendering in dist-ssr does not run in production.
+Open http://localhost:3000. The Vite dev and preview servers mount the contact and assistant handlers from `FormFit_ui/.env.local`; incomplete mail settings show a setup message. For a production build run `npm.cmd run build` then `npm.cmd run preview` after stopping the development server. The Docker image serves the interface only; Vercel deploys the functions alongside the generated pages.
+
+## FormFit Assistant
+
+Use the bottom-right chat button after choosing cookie preferences. The assistant loads on demand, offers page-specific suggestions and keeps conversation in tab memory. The build extracts public help content for local answers. Public Gemini generation is disabled.
+
+From `FormFit_ui`, run `npm run knowledge` before using Vercel CLI. Vite development, tests and production builds generate the index automatically. Run `npm run test:chat` for the benchmark.
+
+Read [service setup](CHATBOT_SERVICE.md), [knowledge sources](CHATBOT_KNOWLEDGE_BASE.md) and [test results](CHATBOT_TEST_REPORT.md).
+
+## Contact email
+
+The existing home and Contact forms submit to `POST /api/contact`. The official SDK is included in the lockfile. To install it separately use `npm install resend` in `FormFit_ui`. Configure server variables and the firewall as described in [EMAIL_SERVICE.md](EMAIL_SERVICE.md). Run `npx vercel dev` at the linked repository root for full-stack testing. Run `npm test` in `FormFit_ui` for mocked submissions.
+
+See [architecture](ARCHITECTURE.md), [release tasks](TASKS.md) and [verification results](TEST_REPORT.md).
 
 ## Deploy
 

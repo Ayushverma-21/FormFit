@@ -1,6 +1,7 @@
 import { CookieConsentProvider } from './privacy/CookieConsentContext';
 import ToastContainer from './components/common/ToastContainer';
 import CookieConsentBanner from './components/common/CookieConsentBanner';
+import ChatbotWidget from './components/chatbot/ChatbotWidget';
 import { useEffect } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { useSelector } from 'react-redux';
@@ -28,6 +29,7 @@ export default function App() {
         <AppRoutes />
         <ToastContainer />
         <CookieConsentBanner />
+        <ChatbotWidget />
       </CookieConsentProvider>
     </BrowserRouter>
   );

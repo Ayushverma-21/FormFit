@@ -3,7 +3,7 @@ import { resolve, dirname } from 'node:path';
 import { parse } from '@babel/parser';
 
 let count=0;
-for (const root of ['src','tests','scripts','e2e']) {
+for (const root of ['src','api','server','shared','tests','scripts','e2e']) {
   for (const path of readdirSync(root,{recursive:true})) {
     if (!/\.(jsx?|mjs)$/.test(path) || path.split(/[\\/]/).includes('node_modules')) continue;
     const file=resolve(root,path);

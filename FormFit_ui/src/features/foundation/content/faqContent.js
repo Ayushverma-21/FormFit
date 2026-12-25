@@ -249,8 +249,8 @@ export const faqCategories = [
         id: 'contact',
         q: { en: 'How do I contact FormFit or report a problem?', hi: 'FormFit से संपर्क या समस्या कैसे बताएँ?' },
         a: {
-          en: `Email FormFit at ${CONTACT_EMAIL}. There is no phone number or postal address; email is the only published contact channel. The form on the Contact page prepares an email draft that you review and send in your email app.`,
-          hi: `FormFit को ${CONTACT_EMAIL} पर ईमेल करें। कोई फ़ोन नंबर या डाक पता नहीं है; ईमेल ही एकमात्र प्रकाशित संपर्क माध्यम है। संपर्क पेज का फ़ॉर्म एक ईमेल ड्राफ़्ट तैयार करता है जिसे आप अपने ईमेल ऐप में जाँचकर भेज सकते हैं।`,
+          en: `Send a message directly from the Contact page or email ${CONTACT_EMAIL}. Include the tool name and a description of the issue. Leave out private documents and ID numbers.`,
+          hi: `संपर्क पेज से सीधे संदेश भेजें या ${CONTACT_EMAIL} पर ईमेल करें। टूल का नाम और समस्या का विवरण दें। निजी दस्तावेज़ और पहचान संख्या न भेजें।`,
         },
         links: [
           { to: '/contact', label: { en: 'Contact & email', hi: 'संपर्क और ईमेल' } },

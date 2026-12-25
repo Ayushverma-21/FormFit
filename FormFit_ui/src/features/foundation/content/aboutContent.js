@@ -80,7 +80,7 @@ export const aboutCopy = {
     trustTitle: 'Trust and contact',
     trustBody: [
       'FormFit is not affiliated with the Government of India or any examination authority. Valid dimensions, format and file size do not guarantee that an application or document will be accepted; the accepting authority decides.',
-      `FormFit publishes one public contact channel: email ${CONTACT_EMAIL}. The contact form prepares a draft for you to review and send in your email app.`,
+      `Send a message through the contact form or email ${CONTACT_EMAIL} directly.`,
     ],
     trustLinks: [
       ['/faq', 'Read the FAQ'],
@@ -173,7 +173,7 @@ export const aboutCopy = {
     trustTitle: 'भरोसा और संपर्क',
     trustBody: [
       'FormFit भारत सरकार या किसी परीक्षा संस्था से संबद्ध नहीं है। सही आयाम, फ़ॉर्मेट और फ़ाइल साइज़ यह गारंटी नहीं देते कि आवेदन या दस्तावेज़ स्वीकार होगा; अंतिम निर्णय स्वीकार करने वाली संस्था का होता है।',
-      `FormFit से संपर्क के लिए ${CONTACT_EMAIL} पर ईमेल करें। संपर्क फ़ॉर्म एक ड्राफ़्ट तैयार करता है जिसे आप अपने ईमेल ऐप में जाँचकर भेज सकते हैं।`,
+      `FormFit को संपर्क फ़ॉर्म से संदेश भेजें या ${CONTACT_EMAIL} पर ईमेल करें।`,
     ],
     trustLinks: [
       ['/faq', 'सामान्य प्रश्न पढ़ें'],

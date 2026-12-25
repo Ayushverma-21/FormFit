@@ -23,6 +23,7 @@ jobs:
       - run: python tests/fixtures.py
       - run: npm run lint
       - run: npm test
+      - run: npm run test:chat
       - run: npm run test:review
       - run: npm run test:engine
       - run: npm run test:media
@@ -46,6 +47,8 @@ jobs:
         working-directory: FormFit_ui/e2e
       - run: node e2e/node_modules/playwright-core/cli.js install --with-deps chromium firefox webkit
       - run: node e2e/language-selector.mjs
+      - run: node e2e/contact.mjs
+      - run: node e2e/chatbot.mjs
       - run: node e2e/navbar.mjs && node e2e/navbar-controls.mjs firefox chromium && node e2e/navbar-states.mjs
       - name: Run isolated browser audit
         timeout-minutes: 35
