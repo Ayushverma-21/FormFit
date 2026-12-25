@@ -9,6 +9,7 @@
     "prebuild": "npm run knowledge && node scripts/pdfFonts.mjs",
     "pretest": "npm run knowledge",
     "pretest:coverage": "npm run knowledge",
+    "prelint": "npm run knowledge",
     "test:chat": "npm run knowledge && node tests/chatBenchmark.mjs",
     "test:media": "node tests/limits.node.mjs && node tests/coreMedia.node.mjs && node tests/advancedMedia.node.mjs && node tests/documents.node.mjs",
     "dev": "vite --port 3000 --host",
