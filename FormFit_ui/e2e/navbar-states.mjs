@@ -1,3 +1,4 @@
+import { primaryItems, desktopWidth } from './navigation.mjs';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { chromium, firefox, webkit } from 'playwright-core';
@@ -23,7 +24,7 @@ const light = {
 };
 
 async function verify(browser, name, width) {
-  const mobile = width < 1024;
+  const mobile = width < desktopWidth;
   const page = await browser.newPage({viewport:{width,height:850},hasTouch:mobile,colorScheme:'dark',locale:'en-US'});
   page.setDefaultTimeout(10000);
   const errors = [];
@@ -33,7 +34,7 @@ async function verify(browser, name, width) {
   const drawer = header.locator('[aria-controls=mobile-navigation]');
   const nav = page.locator(mobile ? '#mobile-navigation' : '#desktop-navigation');
   const controls = nav.locator('.ff-nav-primary');
-  const [home,image,pdf,exam,guides] = [0,1,2,3,4].map(i=>controls.nth(i));
+  const [home,image,pdf,exam,guides] = ['/', 'image', 'pdf', 'exam', '/articles'].map(item => controls.nth(primaryItems.indexOf(item)));
   const show = async () => {
     if (mobile && !await nav.isVisible()) await drawer.tap();
     await controls.first().waitFor();
@@ -64,7 +65,7 @@ async function verify(browser, name, width) {
         transitions:css.transitionProperty.split(', '),
       };
     }));
-    assert.equal(states.length,5);
+    assert.equal(states.length,primaryItems.length);
     for(const [i,state] of states.entries()) {
       const label = name + ' ' + width + ' ' + path + ' item ' + i;
       assert.equal(state.active,i===active,label);
@@ -126,7 +127,7 @@ async function verify(browser, name, width) {
         await trigger.dblclick();
         assert.equal(await trigger.getAttribute('aria-expanded'),'false');
       }
-      for (const i of [0,1,2,3,4,3,2,1,0,4,2]) {
+      for (const i of [...primaryItems.keys(),3,2,1,0,4,2]) {
         const box=await controls.nth(i).boundingBox();
         await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
         assert.equal(page.url(),origin+'/pdf-tools');
@@ -153,7 +154,7 @@ async function verify(browser, name, width) {
       assert.equal(await page.evaluate(()=>history.length),length);
       await check('/',0);
       await page.goBack();
-      await check('/articles',4,0);
+      await check('/articles',primaryItems.indexOf('/articles'),0);
       await page.goForward();
       await check('/',0);
       await home.hover();

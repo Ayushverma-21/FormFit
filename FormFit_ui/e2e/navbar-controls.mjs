@@ -1,3 +1,4 @@
+import { categories, primaryItems } from './navigation.mjs';
 import { chooseLanguage } from './language.mjs';
 import assert from 'node:assert/strict';
 import { chromium, firefox } from 'playwright-core';
@@ -80,7 +81,7 @@ async function exercise(browser, mobile, channel) {
       return [x, y, width, height];
     }));
   const baseline = await primaryBounds();
-  assert.equal(baseline.length, 5);
+  assert.equal(baseline.length, primaryItems.length);
   for (const lang of ['hi', 'en']) {
     await chooseLanguage(language,lang);
     await page.locator('html[lang=' + lang + ']').waitFor();
@@ -127,7 +128,7 @@ async function exercise(browser, mobile, channel) {
   await home.click();
   assert.deepEqual(await entry(), current);
   console.log(label, 'passed primary links, search and preferences');
-  for (const category of ['image', 'pdf', 'exam']) {
+  for (const category of categories) {
     const id = (mobile ? 'drawer-' : 'nav-') + category;
     const trigger = nav.locator('[aria-controls=' + id + ']');
     await show();

@@ -1,3 +1,4 @@
+import { categories, primaryItems, desktopWidth } from './navigation.mjs';
 import { chooseLanguage } from './language.mjs';
 import assert from 'node:assert/strict';
 import { firefox } from 'playwright-core';
@@ -27,19 +28,19 @@ try {
   await home.dblclick();
   assert.deepEqual(await entry(), initial);
 
-  for (const width of [320, 390, 768, 1024, 1440]) {
+  for (const width of [320, 390, 768, 1024, desktopWidth - 1, desktopWidth, 1440]) {
     await page.setViewportSize({ width, height: 800 });
-    if (width < 1024) await page.locator('[aria-controls=mobile-navigation]').click();
-    const nav = width < 1024 ? page.locator('#mobile-navigation') : desktop;
+    if (width < desktopWidth) await page.locator('[aria-controls=mobile-navigation]').click();
+    const nav = width < desktopWidth ? page.locator('#mobile-navigation') : desktop;
     const controls = nav.locator(':scope > a, :scope > div > button');
     const bounds = () => controls.evaluateAll(items => items.map(item => {
       const { x, y, width, height } = item.getBoundingClientRect();
       return [x, y, width, height];
     }));
     const before = await bounds();
-    assert.equal(before.length, 5);
+    assert.equal(before.length, primaryItems.length);
     for (const lang of ['hi', 'en']) {
-      await chooseLanguage(page.locator(width < 1024 ? '#mobile-language' : '#language'), lang);
+      await chooseLanguage(page.locator(width < desktopWidth ? '#mobile-language' : '#language'), lang);
       await page.locator('html[lang=' + lang + ']').waitFor();
       assert.deepEqual(await bounds(), before);
     }
@@ -52,7 +53,7 @@ try {
       assert.deepEqual(await bounds(), before);
       await nav.evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)));
       assert.deepEqual(await controls.evaluateAll(items => items.map(item =>
-        getComputedStyle(item).boxShadow !== 'none')), [true, false, false, false, false]);
+        getComputedStyle(item).boxShadow !== 'none')), primaryItems.map(item => item === '/'));
     }
     await nav.evaluate(el => {
       const buttons = el.querySelectorAll('button.ff-nav-link');
@@ -78,9 +79,9 @@ try {
   await home.click();
   await desktop.locator('a[href="/"][aria-current=page]').waitFor();
   const primary = desktop.locator(':scope > a, :scope > div > button');
-  const boxes = () => Promise.all([0,1,2,3,4].map(i => primary.nth(i).boundingBox()));
+  const boxes = () => Promise.all(primaryItems.map((_, i) => primary.nth(i).boundingBox()));
   const baseline = await boxes();
-  for (const category of ['image', 'pdf', 'exam']) {
+  for (const category of categories) {
     const trigger = desktop.locator('[aria-controls=nav-' + category + ']');
     await trigger.click();
     await desktop.locator('a[href="/' + category + '-tools"]').click();
@@ -94,7 +95,7 @@ try {
     assert.deepEqual(await entry(), current);
   }
   await page.reload();
-  await desktop.locator('[aria-controls=nav-exam][data-active=true]').waitFor();
+  await desktop.locator('[aria-controls=nav-' + categories.at(-1) + '][data-active=true]').waitFor();
   assert.deepEqual(await boxes(), baseline);
   for (const theme of ['dark','light']) {
     await page.locator('#theme').click();
