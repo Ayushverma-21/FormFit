@@ -3,7 +3,7 @@ import { gsap } from 'gsap';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheck } from '../../components/common/icons';
-import { availableTools, searchTools } from './catalog';
+import { categories, availableTools, searchTools } from './catalog';
 import HomeHero from './HomeHero';
 import ToolCard from './ToolCard';
 import ToolPagination from './ToolPagination';
@@ -50,7 +50,8 @@ export function ToolDirectory({ standalone = false }) {
 
   return <section id="tools" tabIndex={-1} aria-label={t('all')} className="mx-auto max-w-7xl scroll-mt-16 px-4 py-14 sm:px-6">
     <div className="mb-8 flex flex-wrap items-end justify-between gap-6"><div>{standalone ? <h1 className="text-3xl font-bold tracking-tight">{t('all')}</h1> : <h2 className="text-3xl font-bold tracking-tight">{t('toolsTitle')}</h2>}<p className="mt-3 max-w-xl text-ff-muted">{t('toolsIntro')}</p></div><div className="w-full sm:w-80"><Input id="tool-search" label={t('search')} type="search" placeholder={t('searchPlaceholder')} value={query} onChange={event => setQuery(event.target.value)} /></div></div>
-    <div className="ff-tool-grid" ref={grid}>
+     {standalone && <nav className="mb-5 flex flex-wrap gap-2">{['all',...categories].map(c=><Link key={c} className="ff-nav-link" aria-current={(category||'all')===c?'page':undefined} to={c==='all'?'/all-tools':'/all-tools?category='+c}>{t(c)}</Link>)}</nav>}
+    <div className="ff-tool-grid"  ref={grid}>
       {tools.slice(start, start + pageSize).map(tool => <ToolCard key={tool.slug} tool={tool} />)}
     </div>
     {!tools.length && <p role="status" className="py-8">{t('empty')}</p>}

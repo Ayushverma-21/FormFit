@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { publicPaths, pageMetadata } from '../src/utils/seoPages.js';
-import { pageHtml, robots, siteOrigin, sitemap } from '../scripts/seoOutput.mjs';
+import { pageHtml, robots, siteOrigin, deploymentSite, sitemap } from '../scripts/seoOutput.mjs';
+assert.equal(deploymentSite({}).local,true);
+assert.equal(deploymentSite({VERCEL_ENV:'preview'}).local,true);
+assert.equal(deploymentSite({VERCEL_ENV:'production'}).origin,'https://form-fit-blue.vercel.app');
+assert.equal(deploymentSite({VERCEL_ENV:'production',VITE_SITE_URL:'http://localhost:3000'}).local,false);
+assert.equal(deploymentSite({VERCEL_ENV:'production',VITE_SITE_URL:'https://example.test'}).origin,'https://example.test');
 const site = siteOrigin('https://example.test');
 const pages = publicPaths.map(route => pageMetadata(route));
 assert.equal(new Set(publicPaths).size, publicPaths.length);
@@ -27,7 +32,7 @@ for (const path of ['/privacy','/cookie-policy','/terms','/disclaimer','/data-re
   assert.ok(sitemap(pages, site).includes('https://example.test' + path + '</loc>'));
 }
 assert.equal(publicPaths.includes('/admin/privacy'),false);
-assert.equal(pageMetadata('/background-remover').indexable, false);
+assert.equal(pageMetadata('/background-remover').indexable, true);
 assert.equal(pageMetadata('/to-heic').indexable, false);
 assert.equal(pageMetadata('/word-to-pdf').indexable, true);
 assert.equal(pageMetadata('/pdf-to-word').indexable, true);
@@ -53,7 +58,7 @@ assert.match(sitemap(pages, site), /photo-resizer/);
 assert.match(sitemap(pages, site), /\/faq<\/loc>/);
 assert.match(sitemap(pages, site), /\/articles<\/loc>/);
 assert.match(sitemap(pages, site), /\/articles\/merge-split-organize-pdf<\/loc>/);
-assert.doesNotMatch(sitemap(pages, site), /admin|contact|background-remover|to-heic|ocr-pdf|not-a-real-guide/);
+assert.doesNotMatch(sitemap(pages, site), /admin|contact|protect-pdf|to-heic|repair-pdf|not-a-real-guide/);
 assert.ok(robots(site).includes('Sitemap: https://example.test/sitemap.xml'));
 assert.match(robots(site), /Sitemap: https:\/\/example.test\/sitemap.xml/);
 const local = siteOrigin();

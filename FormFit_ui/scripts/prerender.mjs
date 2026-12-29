@@ -3,11 +3,11 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadEnv } from 'vite';
 import { pageMetadata, publicPaths } from '../src/utils/seoPages.js';
-import { pageHtml, robots, siteOrigin, sitemap } from './seoOutput.mjs';
+import { pageHtml, robots, deploymentSite, sitemap } from './seoOutput.mjs';
 
 const root = process.cwd();
 const env = { ...loadEnv('production', root, 'VITE_'), ...process.env };
-const site = siteOrigin(env.VITE_SITE_URL);
+const site = deploymentSite(env);
 const output = path.resolve(root, 'dist');
 await cp(path.resolve(root, 'src/assets/exams'), path.join(output, 'exams'), { recursive: true });
 const template = await readFile(path.join(output, 'index.html'), 'utf8');

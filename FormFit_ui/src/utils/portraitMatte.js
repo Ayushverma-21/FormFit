@@ -18,14 +18,28 @@ export function applyMatte(pixels,w,h,mask,mw,mh) {
 }
 
 // Loaded only in the worker when local deployment assets are present.
-export async function portraitMatte(pixels,w,h,start) {
+export async function portraitMatte(pixels,w,h,start,progress=()=>{}) {
   const root = new URL('/portrait-v1/',self.location.origin).href;
   const ort = await import(/* @vite-ignore */ root+'ort.wasm.min.mjs');
   ort.env.wasm.wasmPaths=root;
   ort.env.wasm.numThreads=1;
   const response=await fetch(root+'modnet.onnx',{cache:'force-cache'});
   if (!response.ok) throw new Error('Portrait model unavailable. Use the erase brush.');
-  const session=await ort.InferenceSession.create(await response.arrayBuffer(),{executionProviders:['wasm']});
+  const reader=response.body?.getReader()
+  let bytes
+  if(reader){
+    const parts=[]
+    let size=0
+    while(true){
+      const {done,value}=await reader.read()
+      if(done)break
+      parts.push(value)
+      size+=value.length
+      progress((size/1048576).toFixed(1))
+    }
+    bytes=await new Blob(parts).arrayBuffer()
+  }else bytes=await response.arrayBuffer()
+  const session=await ort.InferenceSession.create(bytes,{executionProviders:['wasm']});
   try {
     start();
     const k=Math.min(512/Math.min(w,h),768/Math.max(w,h));

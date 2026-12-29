@@ -1,3 +1,4 @@
+import {availability} from '../../studio/scanner/device'
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -40,7 +41,7 @@ export default memo(function ToolCard({ tool }) {
   const title = tool.size ? t('sizeToolTitle', { size: tool.size }) : (tool.route ? t(tool.slug + '.0') : tool.name ?? t(tool.slug + '.0'));
   const description = tool.size ? t('sizeToolDescription', { size: tool.size }) : tool.shortDesc ?? t(tool.slug + '.1');
   const soon = tool.status === 'coming-soon';
-  const action = t(soon ? 'soon' : 'useTool');
+  const action = availability(tool,t)||t(soon ? 'soon' : 'useTool');
 
   return (
     <Link to={tool.route ?? tool.path ?? '/' + tool.slug} className="ff-listing p-5" aria-label={title + ' — ' + action}>

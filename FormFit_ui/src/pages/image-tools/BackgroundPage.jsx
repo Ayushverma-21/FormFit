@@ -13,7 +13,10 @@ const colours = [
   ['transparent','Transparent','पारदर्शी'], ['custom','Custom','अपना रंग'],
 ];
 
-export default function BackgroundPage() {
+export default function BackgroundPage({portrait=false}) {
+  const slug=portrait?'background-remover':'white-background'
+  const [back,setBack]=useState(null)
+  useEffect(()=>()=>{if(back) URL.revokeObjectURL(back.url)},[back])
   const {t,i18n}=useTranslation('foundation');
   const hi=i18n.resolvedLanguage==='hi';
   const say=(a,b)=>hi?b:a;
@@ -23,11 +26,11 @@ export default function BackgroundPage() {
   const [error,setError]=useState('');
   const [editable,setEditable]=useState(false);
   const [revision,setRevision]=useState(0);
-  const [preset,setPreset]=useState('#FFFFFF');
+  const [preset,setPreset]=useState(portrait?'transparent':'#FFFFFF');
   const [custom,setCustom]=useState('#EDE9FE');
   const [format,setFormat]=useState('image/png');
   const [output,setOutput]=useState(null);
-  const colour=preset==='custom'?custom:preset==='transparent'?null:preset;
+  const colour=preset==='picture'?back:preset==='custom'?custom:preset==='transparent'?null:preset;
   const mime=colour===null?'image/png':format;
   const messages={
     reading:say('Checking photo…','फ़ोटो जाँच रहे हैं…'),
@@ -45,7 +48,7 @@ export default function BackgroundPage() {
     work.current?.abort();
     if(mask.current) mask.current.width=mask.current.height=1;
     setPhoto(null); setRevision(0); setOutput(null); setStage(''); setEditable(false);
-    setPreset('#FFFFFF'); setCustom('#EDE9FE'); setFormat('image/png'); setError('');
+    setBack(null);setPreset(portrait?'transparent':'#FFFFFF'); setCustom('#EDE9FE'); setFormat('image/png'); setError('');
   }
 
   async function select(file) {
@@ -66,7 +69,7 @@ export default function BackgroundPage() {
     const {signal}=work.current;
     setStage('mask'); setOutput(null); setError(''); setEditable(false); setRevision(0);
     try {
-      await cutout(mask.current,photo,signal,setStage);
+      await cutout(mask.current,{...photo,portrait},signal,setStage);
       if(!signal.aborted) { setEditable(true); setRevision(1); }
     } catch(e) {
       if(!signal.aborted) {
@@ -91,8 +94,8 @@ export default function BackgroundPage() {
     return ()=>{ active=false; clearTimeout(timer); };
   },[revision,colour,mime]);
 
-  return <ToolPageLayout title={t('white-background.0')} description={t('white-background.1')}
-    canonicalPath="/white-background" relatedSlugs={['passport-photo-maker','photo-resizer','compress-image-to-kb','exam-photo-signature']}>
+  return <ToolPageLayout title={t(slug+'.0')} description={t(slug+'.1')}
+    canonicalPath={'/'+slug} relatedSlugs={['passport-photo-maker','photo-resizer','compress-image-to-kb','exam-photo-signature']}>
     <div className="space-y-4">
       <FileDropzone disabled={!!stage} accept="image/jpeg,image/png,image/webp" onFilesSelected={select}
         title={say('Choose or drop a photo','फ़ोटो चुनें या छोड़ें')} hint="JPG, PNG, WebP" />
@@ -100,9 +103,18 @@ export default function BackgroundPage() {
         <fieldset disabled={!!stage} className="flex flex-wrap items-end gap-3 text-sm font-medium">
           <label>{say('Background','पृष्ठभूमि')}
             <select className="ff-input mt-1" value={preset} onChange={e=>setPreset(e.target.value)}>
+              {back&&<option value="picture">Photo</option>}
               {colours.map(([value,en,hindi])=><option key={value} value={value}>{say(en,hindi)}</option>)}
             </select>
           </label>
+          <label className="max-w-full">{say('Background image','पृष्ठभूमि फ़ोटो')}<input className="block max-w-full" type="file" accept="image/jpeg,image/png,image/webp" onChange={async e=>{
+            const file=e.target.files[0],signal=work.current.signal
+            if(!file)return
+            setStage('reading')
+            try{const pic=await readPhoto(file);if(signal.aborted)URL.revokeObjectURL(pic.url);else{setBack(pic);setPreset('picture')}}
+            catch(err){if(!signal.aborted)setError(err.message)}
+            finally{if(!signal.aborted)setStage('')}
+          }}/></label>
           {preset==='custom' && <label>{say('Custom colour','अपना रंग')}
             <input className="block h-10 w-16" type="color" value={custom} onChange={e=>setCustom(e.target.value)} />
           </label>}
@@ -113,9 +125,9 @@ export default function BackgroundPage() {
           </label>
         </fieldset>
         <BackgroundPreview source={photo} output={output} mask={mask} editable={editable} busy={!!stage}
-          colour={colour} say={say} invalidate={()=>setOutput(null)} edited={()=>setRevision(v=>Math.max(2,v+1))} />
+          colour={back===colour?null:colour} say={say} invalidate={()=>setOutput(null)} edited={()=>setRevision(v=>Math.max(2,v+1))} />
       </>}
-      {stage && <div role="status">{messages[stage]}<progress className="ml-2 w-24" aria-label={messages[stage]} /></div>}
+      {stage && <div role="status">{messages[stage]||stage}<progress className="ml-2 w-24" aria-label={messages[stage]||stage} /></div>}
       {error && <p className="break-words text-ff-error" role="alert">{error}</p>}
       <div className="flex flex-wrap gap-3">
         {photo && !editable && <button className="ff-btn-primary" disabled={!!stage} onClick={process}>

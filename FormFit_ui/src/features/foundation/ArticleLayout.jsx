@@ -101,6 +101,7 @@ export default function ArticleLayout() {
             </section>)}
           <section className="mt-9 rounded-2xl border border-ff-border bg-ff-card p-5">
             <h2 className="mb-2 text-xl font-bold">{copy.relatedTools}</h2>
+             {article.slug==='install-and-work-offline'&&<Link className="ff-btn-primary" to="/download">{t('getApp')}</Link>}
             {article.toolSlugs.map(id => <Link className="ff-action flex items-center justify-between gap-2 py-2 font-medium hover:underline" key={id} to={tools.get(id).route}>
               {toolName(tools.get(id), t)}<ArrowUpRight size={18} aria-hidden="true" />
             </Link>)}

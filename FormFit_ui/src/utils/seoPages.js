@@ -12,7 +12,7 @@ const languageOf = language => (language === 'hi' ? 'hi' : 'en');
 export const publicPaths = [
   ...examCategories.map(category => category.path),
   ...categories.map(category => '/' + category + '-tools'),
-  '/', '/exam-photo-resizer', '/all-tools', '/about', '/contact', '/faq', '/articles',
+  '/', '/download', '/exam-photo-resizer', '/all-tools', '/about', '/contact', '/faq', '/articles',
   ...articles.map(article => `/articles/${article.slug}`),
   ...Object.keys(legalContent),
   ...registry.map(tool => tool.route),
@@ -40,6 +40,8 @@ export function pageMetadata(path, language = 'en') {
   } else if (directory) {
     title = t[directory] + ' | FormFit';
     description = {
+      ai: ['Portrait segmentation, neural enlargement and conventional filters.', 'पोर्ट्रेट, इमेज अपस्केलिंग और सामान्य फ़िल्टर।'],
+      video: ['Edit short clips with browser codecs.', 'ब्राउज़र में छोटे वीडियो संपादित करें।'],
       image: ['Compress, resize, crop and convert images in your browser.', 'ब्राउज़र में इमेज कंप्रेस करें, आकार बदलें, क्रॉप करें और फ़ॉर्मेट बदलें।'],
       pdf: ['Combine documents, arrange pages and convert PDFs and images.', 'दस्तावेज़ मिलाएँ, पेज व्यवस्थित करें और PDF व इमेज बदलें।'],
       exam: ['Prepare photos and signatures with custom dimensions. Check the official notice for your exam before submitting.', 'अपने माप से फ़ोटो और हस्ताक्षर तैयार करें। आवेदन से पहले परीक्षा की आधिकारिक सूचना जाँचें।'],
@@ -53,6 +55,7 @@ export function pageMetadata(path, language = 'en') {
     description = tool.size ? t.sizeToolDescription.replace('{{size}}', tool.size) : t[tool.slug][1];
     indexable = true;
   } else if (path === '/') { title = 'FormFit'; description = t.intro; indexable = true; }
+  else if (path === '/download') {title=t.getApp+' | FormFit'; description=t.installDescription; indexable=true;}
   else if (path === '/all-tools') { title = `${t.all} | FormFit`; description = t.toolsIntro; indexable = true; }
   else if (path === '/about') { title = `${t.about} | FormFit`; description = aboutCopy[lang].metaDescription; indexable = true; }
   else if (path === '/contact') { title = `${contactCopy[lang].metaTitle} | FormFit`; description = contactCopy[lang].metaDescription; }

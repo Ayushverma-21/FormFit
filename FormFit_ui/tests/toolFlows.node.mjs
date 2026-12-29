@@ -141,7 +141,8 @@ if(process.argv.length===2) {
   cleanup();
 }
 const rows=[];
-for(const tool of availableTools) {
+// Model, video and scanner flows run in e2e/studio.mjs with real browser workers.
+for(const tool of availableTools.filter(t=>!t.engine)) {
   const s=tool.slug;
   if(process.argv.length>2 && !process.argv.slice(2).includes(s))continue;
   const row={slug:s};

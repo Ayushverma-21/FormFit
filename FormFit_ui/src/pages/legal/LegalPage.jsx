@@ -25,6 +25,7 @@ export default function LegalPage() {
       {published ? (hi ? 'संस्करण ' : 'Version ') + published.number + (hi ? ' · लागू ' : ' · Effective ') + published.effective
         : hi ? 'साइट की मूल जानकारी। मालिक और कानूनी समीक्षा बाकी है।' : 'Site information pending owner and legal review.'}
     </p>
+    {published && path==='/privacy' && <PolicyText text={paragraphs[0]}/>}
     <PolicyText text={published?.[lang] || paragraphs.join('\n')} />
     {path === '/privacy' && <details className="my-6 rounded-xl border border-ff-border p-4">
       <summary className="cursor-pointer font-semibold">{hi ? 'ब्राउज़र में काम करने वाले टूल' : 'Tools that process files in your browser'}</summary>

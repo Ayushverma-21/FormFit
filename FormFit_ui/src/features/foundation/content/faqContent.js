@@ -73,8 +73,8 @@ export const faqCategories = [
         id: 'available-tools',
         q: { en: 'Which tools are available today?', hi: 'आज कौन से टूल उपलब्ध हैं?' },
         a: {
-          en: 'The working toolkit covers photo resizing and cropping, compression to KB targets, signature and exam-photo preparation, image format conversion, and browser-based PDF tools (JPG/PNG to PDF, merge, split, organize, remove pages, rotate, PDF to JPG/PNG/GIF, page numbers, watermarks, optimization, and page count). Background Remover, HEIC encoding, Office conversions, OCR, repair, PDF security tools, and AI image tools are marked Coming Soon.',
-          hi: 'उपलब्ध टूलकिट में फ़ोटो रीसाइज़ और क्रॉप, KB लक्ष्य तक कंप्रेशन, हस्ताक्षर और परीक्षा फ़ोटो तैयारी, इमेज फ़ॉर्मेट बदलना, और ब्राउज़र-आधारित PDF टूल (JPG/PNG से PDF, जोड़ना, विभाजित करना, व्यवस्थित करना, पेज हटाना, घुमाना, PDF से JPG/PNG/GIF, पेज नंबर, वॉटरमार्क, ऑप्टिमाइज़ेशन और पेज गिनती) शामिल हैं। बैकग्राउंड रिमूवर, HEIC एन्कोडिंग, Office रूपांतरण, OCR, मरम्मत, PDF सुरक्षा और AI इमेज टूल जल्द आ रहे हैं।',
+          en: 'Browse All Tools for image, PDF, exam, video, scanning, OCR and AI tools. Availability depends on browser support.',
+          hi: 'इमेज, PDF, परीक्षा, वीडियो, स्कैन, OCR और AI विकल्प सभी टूल्स में देखें। उपलब्धता ब्राउज़र पर निर्भर है।',
         },
         links: [{ to: '/all-tools', label: { en: 'Open the full directory', hi: 'पूरी सूची खोलें' } }],
       },
@@ -110,8 +110,8 @@ export const faqCategories = [
         id: 'offline',
         q: { en: 'Do the tools work offline?', hi: 'क्या टूल ऑफ़लाइन काम करते हैं?' },
         a: {
-          en: 'Processing is local, but the page must already be loaded and some features download code when first used, such as PDF rendering or ZIP export. FormFit is not currently an installable offline app, so an initial connection is still required.',
-          hi: 'प्रोसेसिंग स्थानीय है, लेकिन पेज पहले से लोड होना चाहिए और कुछ सुविधाएँ पहली बार उपयोग पर कोड डाउनलोड करती हैं, जैसे PDF रेंडरिंग या ZIP निर्यात। FormFit अभी इंस्टॉल होने वाला ऑफ़लाइन ऐप नहीं है, इसलिए शुरुआती कनेक्शन ज़रूरी है।',
+          en: 'Install from Get App. Use an internet connection to open tools first. The offline shell does not include every model, language pack or tool.',
+          hi: 'ऐप लें से इंस्टॉल करें। पहले ऑनलाइन खोलें। सभी मॉडल, भाषा फ़ाइलें और टूल ऑफ़लाइन नहीं मिलते।',
         },
       },
       {
@@ -166,8 +166,8 @@ export const faqCategories = [
         id: 'background',
         q: { en: 'Can I remove or replace a photo background?', hi: 'क्या फ़ोटो का बैकग्राउंड हटा या बदल सकते हैं?' },
         a: {
-          en: 'Not yet. Background Remover is marked Coming Soon because FormFit does not bundle a licensed, reliable on-device background-removal model. Other tools that only resize or compress do not replace a background.',
-          hi: 'अभी नहीं। बैकग्राउंड रिमूवर जल्द आ रहा है क्योंकि FormFit में कोई लाइसेंसयुक्त, भरोसेमंद ऑन-डिवाइस बैकग्राउंड-रिमूवल मॉडल शामिल नहीं है। केवल रीसाइज़ या कंप्रेस करने वाले अन्य टूल बैकग्राउंड नहीं बदलते।',
+          en: 'Try AI Background Remover for portraits or White Background for plain edges. Inspect hair and clothing before you export.',
+          hi: 'पोर्ट्रेट के लिए AI बैकग्राउंड रिमूवर और सादे किनारों के लिए सफ़ेद बैकग्राउंड चुनें। बाल और कपड़े जाँचें।',
         },
         links: [{ to: '/background-remover', label: { en: 'Background Remover status', hi: 'बैकग्राउंड रिमूवर स्थिति' } }],
       },
@@ -221,8 +221,8 @@ export const faqCategories = [
         id: 'locked-and-office',
         q: { en: 'Can I open a password-protected PDF or convert Word/Excel files?', hi: 'क्या पासवर्ड वाली PDF खोल सकते हैं या Word/Excel फ़ाइलें बदल सकते हैं?' },
         a: {
-          en: 'Not currently. Encrypted PDFs cannot be opened by these tools, and Word, Excel, PowerPoint, OCR, repair, protect/unlock, and PDF signing are marked Coming Soon. FormFit does not fake these conversions or remove passwords.',
-          hi: 'अभी नहीं। ये टूल एन्क्रिप्टेड PDF नहीं खोल सकते, और Word, Excel, PowerPoint, OCR, मरम्मत, सुरक्षा/अनलॉक और PDF हस्ताक्षर जल्द आ रहे हैं। FormFit इन रूपांतरणों का नकली दावा नहीं करता और पासवर्ड नहीं हटाता।',
+          en: 'Basic DOCX conversion, PDF OCR and visual signatures are available. Encrypted PDFs, Excel and PowerPoint are unsupported.',
+          hi: 'साधारण DOCX रूपांतरण, PDF OCR और दृश्य हस्ताक्षर उपलब्ध हैं। एन्क्रिप्टेड PDF, Excel और PowerPoint समर्थित नहीं हैं।',
         },
         links: [
           { to: '/excel-to-pdf', label: { en: 'Excel to PDF status', hi: 'Excel से PDF स्थिति' } },

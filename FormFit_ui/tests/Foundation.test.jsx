@@ -67,7 +67,7 @@ describe('Supported foundation release', () => {
     expect(window.location.search).toContain('category=image');
     fireEvent.change(screen.getByLabelText('Find a tool'), { target: { value: 'signature-resizer' } });
     expect(window.location.search).not.toContain('page=');
-    expect(document.querySelector('#tools nav')).toBeNull();
+    expect(document.querySelector('#tools nav:has([rel])')).toBeNull();
     expect(document.querySelector('.ff-tool-grid a')).toHaveAttribute('href', '/signature-resizer');
   });
   it('keeps directory edits in the URL across remounts without losing the category', async () => {
@@ -146,6 +146,18 @@ describe('Supported foundation release', () => {
     expect(document.querySelector('main a[href^="/articles/"]')).toBeTruthy();
     expect(JSON.parse(document.querySelector('main script').textContent)['@type']).toBe('BreadcrumbList');
   });
+  it('surfaces Document Scanner from the homepage, search, PDF menu and footer', () => {
+    mount();
+    expect(document.querySelector('main a[href="/document-scanner"]')).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'k', ctrlKey: true });
+    const input = screen.getByRole('combobox', { name: 'Search' });
+    fireEvent.change(input, { target: { value: 'document scanner' } });
+    expect(screen.getByRole('option', { name: /Document Scanner/ })).toHaveAttribute('href', '/document-scanner');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    fireEvent.click(screen.getByRole('button', { name: 'PDF Tools' }));
+    expect(within(document.getElementById('nav-pdf')).getByRole('link', { name: /Document Scanner/ })).toHaveAttribute('href', '/document-scanner');
+    expect(within(screen.getByRole('contentinfo')).getByRole('link', { name: 'Document Scanner' })).toHaveAttribute('href', '/document-scanner');
+  });
   it('highlights only one desktop navigation item across routes and open panels', () => {
     const desktop = () => document.querySelector('#desktop-navigation');
     const home = () => within(desktop()).getByRole('link', { name: 'Home' });
@@ -191,7 +203,7 @@ describe('Supported foundation release', () => {
     const media = document.createElement('div');
     const original = window.matchMedia;
     const match = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
-      query === '(min-width: 1024px)' ? media : original.call(window, query));
+      query === '(min-width: 1280px)' ? media : original.call(window, query));
     try {
       mount();
       const menu = screen.getByRole('button', { name: 'Menu' });
@@ -276,8 +288,8 @@ describe('Supported foundation release', () => {
     const footer = screen.getByRole('contentinfo', { name: 'FormFit footer' });
     expect(within(footer).getAllByRole('navigation')).toHaveLength(4);
     const navigationLinks = footer.querySelectorAll('a[href^="/"]');
-    expect(navigationLinks).toHaveLength(20);
-    expect(new Set([...navigationLinks].map(a => a.pathname)).size).toBe(20);
+    expect(navigationLinks).toHaveLength(24);
+    expect(new Set([...navigationLinks].map(a => a.pathname)).size).toBe(24);
     const email = within(footer).getByRole('link', { name: CONTACT_EMAIL });
     expect(email).toHaveAttribute('href', 'mailto:' + CONTACT_EMAIL);
     expect(footer.querySelector('.ff-footer-brand p').nextElementSibling).toBe(email);
@@ -424,7 +436,7 @@ describe('Supported foundation release', () => {
       view.unmount();
   });
   it('keeps unverified conversions Coming Soon', async () => {
-    for (const [path, heading] of [['/excel-to-pdf', 'Excel to PDF'], ['/ocr-pdf', 'OCR PDF'], ['/protect-pdf', 'Protect PDF']]) {
+    for (const [path, heading] of [['/excel-to-pdf', 'Excel to PDF'], ['/repair-pdf', 'Repair PDF'], ['/protect-pdf', 'Protect PDF']]) {
       window.history.replaceState({}, '', path);
       const view = mount();
       expect(await screen.findByRole('heading', { name: heading, level: 1 })).toBeInTheDocument();
@@ -437,7 +449,7 @@ describe('Supported foundation release', () => {
     window.history.replaceState({}, '', '/articles');
     mount();
     expect(screen.getByRole('heading', { name: 'Practical guides for photos, signatures and PDFs', level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('24 articles');
+    expect(screen.getByRole('status')).toHaveTextContent('29 articles');
     for (const article of articles.slice(0, 6)) {
       const link = screen.getByRole('link', { name: article.title.en });
       expect(link).toHaveAttribute('href', '/articles/' + article.slug);
@@ -463,7 +475,7 @@ describe('Supported foundation release', () => {
     await waitFor(() => expect(document.documentElement.lang).toBe('hi'));
     expect(screen.getByRole('heading', { name: 'फ़ोटो, हस्ताक्षर और PDF के व्यावहारिक गाइड', level: 1 })).toBeInTheDocument();
     expect(screen.getByLabelText('लेख खोजें')).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('24 लेख');
+    expect(screen.getByRole('status')).toHaveTextContent('29 लेख');
     for (const article of articles.slice(0, 6)) {
       const link = screen.getByRole('link', { name: article.title.hi });
       expect(link).toHaveTextContent(article.readMinutes.hi + ' मिनट पढ़ें');

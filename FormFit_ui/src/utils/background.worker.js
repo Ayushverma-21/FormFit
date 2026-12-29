@@ -3,11 +3,11 @@ import { separate, requireSeparation } from './backgroundMask.js';
 self.onmessage = async ({data}) => {
   const {pixels, width, height, portrait} = data;
   try {
-    let method = separate(pixels, width, height);
+    let method = portrait ? null : separate(pixels, width, height);
     if (!method && portrait) {
       self.postMessage({stage:'model'});
       const { portraitMatte } = await import('./portraitMatte.js');
-      await portraitMatte(pixels,width,height,()=>self.postMessage({stage:'inference'}));
+      await portraitMatte(pixels,width,height,()=>self.postMessage({stage:'inference'}),mb=>self.postMessage({stage:'MODNet · '+mb+' MiB'}));
       method = 'portrait';
     }
     requireSeparation(method);

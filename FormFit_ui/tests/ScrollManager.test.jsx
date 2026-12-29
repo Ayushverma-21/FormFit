@@ -134,7 +134,7 @@ it('opens every internal footer destination from a scrolled page and preserves i
   start('/data-retention');
   const paths = [...document.querySelectorAll('footer a[href^="/"]')]
     .map(link => link.pathname);
-  expect(paths).toHaveLength(20);
+  expect(paths).toHaveLength(24);
   for (const path of paths) {
     const link = document.querySelector('footer a[href="' + path + '"]');
     const trigger = link.closest('nav')?.querySelector('button[aria-expanded=false]');

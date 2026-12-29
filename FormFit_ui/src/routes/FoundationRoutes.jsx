@@ -21,6 +21,9 @@ import ScrollManager from '../components/common/ScrollManager';
 import PageTransition from '../components/common/PageTransition';
 
 const PhotoResizerPage = lazy(() => import('../pages/image-tools/PhotoResizerPage'));
+const DownloadPage=lazy(()=>import('../Download'))
+const ScannerEntry=lazy(()=>import('../studio/scanner/Entry'))
+const Studio=lazy(()=>import('../studio/Studio'))
 const BackgroundPage = lazy(() => import('../pages/image-tools/BackgroundPage'));
 const ImageStudioPage = lazy(() => import('../pages/image-tools/ImageStudioPage'));
 const SignatureResizerPage = lazy(() => import('../pages/image-tools/SignatureResizerPage'));
@@ -73,6 +76,7 @@ export default function FoundationRoutes() {
   // Working browser-local tools. Flat FormFit paths are canonical; the
   // /image-tools/* aliases below mirror common reference-site URLs.
   const toolElements = {
+    ...Object.fromEntries(foundationTools.filter(t=>t.engine).map(tool=>[tool.slug,tool.engine==='scan'?<ScannerEntry tool={tool}/>:tool.engine==='portrait'?<BackgroundPage key={tool.slug} portrait/>:<Studio key={tool.slug} tool={tool}/>])),
     ...Object.fromEntries(studioTools.map(({ slug }) => [slug, slug === 'white-background' ? <BackgroundPage /> : <ImageStudioPage key={slug} slug={slug} />])),
     'pdf-to-png': <PdfToolPage key="pdf-to-png" mode="render" slug="pdf-to-png" />,
     'pdf-to-gif': <PdfToolPage key="pdf-to-gif" mode="render" slug="pdf-to-gif" />,
@@ -164,6 +168,7 @@ export default function FoundationRoutes() {
           <PageTransition key={pathname}>
             <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/download" element={<DownloadPage />} />
             <Route path="/all-tools" element={<DirectoryPage />} />
             {examCategories.map(category => <Route key={category.path} path={category.path} element={<ExamCategoryPage category={category} />} />)}
             {categories.map(category => <Route key={category} path={'/' + category + '-tools'} element={<CategoryDirectory category={category} />} />)}

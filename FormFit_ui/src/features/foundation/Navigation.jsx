@@ -25,7 +25,7 @@ export default function Navigation() {
   };
   useEffect(close, [close, location]);
   useEffect(() => {
-    const desktop = window.matchMedia?.('(min-width: 1024px)');
+    const desktop = window.matchMedia?.('(min-width: 1280px)');
     const openTrigger = () => root.current?.querySelector('[aria-expanded=true][data-trigger]');
     const outside = event => {
       // The drawer's language list is portalled outside its scroll container.
@@ -78,16 +78,16 @@ export default function Navigation() {
   return <header ref={root} data-panel-open={panel || mobileOpen ? 'true' : undefined} className="ff-navbar sticky top-0 z-40 border-b bg-ff-nav"
     onClickCapture={selectLink}>
     <a href="#main" className="sr-only focus:not-sr-only">{t('skip')}</a>
-    <div className="relative mx-auto flex h-16 max-w-7xl items-center gap-1 px-3 sm:px-6 lg:gap-3">
+    <div className="relative mx-auto flex h-16 max-w-7xl items-center gap-1 px-3 sm:px-6 xl:gap-3">
       <Link to="/" aria-label="FormFit" className="mr-auto w-[120px] shrink-0 sm:w-36"><BrandLogo /></Link>
       <NavigationMenus panel={panel} toggle={toggle} />
-      <div className="flex items-center lg:ml-auto">
+      <div className="flex items-center xl:ml-auto">
         <button className="ff-nav-icon" data-trigger aria-label={t('navSearch')} aria-keyshortcuts="Control+k Meta+k"
           aria-expanded={panel === 'search'} aria-controls="tool-finder" onClick={() => toggle('search')}><Search size={19} /></button>
         {panel === 'search' && <ToolSearch />}
-        <div className="hidden lg:block"><LanguageSelector /></div>
+        <div className="hidden xl:block"><LanguageSelector /></div>
         <ThemeToggle />
-        <button className="ff-nav-icon inline-flex lg:!hidden" data-trigger aria-label={t('menu')} aria-controls="mobile-navigation"
+        <button className="ff-nav-icon inline-flex xl:!hidden" data-trigger aria-label={t('menu')} aria-controls="mobile-navigation"
           aria-expanded={mobileOpen} onClick={() => { setPanel(''); setMobileOpen(open => !open); }}>
           {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>

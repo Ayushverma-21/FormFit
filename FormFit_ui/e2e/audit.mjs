@@ -9,7 +9,7 @@ import { foundationTools, fileSizeTools } from '../src/features/foundation/catal
 import { inspectImageBytes } from '../src/utils/imageSafety.js';
 const require = createRequire(import.meta.url);
 const playwright = require('playwright-core');
-const origin = process.env.QA_DOCKER ? 'http://127.0.0.1:4310' : 'http://127.0.0.1:4173';
+const origin = process.env.QA_DOCKER ? 'http://127.0.0.1:4310' : 'http://127.0.0.1:'+(process.env.QA_PORT||'4173');
 const widths = [320,360,375,390,414,425,480,640,767,768,769,820,1023,1024,1025,1152,1223,1279,1280,1440,1920];
 const files = name => 'test-results/fixtures/'+name;
 const out = 'test-results/e2e';
@@ -163,12 +163,12 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
         const search=header.querySelector('[aria-controls=tool-finder]').getBoundingClientRect();
         const menu=header.querySelector('[aria-controls="mobile-navigation"]');
         const nav=header.querySelector('#desktop-navigation').getBoundingClientRect();
-        if (matchMedia('(min-width: 1024px)').matches !== (innerWidth >= 1024)) errors.push('desktop media query');
-        if ((nav.width > 0) !== (innerWidth >= 1024)) errors.push('desktop breakpoint');
+        if (matchMedia('(min-width: 1280px)').matches !== (innerWidth >= 1280)) errors.push('desktop media query');
+        if ((nav.width > 0) !== (innerWidth >= 1280)) errors.push('desktop breakpoint');
         if (nav.width && (nav.left < logo.right || nav.right > search.left)) errors.push('desktop links overlap');
         if (logo.width < 94 || logo.right > search.left) errors.push('logo collision');
         if (search.width < 36 || search.right > header.querySelector('#theme').getBoundingClientRect().left) errors.push('search button overlap');
-        if ((menu.offsetWidth > 0) !== (innerWidth < 1024)) errors.push('menu breakpoint');
+        if ((menu.offsetWidth > 0) !== (innerWidth < 1280)) errors.push('menu breakpoint');
         if (header.scrollWidth > header.clientWidth || header.offsetHeight > 72) errors.push('header overflow');
         for(const grid of document.querySelectorAll('.ff-tool-grid,.ff-blog-grid')) {
           const cards=[...grid.querySelectorAll('.ff-listing')].map(c=>c.getBoundingClientRect());
@@ -245,7 +245,7 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
   await run('discovery','/',async page=>{
     for(const width of widths) {
       await page.setViewportSize({width,height:720});
-      const mobile = width < 1024;
+      const mobile = width < 1280;
       if (mobile) await page.locator('[aria-controls=mobile-navigation]').click();
       const nav = page.locator(mobile ? '#mobile-navigation' : '#desktop-navigation');
       const trigger = nav.getByRole('button',{name:'Image Tools'});
@@ -293,9 +293,12 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
   for(const tool of [...foundationTools,...fileSizeTools]) {
     await run('route-'+tool.slug,'/'+tool.slug,async page=>{
       const input=page.locator('main input[type=file]').first();
+      if(tool.slug==='qr-generator')return page.locator('main textarea').fill('FormFit')
+      if(tool.mobileOnly){await page.locator('main figure svg').waitFor();return assert.equal(await input.count(),0)}
       if(tool.status==='coming-soon') return assert.equal(await input.count(),0);
       await input.waitFor({state:'attached'});
       assert.ok(await input.isEnabled());
+      if(tool.category==='video')return assert.equal(await input.getAttribute('accept'),'video/mp4,video/webm')
       const fixture=tool.slug==='word-to-pdf'?'sample.docx':tool.slug==='svg-converter'?'shape.svg':
         tool.slug==='heic-converter'?'sample.heic':tool.slug.startsWith('png-to-')?'square.png':
         tool.slug.startsWith('webp-to-')?'pattern.webp':tool.slug==='jpg-to-pdf'?'portrait.jpeg':

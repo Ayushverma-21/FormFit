@@ -38,3 +38,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+FormFit_ui/public/engines/
+!FormFit_ui/public/portrait-v1/
+FormFit_ui/public/portrait-v1/ort*

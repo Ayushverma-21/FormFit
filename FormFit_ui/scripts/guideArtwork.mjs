@@ -29,6 +29,12 @@ const browser = sheet(660,366)+box(0,0,660,51,ink,5)+[coral,sun,aqua].map((c,i)=
 const square = line('M0 0H300V300H0Z',paper,6)+[[0,0],[0,300],[300,0],[300,300]].map(([x,y])=>box(x-10,y-10,20,20,sun)).join('');
 const palettes = { navy:'#172e4b', linen:'#eee9dc', ocean:'#16565b', chalk:'#dbe6e9', plum:'#493556', clay:'#b94530' };
 const scenes = {
+  'install-and-work-offline':['navy',box(238,80,557,325,sky,20)+box(442,405,146,38,aqua)+box(374,440,280,16,paper)+box(145,155,186,310,ink,30)+box(156,171,164,270,aqua,22)+line('M240 236v120m-49-47 49 47 49-47M526 137v184m-80-80 80 80 80-80',ink,20)],
+  'scan-to-pdf':['ocean',at(325,60,1,sheet(310,395)+at(30,64,1,rules(246,12)),5)+line('M248 138V54h84m279 0h84v84M248 396v84h84m279 0h84v-84',sun,14)+box(201,245,538,9,coral)],
+  'portrait-edges':['plum',box(194,47,572,446,'url(#check)',20)+at(300,50,2,portrait)+box(480,47,286,446,'#365eca58')+line('M480 30v480',sun,9)+dot(480,270,22,sun)],
+  'ocr-proofreading':['linen',at(218,65,1,sheet(415,395)+at(40,52,1,rules(330,13)))+line('M635 301l136 131',ink,52)+dot(559,225,135,ink)+dot(559,225,118,aqua)+label(473,250,'Aa',93)],
+  'short-video-export':['navy',repeat(3,i=>at(74+276*i,133,.8,photo))+line('M79 381h792',sky,11)+line('M264 381h404',sun,24)+box(250,340,26,82,coral)+box(660,340,26,82,coral)],
+
   'compress-image-to-exact-kb': ['navy', at(98,109,1.2,print,-4)+at(431,265,1,arrow)+label(563,280,'50',134,paper)+label(719,278,'KB',52,sun)+box(568,326,260,18,'#617893',9)+box(568,326,211,18,aqua,9)+line('M788 302v65',sun,6)],
   'exam-photo-signature-checklist': ['linen',at(389,48,1,sheet(365,435)+at(40,48,1,rules(260,2))+repeat(3,i=>check(59,142+i*70)+box(112,134+i*70,186,12,ink))+at(62,321,.7,pen),5)+at(165,123,1.25,sheet(212,252)+at(16,16,1,portrait),-8)],
   'merge-split-organize-pdf': ['ocean',repeat(3,i=>at(93+101*i,130-i*26,.93,page('0'+(i+1),[blue,coral,ink][i]),-7+i*5))+at(523,263,.8,arrow)+at(654,104,1.1,page('03',coral)+box(-22,117,260,84,coral,4)+label(43,178,'PDF',55,paper))],
@@ -56,6 +62,7 @@ const scenes = {
 };
 
 for (const {slug} of articles) {
+  if(process.argv.length>2&&!process.argv.slice(2).includes(slug))continue
   const [tone, drawing] = scenes[slug];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" stroke-linejoin="round">
 <defs>

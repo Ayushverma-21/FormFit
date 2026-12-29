@@ -1,0 +1,13 @@
+﻿# Processing and privacy review
+
+Scope covers source review, synthetic files and local production previews. This is not a penetration test or legal certification.
+
+- The new routes use browser File, Blob, Canvas, media elements and dedicated workers. Processing code contains no file upload endpoint. Runtime downloads come from the site origin. Installation QR generation is local.
+- The service worker bypasses non-GET, cross-origin and API requests, including /api/chat and /api/contact. Only build assets and public shell entries qualify for caching. A Chromium cache inventory found 24 public entries after the route sweep.
+- Document Scanner requests the camera only on supported phones after Start Scanning (explicit user action). The live stream appears in a full-screen dialog and tracks stop on capture, close, camera switch, hidden tab, pagehide, unmount or navigation. Desktop and laptop scanner routes render the Coming Soon QR panel and make no getUserMedia call or media initialization. See DOCUMENT_SCANNER.md.
+- Live camera frames are analyzed locally by an OpenCV.js worker loaded only after the phone camera starts; frames, pages and PDFs stay in tab memory, are not uploaded and are not persisted. The scanner caps pages at ten and 36 MiB of source images, bounds captures/imports to 2,048 px, rejects rectified outputs over 5 MP and limits detection frame size/cadence.
+- Existing validation checks image headers, dimensions and PDF size. PDF.js disables evaluation. Video and upscaling apply separate memory limits. Corruption tests cover each new file-based route. Device memory, malicious decoder inputs and complex PDF resources can still cause failures.
+- Preview URLs are revoked when replaced or unmounted. Workers terminate after processing and OpenCV matrices/contours are deleted in the worker. Some browser operations finish asynchronously after cancellation. Local downloads and clipboard contents remain under user control.
+- API handlers, credentials and provider configuration were left unchanged. Contact and chat are online services. Never paste private documents into the assistant. Mocked tests do not confirm provider delivery or rate limits on Vercel.
+- Do not treat a visual signature as proof of authenticity. Encrypted PDFs remain unavailable. Scrubbing EXIF does not conceal visible identifiers in a picture.
+- No paid service, authentication, database or new server was added. Physical-device camera/storage behaviour, deployed policies, malicious-file fuzzing and an independent dependency vulnerability review remain outstanding. Scanner automated checks use mocked camera streams and synthetic frames.

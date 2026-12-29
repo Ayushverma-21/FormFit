@@ -1,3 +1,4 @@
+import { additions } from '../../studio/tools.js';
 import { studioTools } from './studioCatalog.js';
 
 import { foundationTranslations as copy } from './translations.js';
@@ -55,8 +56,7 @@ const entries = [
   { slug: 'pdf-watermark', icon: 'Stamp', category: 'pdf' },
   { slug: 'pdf-page-counter', icon: 'Hash', category: 'pdf', hiddenFromHome: true },
   { slug: 'extract-pdf-pages', icon: 'FileOutput', category: 'pdf', hiddenFromHome: true },
-  { slug: 'background-remover', icon: 'Eraser', category: 'image', status: 'coming-soon' },
-  ...['ai-image-enhancer', 'ai-upscaler', 'generative-fill', 'ai-image-editor', 'ai-image-generator'].map(slug => ({
+  ...['ai-image-enhancer', 'generative-fill', 'ai-image-editor', 'ai-image-generator'].map(slug => ({
     slug, icon: 'Image', category: 'image', status: 'coming-soon', hiddenFromHome: true,
   })),
   { slug: 'to-heic', icon: 'Camera', category: 'image', status: 'coming-soon' },
@@ -66,14 +66,12 @@ const entries = [
   // Office, OCR and advanced PDF tools kept Coming Soon until a local engine is bundled.
   { slug: 'excel-to-pdf', icon: 'FileText', category: 'pdf', status: 'coming-soon', hiddenFromHome: true },
   { slug: 'powerpoint-to-pdf', icon: 'FileText', category: 'pdf', status: 'coming-soon', hiddenFromHome: true },
-  { slug: 'ocr-pdf', icon: 'ScanLine', category: 'pdf', status: 'coming-soon', hiddenFromHome: true },
   { slug: 'repair-pdf', icon: 'Wrench', category: 'pdf', status: 'coming-soon', hiddenFromHome: true },
   { slug: 'protect-pdf', icon: 'Lock', category: 'pdf', status: 'coming-soon', hiddenFromHome: true },
   { slug: 'unlock-pdf', icon: 'LockOpen', category: 'pdf', status: 'coming-soon', hiddenFromHome: true },
-  { slug: 'sign-pdf', icon: 'PenLine', category: 'pdf', status: 'coming-soon', hiddenFromHome: true },
 ];
 
-export const categories = ['image', 'pdf', 'exam'];
+export const categories = ['image', 'pdf', 'exam','ai','video'];
 export const groups = {
   compression: ['Compression', 'कंप्रेशन'],
   resize: ['Resize & crop', 'रीसाइज़ और क्रॉप'],
@@ -95,10 +93,21 @@ function register(tool) {
     popular: menuRank !== null && menuRank < 2, menuRank,
     formats: status === 'available' ? (tool.formats || (category === 'pdf' ? ['PDF'] : basic)) : [] };
 }
-export const foundationTools = entries.map(register);
+export const foundationTools = [...entries,...additions].map(register);
 export const fileSizeTools = sizes.map(register);
 export const registry = [...foundationTools, ...fileSizeTools];
 export const availableTools = registry.filter(t => t.status === 'available');
+for(const t of registry){
+  t.translations=Object.fromEntries(['en','hi'].map(lang=>{
+    const [name,description]=t.size?[copy[lang].sizeToolTitle,copy[lang].sizeToolDescription].map(line=>line.replace('{{size}}',t.size)):copy[lang][t.slug]
+    return [lang,{name,description}]
+  }))
+  t.seo={title:t.name+' | FormFit',description:t.description,canonicalPath:t.route,indexable:t.status==='available'}
+
+  t.method=({'ai-upscaler':'TensorFlow.js RDN','background-remover':'MODNet ONNX','ocr-pdf':'Tesseract.js','image-to-text':'Tesseract.js','pdf-text':'PDF.js','sign-pdf':'pdf-lib','document-scanner':'Mobile camera, OpenCV.js, Canvas + pdf-lib'})[t.slug] || t.engine || (t.status==='available'?'Browser local':'Unavailable')
+  t.related=t.engine==='scan'?['ocr-pdf','organize-pdf','jpg-to-pdf']:availableTools.filter(a=>a!==t&&a.category===t.category).slice(0,3).map(a=>a.slug)
+  if(['ocr-pdf','pdf-text','jpg-to-pdf','sign-pdf'].includes(t.slug))t.related.unshift('document-scanner')
+}
 export const toolName = (tool, t) => tool.size ? t('sizeToolTitle', { size: tool.size }) : t(tool.slug + '.0');
 export function groupedTools(category, menu = false) {
   return Object.keys(groups).map(key => ({

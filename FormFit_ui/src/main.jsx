@@ -4,12 +4,13 @@ import { Provider } from 'react-redux';
 import store from './store';
 import './utils/i18n';
 import './index.css';
+import Update from './Install';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
-      <App />
+      <App /><Update />
     </Provider>
   </StrictMode>
 );

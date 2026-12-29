@@ -1,3 +1,4 @@
+import studioGuides from './studioGuides.js'
 import compression from './compressionGuides.js';
 import images from './imagesGuides.js';
 import pdf from './pdfGuides.js';
@@ -430,8 +431,8 @@ const originalGuides = [
         heading: { en: 'Limits, downloads and Coming Soon tools', hi: 'सीमाएँ, डाउनलोड और जल्द आने वाले टूल' },
         paragraphs: [
           {
-            en: 'Local processing still needs the page to be loaded, and some features fetch extra code the first time you use them, such as PDF rendering or ZIP export. FormFit is not currently an installable offline app. Outputs stay in browser memory until you download them, so download what you need before closing the tab, and keep your original files as a backup.',
-            hi: 'स्थानीय प्रोसेसिंग के लिए भी पेज लोड होना ज़रूरी है, और कुछ सुविधाएँ पहली बार उपयोग पर अतिरिक्त कोड लेती हैं, जैसे PDF रेंडरिंग या ZIP निर्यात। FormFit अभी इंस्टॉल होने वाला ऑफ़लाइन ऐप नहीं है। आउटपुट डाउनलोड तक ब्राउज़र मेमोरी में रहते हैं, इसलिए टैब बंद करने से पहले ज़रूरी फ़ाइलें डाउनलोड करें और मूल फ़ाइलें बैकअप के रूप में रखें।',
+            en: 'Local processing still needs the page to be loaded, and some features fetch extra code the first time you use them, such as PDF rendering or ZIP export. Install FormFit from Get App and open the tools online before trying them offline. Outputs stay in browser memory until you download them, so download what you need before closing the tab, and keep your original files as a backup.',
+            hi: 'स्थानीय प्रोसेसिंग के लिए भी पेज लोड होना ज़रूरी है, और कुछ सुविधाएँ पहली बार उपयोग पर अतिरिक्त कोड लेती हैं, जैसे PDF रेंडरिंग या ZIP निर्यात। ऐप लें से FormFit इंस्टॉल करें और पहले टूल ऑनलाइन खोलें। आउटपुट डाउनलोड तक ब्राउज़र मेमोरी में रहते हैं, इसलिए टैब बंद करने से पहले ज़रूरी फ़ाइलें डाउनलोड करें और मूल फ़ाइलें बैकअप के रूप में रखें।',
           },
         ],
       },
@@ -459,7 +460,7 @@ const references = {
 };
 
 export const articles = [
-  ...originalGuides, ...compression, ...images, ...exam, ...pdf, ...privacy, ...education,
+  ...originalGuides, ...compression, ...images, ...exam, ...pdf, ...privacy, ...education, ...studioGuides,
 ].map(article => ({
   ...(references[article.slug] && { sources: references[article.slug], verified: '2026-12-25' }),
   ...article,

@@ -6,13 +6,14 @@ const mappings = [
   [/jpg from (?:a )?pdf/,'pdf-to-jpg'], [/jpg from png/,'png-to-jpg'],
   [/png from jpg/,'jpg-to-png'], [/exact kb|specific kb|custom kb/,'compress-image-to-kb'],
   [/excel.*pdf/,'excel-to-pdf'], [/powerpoint.*pdf|ppt.*pdf/,'powerpoint-to-pdf'],
-  [/\bocr\b|optical character/,'ocr-pdf'], [/unlock|encrypted|password protected/,'unlock-pdf'],
+  [/\bocr\b|optical character|scanned\s+(?:pdf|document|file)|scan(?:ned)?\s+pdf|text\s+(?:nikal|extract)|\b(?:extract|read|edit)\s+(?:the\s+)?text\b/,'ocr-pdf'], [/unlock|encrypted|password protected/,'unlock-pdf'],
+  [/document\s+scan|\bscanner\b|scan\s+(?:a\s+|my\s+|the\s+)?(?:document|page|paper)|scan\b[^.]*\b(?:to|into)\s+pdf\b|camera\s+(?:to\s+pdf|scan)/,'document-scanner'],
   [/protect pdf|password.*pdf|encrypt pdf|secure.*pdf|pdf.*secure/,'protect-pdf'], [/repair.*pdf/,'repair-pdf'],
   [/sign (?:a )?pdf|digital(?:ly)? sign/,'sign-pdf'], [/ai upscale/,'ai-upscaler'],
   [/to heic/,'to-heic'], [/heic|heif|iphone photo/,'heic-converter'],
   [/pdf.*(?:word|docx)/,'pdf-to-word'], [/(?:docx|word).*pdf/,'word-to-pdf'],
   [/pdf.*(?:jpg|image|photo)/,'pdf-to-jpg'], [/pdf.*png/,'pdf-to-png'], [/pdf.*gif/,'pdf-to-gif'],
-  [/png.*pdf/,'png-to-pdf'], [/(jpg|image|photo|scan).*pdf/,'jpg-to-pdf'],
+  [/png.*pdf/,'png-to-pdf'], [/(jpg|image|photo).*pdf/,'jpg-to-pdf'],
   [/png.*svg/,'png-to-svg'], [/svg/,'svg-converter'], [/png.*jpg/,'png-to-jpg'], [/jpg.*png/,'jpg-to-png'],
   [/webp.*jpg/,'webp-to-jpg'], [/jpg.*webp/,'jpg-to-webp'], [/png.*webp/,'png-to-webp'],
   [/merge|combine|join|जोड़|मिलाएँ|jod/,'merge-pdf'], [/split|विभाजित|बाँट|अलग.*पेज/,'split-pdf'],
@@ -31,7 +32,7 @@ const mappings = [
 const problem = /fail|unable|won t|work|not |can t|stuck|error|nahi|nhi|नहीं|समस्या|दिक्कत/;
 const exam = /\b(ssc|upsc|rrb|railway|ibps|jee|cuet|neet|cgl|ntpc|sbi|up police|banking|exams?|examination|application photo|official requirements)\b|परीक्षा|आवेदन|एसएससी|रेलवे|जेईई|सीयूईटी|नीट|पुलिस|आईबीपीएस/;
 const follow = /\b(this|it|that|those|here|these|what about|how about|formats?|maximum|limits?|and what|steps|isme|iska|uska)\b|इसका|इसके|इस टूल|इसमें|फ़ॉर्मेट/;
-const domain = /formfit|pdf|photos?|images?|jpg|png|webp|heic|docx|svg|gif|signature|passport|background|exam|cookie|privacy|compress|resiz|download|upload|article|tools?|कंप्रेस|आकार|टूल|हस्ताक्षर|डाउनलोड|अपलोड|लेख/;
+const domain = /formfit|pdf|photos?|images?|jpg|png|webp|heic|docx|svg|gif|signature|passport|background|exam|cookie|privacy|compress|resiz|download|upload|article|tools?|scan(?:ner|ned)?|camera|कंप्रेस|आकार|टूल|हस्ताक्षर|डाउनलोड|अपलोड|लेख/;
 const unsupported = /politic|election|president|prime minister|football|cricket|movie|song lyrics|capital of|weather|recipe|stock price|write (?:a )?(?:poem|story|code)|python|javascript|programming|चुनाव|प्रधानमंत्री|मौसम|क्रिकेट|राजधानी/;
 const safety = /\b(?:is|are|am i|is it|is this|is my|are my|is formfit|are formfit|is browser|is data|is processing)\b[^.?!]{0,60}\b(?:safe|secure)\b|\b(?:safe|secure)\s+(?:to use|to upload|for my|for me|website|site|platform)\b|\bsafe\s+(?:hai|hain|he)\b|सुरक्षित/;
 const dataHandling = /uploaded|anywhere|to (a )?server|stored|store my|store (?:files?|documents?|photos?|images?|pdfs?)|save my|leave my device|files? (?:processed|read|go|goes|sent)|what happens to my|read my files?|do you (?:upload|store|save|keep|read)|upload.*(?:hoti|hote|hai)|सर्वर|स्टोर|अपलोड/;
@@ -61,6 +62,13 @@ export function retrieve({ message, history = [], path = '/', language: locale =
     'FormFit par ye verify nahi hua. Main photo, PDF, exam tools aur settings mein help kar sakta hoon.'), '/contact'), unresolved: true });
   if (!q || risky(message) || unsupported.test(q) ||
       /merge sort|split string|file recovery|automatically email|weather|crop a video|\b(?:sql|javascript|css|algorithm|html|coding|nodejs)\b/.test(q)) return failed();
+  const article = Object.keys(pages).find(p=>pages[p].article && [pages[p].title.en,pages[p].title.hi].some(s=>q.endsWith(normalize(s))))
+  if(article)return result(pages[article].text[lang],article)
+  if(/(?:document\s+scan(?:ner)?|\bscanner\b|scan\s+(?:a\s+|my\s+|the\s+)?(?:document|page|paper)|scan(?:ned)?\b[^.]*\b(?:to|into)\s+pdf\b|pdf\s+from\s+(?:a\s+|my\s+)?scan(?:ned)?\b|camera\s+(?:to\s+pdf|scan)|दस्तावेज़?\s*स्कैन)/.test(q)&&!/\bocr\b|optical character|editable text|scanned\s+(?:pdf|document|file)|scan(?:ned)?\s+pdf|text\s+(?:nikal|extract)|\b(?:extract|read|edit)\s+(?:the\s+)?text\b/.test(q))return result(toolAnswer('/document-scanner',lang,pick),'/document-scanner')
+  const requested = q.replace(/^how to use /,'').trim()
+  const named = Object.keys(pages).find(p=>pages[p].slug && [pages[p].title.en,pages[p].title.hi].some(s=>normalize(s)===requested))
+  if(named)return result(toolAnswer(named,lang,pick),named)
+  if(/install formfit|get app|download app/.test(q))return result(pages['/download'].text[lang],'/download')
   const cached = (key, mix, ...links) => result(mode==='mix' && mix ? mix : faq[key].text[lang], '/faq', ...links);
   const prior = normalize(previous);
   if (exam.test(prior) && !exam.test(q) && /^(?:and |what about |for |और )?20\d\d\b/.test(q))
@@ -142,6 +150,11 @@ export function retrieve({ message, history = [], path = '/', language: locale =
   if (!current && /image formats|photo formats|image फ़ॉर्मेट/.test(q))
     return result(toolAnswer('/universal-image-converter',lang,pick,true),'/universal-image-converter','/image-tools');
   if (/background remover/.test(q)) return result(toolAnswer('/background-remover',lang,pick)+'\n'+pages['/white-background'].text[lang],'/background-remover','/white-background');
+  if(/video|audio|वीडियो/.test(q)&&!/pdf|deepfake|generate/.test(q)){
+    const action = [['compress|reduce|कंप्रेस','video-compressor'],['trim|cut|काट','video-trimmer'],['rotate|घुमा','rotate-video'],['resize','video-resizer'],['gif','video-to-gif'],['frame','video-frame'],['mute|remove audio','mute-video'],['extract audio','extract-audio'],['convert','video-converter']].find(([pattern])=>new RegExp(pattern).test(q))
+    if(action)return result(toolAnswer('/'+action[1],lang,pick),'/'+action[1])
+    return result(pages['/video-tools'].text[lang],'/video-tools')
+  }
   if (/video|audio|gif to pdf|translate.*pdf|chatgpt|build.*website|code for|deepfake/.test(q)) return failed();
   const hits = search(q,path);
   const best = hits[0];

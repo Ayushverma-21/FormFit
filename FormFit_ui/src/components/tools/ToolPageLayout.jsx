@@ -39,8 +39,9 @@ export default function ToolPageLayout({
     q: hi ? 'क्या मेरी फ़ाइल अपलोड होती है?' : 'Where is my file processed?',
     a: t('footerLocal'),
   }];
+  if(tool?.related?.includes('document-scanner'))relatedSlugs=['document-scanner',...relatedSlugs];
   const relatedTools = availableTools.filter(item => item !== tool && (relatedSlugs.includes(item.slug) || item.category === tool?.category))
-    .sort((a,b) => Number(relatedSlugs.includes(b.slug)) - Number(relatedSlugs.includes(a.slug))).slice(0,4);
+    .sort((a,b) => Number(relatedSlugs.includes(b.slug)) - Number(relatedSlugs.includes(a.slug)) || relatedSlugs.indexOf(a.slug)-relatedSlugs.indexOf(b.slug)).slice(0,4);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">

@@ -1,6 +1,7 @@
 import { homeTranslations } from './homeTranslations.js';
 import { studioCopy } from './studioCatalog.js';
 
+import { additions } from '../../studio/tools.js'
 export const foundationTranslations = {
   en: {
     ...homeTranslations.en,
@@ -9,7 +10,6 @@ export const foundationTranslations = {
     toolPage: 'Page {{number}}', toolPageStatus: 'Page {{page}} of {{pages}}',
     ...studioCopy('en'),
     'ai-image-enhancer': ['AI Image Enhancer', 'Coming Soon. Planned tool to improve photo detail and sharpness.'],
-    'ai-upscaler': ['AI Image Upscaler', 'Coming Soon. Planned tool to increase image resolution with AI reconstruction.'],
     'generative-fill': ['Generative Fill', 'Coming Soon. Planned tool to fill a selected area from a text prompt.'],
     'ai-image-editor': ['AI Image Editor', 'Coming Soon. Planned tool to edit photos using text instructions.'],
     'ai-image-generator': ['AI Image Generator', 'Coming Soon. Planned tool to create images from a text description.'],
@@ -41,7 +41,6 @@ export const foundationTranslations = {
     'image-compressor': ['Image Compressor', 'Reduce JPG, PNG or WebP file size and check the actual KB size before downloading.'],
     'passport-photo-maker': ['Passport Photo Maker', 'Make passport-size photos and printable sheets using dimensions you enter yourself.'],
     'image-cropper': ['Image Cropper', 'Crop a photo freely or lock an aspect ratio to frame your face or document cleanly.'],
-    'background-remover': ['Background Remover', 'Coming Soon. No reliable licensed on-device background removal model is bundled yet.'],
     'pdf-compressor': ['PDF Compressor', 'Run a local structural optimization pass on your PDF and see if the size actually drops.'],
     'jpg-to-pdf': ['JPG to PDF', 'Combine JPG or PNG photos and scans into a single PDF file in your chosen order.'],
     'merge-pdf': ['Merge PDF', 'Join two or more PDF files into one document in the order you pick.'],
@@ -58,11 +57,9 @@ export const foundationTranslations = {
     'excel-to-pdf': ['Excel to PDF', 'Coming Soon. No local Excel spreadsheet renderer is bundled yet.'],
     'powerpoint-to-pdf': ['PowerPoint to PDF', 'Coming Soon. No local PowerPoint slide renderer is bundled yet.'],
     'pdf-to-word': ['PDF to Word', 'Extract selectable text from a PDF into an editable .docx file right in your browser (scanned PDFs require OCR).'],
-    'ocr-pdf': ['OCR PDF', 'Coming Soon. No OCR engine or trained language data is bundled yet.'],
     'repair-pdf': ['Repair PDF', 'Coming Soon. No tested damaged-PDF recovery engine is bundled yet.'],
     'protect-pdf': ['Protect PDF', 'Coming Soon. Password encryption is not bundled yet.'],
     'unlock-pdf': ['Unlock PDF', 'Coming Soon. Opening password-protected PDFs is not supported yet.'],
-    'sign-pdf': ['Sign PDF', 'Coming Soon. Visual or digital PDF signing is not bundled yet.'],
     'exam-tools': ['Government Exam Tools', 'Prepare exam photos and signatures using the exact dimensions from your official notification.'],
     'compress-image-to-kb': ['Compress Image to Exact KB', 'Compress a photo to stay under 20 KB, 50 KB, 100 KB or a custom KB limit, with verified byte size.'],
     'bulk-image-compressor': ['Bulk Image Compressor', 'Compress multiple images to the same target size at once and download them as a ZIP.'],
@@ -117,7 +114,6 @@ export const foundationTranslations = {
     toolPage: 'पेज {{number}}', toolPageStatus: 'पेज {{page}} / {{pages}}',
     ...studioCopy('hi'),
     'ai-image-enhancer': ['AI इमेज एन्हांसर', 'जल्द आ रहा है। फ़ोटो की स्पष्टता बेहतर करने के लिए नियोजित टूल।'],
-    'ai-upscaler': ['AI इमेज अपस्केलर', 'जल्द आ रहा है। AI से इमेज का रिज़ॉल्यूशन बढ़ाने के लिए नियोजित टूल।'],
     'generative-fill': ['जेनरेटिव फ़िल', 'जल्द आ रहा है। टेक्स्ट निर्देश से चुने हुए हिस्से को भरने के लिए नियोजित टूल।'],
     'ai-image-editor': ['AI इमेज एडिटर', 'जल्द आ रहा है। लिखित निर्देशों से फ़ोटो एडिट करने के लिए नियोजित टूल।'],
     'ai-image-generator': ['AI इमेज जनरेटर', 'जल्द आ रहा है। लिखित विवरण से इमेज बनाने के लिए नियोजित टूल।'],
@@ -149,7 +145,6 @@ export const foundationTranslations = {
     'image-compressor': ['इमेज कंप्रेसर', 'JPG, PNG या WebP फ़ाइल का साइज़ कम करें और डाउनलोड से पहले वास्तविक KB देख लें।'],
     'passport-photo-maker': ['पासपोर्ट फ़ोटो मेकर', 'अपने दिए गए आयामों से पासपोर्ट फ़ोटो और प्रिंट करने योग्य शीट तैयार करें।'],
     'image-cropper': ['इमेज क्रॉपर', 'फ़ोटो को अपनी पसंद से या लॉक आस्पेक्ट रेशियो के साथ क्रॉप करें।'],
-    'background-remover': ['बैकग्राउंड रिमूवर', 'जल्द आ रहा है। भरोसेमंद लाइसेंसयुक्त ऑन-डिवाइस बैकग्राउंड रिमूवल मॉडल अभी शामिल नहीं है।'],
     'pdf-compressor': ['PDF कंप्रेसर', 'ब्राउज़र में PDF की संरचना ऑप्टिमाइज़ करें और देखें कि साइज़ कम हुआ या नहीं।'],
     'jpg-to-pdf': ['JPG से PDF', 'JPG या PNG फ़ोटो और स्कैन को चुने हुए क्रम में एक PDF फ़ाइल में जोड़ें।'],
     'merge-pdf': ['PDF जोड़ें', 'दो या अधिक PDF फ़ाइलों को अपने चुने हुए क्रम में एक दस्तावेज़ में मिलाएँ।'],
@@ -166,11 +161,9 @@ export const foundationTranslations = {
     'excel-to-pdf': ['Excel से PDF', 'जल्द आ रहा है। स्थानीय Excel स्प्रेडशीट रेंडरर अभी शामिल नहीं है।'],
     'powerpoint-to-pdf': ['PowerPoint से PDF', 'जल्द आ रहा है। स्थानीय PowerPoint स्लाइड रेंडरर अभी शामिल नहीं है।'],
     'pdf-to-word': ['PDF से Word', 'ब्राउज़र में PDF से चुना जा सकने वाला टेक्स्ट एडिट करने योग्य .docx फ़ाइल में बदलें (स्कैन PDF के लिए OCR ज़रूरी है)।'],
-    'ocr-pdf': ['OCR PDF', 'जल्द आ रहा है। OCR इंजन और भाषा डेटा अभी शामिल नहीं है।'],
     'repair-pdf': ['PDF की मरम्मत', 'जल्द आ रहा है। खराब PDF की मरम्मत का परीक्षित इंजन अभी शामिल नहीं है।'],
     'protect-pdf': ['PDF सुरक्षित करें', 'जल्द आ रहा है। पासवर्ड एन्क्रिप्शन अभी शामिल नहीं है।'],
     'unlock-pdf': ['PDF अनलॉक करें', 'जल्द आ रहा है। पासवर्ड वाली PDF खोलने का समर्थन अभी नहीं है।'],
-    'sign-pdf': ['PDF पर हस्ताक्षर', 'जल्द आ रहा है। PDF पर दृश्य या डिजिटल हस्ताक्षर अभी शामिल नहीं है।'],
     'exam-tools': ['सरकारी परीक्षा टूल्स', 'अपनी आधिकारिक अधिसूचना के सटीक आयाम डालकर परीक्षा फ़ोटो और हस्ताक्षर तैयार करें।'],
     'compress-image-to-kb': ['इमेज को Exact KB तक कंप्रेस करें', 'सत्यापित बाइट साइज़ के साथ फ़ोटो को 20 KB, 50 KB, 100 KB या अपनी तय सीमा के अंदर लाएँ।'],
     'bulk-image-compressor': ['बल्क इमेज कंप्रेसर', 'कई इमेज एक साथ एक ही लक्ष्य साइज़ तक कंप्रेस करें और ZIP में डाउनलोड करें।'],
@@ -219,3 +212,7 @@ export const foundationTranslations = {
     soonBody: 'यह टूल अभी तैयार नहीं है। निर्माण और परीक्षण पूरा होने के बाद ही अपलोड और डाउनलोड बटन दिखेंगे।',
   },
 };
+
+Object.assign(foundationTranslations.en,{scannerPhone:'Scan on phone',scannerNeedsCamera:'Camera unavailable',ai:'AI & Filters',video:'Video',getApp:'Get App',installDescription:'Install FormFit on your phone or desktop and learn what works offline.'})
+Object.assign(foundationTranslations.hi,{scannerPhone:'फ़ोन पर स्कैन करें',scannerNeedsCamera:'कैमरा उपलब्ध नहीं',ai:'AI और फ़िल्टर',video:'वीडियो',getApp:'ऐप लें',installDescription:'फ़ोन या कंप्यूटर पर FormFit इंस्टॉल करें और ऑफ़लाइन सुविधाएँ समझें।'})
+for(const tool of additions)for(const lang of ['en','hi'])foundationTranslations[lang][tool.slug]=tool[lang]

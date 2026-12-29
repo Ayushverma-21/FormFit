@@ -1,3 +1,4 @@
+import {availability} from '../../studio/scanner/device'
 import { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, ArrowRight } from 'lucide-react';
@@ -29,7 +30,7 @@ function NavigationDropdown({ category, mobile, open, toggle, active, currentPat
         {groupedTools(category,true).map(({ key, tools }) => <section key={key}>
           <h3 className="px-3 pb-1 pt-3 text-xs font-bold text-ff-link">{groups[key][Number(i18n.resolvedLanguage === 'hi')]}</h3>
           {tools.map(tool => <Link key={tool.id} className="ff-nav-link" to={tool.route}
-            aria-current={currentPath === tool.route ? 'page' : undefined}>{toolName(tool,t)}</Link>)}
+            aria-current={currentPath === tool.route ? 'page' : undefined}>{toolName(tool,t)}{tool.mobileOnly&&<small className="ml-auto text-ff-muted">{availability(tool,t)}</small>}</Link>)}
         </section>)}
       </div>
       <NavLink className="ff-nav-link mt-2 border-t border-ff-divider" to="/all-tools">{i18n.resolvedLanguage === 'hi' ? 'सभी टूल देखें' : 'View All Tools'} <ArrowRight size={14} /></NavLink>
@@ -48,12 +49,13 @@ export default function NavigationMenus({ mobile = false, panel, toggle }) {
   const expand = key => setSection(previous => key === previous ? '' : key);
   return <nav id={mobile ? 'mobile-navigation' : 'desktop-navigation'} aria-label={t('menu')}
     data-section-open={mobile && section ? 'true' : undefined}
-    className={mobile ? 'ff-popover ff-drawer lg:!hidden' : 'hidden items-center gap-2 lg:flex'}>
+    className={mobile ? 'ff-popover ff-drawer xl:!hidden' : 'hidden items-center gap-2 xl:flex'}>
     <NavLink className="ff-nav-link ff-nav-primary" to="/" end>{t('home')}</NavLink>
     {categories.map(category => <NavigationDropdown key={category} category={category} mobile={mobile}
       active={current === category} currentPath={path}
       open={(mobile ? section : panel) === category} toggle={mobile ? expand : toggle} />)}
     <NavLink className="ff-nav-link ff-nav-primary" to="/articles">{i18n.resolvedLanguage === 'hi' ? 'गाइड' : 'Guides'}</NavLink>
+    <NavLink className="ff-nav-link ff-nav-primary whitespace-nowrap" to="/download">{t('getApp')}</NavLink>
     {mobile && <LanguageSelector mobile />}
   </nav>;
 }

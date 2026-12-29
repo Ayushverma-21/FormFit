@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom'
 import ToolHelp from '../../features/foundation/ToolHelp';
 import Breadcrumbs from '../../components/common/Breadcrumbs';
 import useDocumentHead from '../../hooks/useDocumentHead';
@@ -42,6 +43,8 @@ export default function PassportPhotoPage({ heading, intro } = {}) {
     <h1 className="text-3xl font-bold">{heading ? text(heading.en, heading.hi) : text('Passport Photo Maker', 'पासपोर्ट फ़ोटो मेकर')}</h1>
     <p>{intro ? text(intro.en, intro.hi) : text('Custom photo sheets, processed on your device. Example dimensions are not official requirements. Check the issuing authority’s rules before use.', 'आपके डिवाइस पर कस्टम फ़ोटो शीट। उदाहरण के आयाम आधिकारिक आवश्यकताएँ नहीं हैं। उपयोग से पहले संबंधित संस्था के नियम जाँचें।')}</p>
     <FileDropzone disabled={busy} accept="image/jpeg,image/png,image/webp" onFilesSelected={upload} />
+    <p>{text('Only if the current notice allows edits, prepare your original in','निर्देशों में संपादन की अनुमति हो तभी उपयोग करें')} <Link className="underline" to="/background-remover">{t('background-remover.0')}</Link>.</p>
+    <p className="text-sm">{Math.round(options.widthMm*options.dpi/25.4)} × {Math.round(options.heightMm*options.dpi/25.4)} px · {(options.widthMm/25.4).toFixed(3)} × {(options.heightMm/25.4).toFixed(3)} in</p>
     <fieldset disabled={busy} className="grid min-w-0 gap-4 sm:grid-cols-3">
       {[
         ['widthMm', text('Photo width (mm)', 'फ़ोटो चौड़ाई (मिमी)'), 1, 200],
@@ -54,8 +57,8 @@ export default function PassportPhotoPage({ heading, intro } = {}) {
     {source && <div className="space-y-4"><img src={source.url} alt={text('Original photo', 'मूल फ़ोटो')} className="max-h-64 max-w-full rounded-lg" /><div className="flex flex-wrap gap-3"><button className="ff-btn-secondary" disabled={busy || options.widthMm <= 0 || options.heightMm <= 0} onClick={() => setCropOpen(true)}>{text('Crop and position', 'क्रॉप और स्थिति तय करें')}</button><button className="ff-btn-primary" disabled={busy} onClick={process}>{busy ? text('Processing…', 'प्रोसेस हो रहा है…') : text('Generate sheet', 'शीट बनाएँ')}</button></div></div>}
     <button className="ff-btn-secondary" onClick={() => { task.cancel(); setBusy(false); setSource(null); setResult(null); setSource(null); setCrop(null); setCropOpen(false); setError(''); }}>{text('Reset', 'रीसेट')}</button>
     {error && <p role="alert" className="text-ff-error">{error}</p>}
-    {result && <div className="ff-card space-y-4 p-5"><img src={result.url} alt={text('Printable sheet preview', 'प्रिंट शीट प्रीव्यू')} className="max-h-[32rem] max-w-full" /><p>{result.layout.width} × {result.layout.height} px · {formatBytes(result.jpg.size)}</p><div className="flex flex-wrap gap-3">{[['individual', text('Individual JPG', 'एक फ़ोटो JPG'), 'jpg'], ['jpg', text('Sheet JPG', 'शीट JPG'), 'jpg'], ['pdf', text('Sheet PDF', 'शीट PDF'), 'pdf']].map(([key, label, extension]) => <button key={key} className="ff-btn-primary" onClick={() => downloadBlob(result[key], `formfit-${key}.${extension}`)}>{label}</button>)}</div></div>}
-    <p className="text-sm text-ff-muted">{text('Print the PDF at actual size (100%), without “fit to page”. JPEG printing needs the chosen paper size set manually. DPI controls pixel density here; JPEG resolution metadata is not set. Background replacement is unavailable.', 'PDF को वास्तविक आकार (100%) पर प्रिंट करें, “fit to page” के बिना। JPEG के लिए कागज़ का आकार स्वयं चुनें। यहाँ DPI पिक्सेल घनत्व तय करता है; JPEG मेटाडेटा नहीं बदला जाता। बैकग्राउंड बदलना उपलब्ध नहीं है।')}</p>
+    {result && <div className="ff-card space-y-4 p-5"><img src={result.url} alt={text('Printable sheet preview', 'प्रिंट शीट प्रीव्यू')} className="max-h-[32rem] max-w-full" /><p>{result.layout.width} × {result.layout.height} px · {formatBytes(result.jpg.size)} · {text("Individual","एक फ़ोटो")} {formatBytes(result.individual.size)} · PDF {formatBytes(result.pdf.size)}</p><div className="flex flex-wrap gap-3">{[['individual', text('Individual JPG', 'एक फ़ोटो JPG'), 'jpg'], ['jpg', text('Sheet JPG', 'शीट JPG'), 'jpg'], ['pdf', text('Sheet PDF', 'शीट PDF'), 'pdf']].map(([key, label, extension]) => <button key={key} className="ff-btn-primary" onClick={() => downloadBlob(result[key], `formfit-${key}.${extension}`)}>{label}</button>)}</div></div>}
+    <p className="text-sm text-ff-muted">{text('Print the PDF at actual size (100%), without “fit to page”. JPEG printing needs the chosen paper size set manually. DPI controls pixel density here; JPEG resolution metadata is not set.', 'PDF को वास्तविक आकार (100%) पर प्रिंट करें, “fit to page” के बिना। JPEG के लिए कागज़ का आकार स्वयं चुनें। यहाँ DPI पिक्सेल घनत्व तय करता है; JPEG मेटाडेटा नहीं बदला जाता।')}</p>
     <ToolHelp slug={slug} />
     {cropOpen && source && <ImageCropModal imageUrl={source.url} initialAspect={options.widthMm / options.heightMm} fixedAspect portraitGuide onCancel={() => setCropOpen(false)} onApply={pixels => { setCrop(pixels); setResult(null); setCropOpen(false); }} />}
   </section>;

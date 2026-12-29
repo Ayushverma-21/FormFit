@@ -1,5 +1,6 @@
 // The router and navigation must resolve retained URLs to the same tool.
 export const toolAliases = {
+  '/tools/document-scanner': 'document-scanner',
   '/pdf-merger': 'merge-pdf',
   '/merge_pdf': 'merge-pdf',
   '/pdf-splitter': 'split-pdf',

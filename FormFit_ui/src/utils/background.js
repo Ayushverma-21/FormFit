@@ -23,7 +23,7 @@ export function drawSource(canvas, source) {
   return ctx;
 }
 
-function runWorker(image,signal,progress) {
+function runWorker(image,signal,progress,portrait) {
   return new Promise((resolve,reject)=>{
     const worker=new Worker(new URL('./background.worker.js',import.meta.url),{type:'module'});
     const stop=()=>finish(reject,new DOMException('Cancelled','AbortError'));
@@ -43,7 +43,7 @@ function runWorker(image,signal,progress) {
     };
     const {width,height,data:pixels}=image;
     try {
-      worker.postMessage({pixels,width,height,portrait:import.meta.env?.PORTRAIT_MODEL},[pixels.buffer]);
+      worker.postMessage({pixels,width,height,portrait:portrait && import.meta.env?.PORTRAIT_MODEL},[pixels.buffer]);
     } catch(error) { finish(reject,error); }
   });
 }
@@ -53,8 +53,9 @@ export async function cutout(canvas,source,signal,progress=()=>{}) {
   const ctx=drawSource(canvas,source);
   const {width,height}=canvas;
   const image=ctx.getImageData(0,0,width,height);
+  if(source.portrait && (!import.meta.env?.PORTRAIT_MODEL || typeof Worker==='undefined'||typeof WebAssembly==='undefined'))throw Error('Portrait inference unavailable. Use the manual brush.')
   if(typeof Worker !== 'undefined') {
-    const {pixels,method}=await runWorker(image,signal,progress);
+    const {pixels,method}=await runWorker(image,signal,progress,source.portrait);
     signal?.throwIfAborted();
     ctx.putImageData(new ImageData(pixels,width,height),0,0);
     return method;
@@ -67,7 +68,7 @@ export async function cutout(canvas,source,signal,progress=()=>{}) {
 export async function exportPhoto(mask,background,mime,check=false) {
   const {width,height}=mask;
   if(check) checkMatte(mask.getContext('2d').getImageData(0,0,width,height).data);
-  if(background!==null && !/^#[0-9a-f]{6}$/i.test(background)) throw new Error('Choose a valid background colour.');
+  if(!background?.img && background!==null && !/^#[0-9a-f]{6}$/i.test(background)) throw new Error('Choose a valid background colour.');
   const format=background===null?'image/png':mime;
   if(!['image/png','image/jpeg'].includes(format)) throw new Error('Choose PNG or JPEG.');
   const canvas=document.createElement('canvas');
@@ -75,7 +76,8 @@ export async function exportPhoto(mask,background,mime,check=false) {
     canvas.width=width;
     canvas.height=height;
     const ctx=canvas.getContext('2d');
-    if(background) {
+    if(background?.img) ctx.drawImage(background.img,0,0,width,height);
+    else if(background) {
       ctx.fillStyle=background;
       ctx.fillRect(0,0,width,height);
     }

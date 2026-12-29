@@ -1,3 +1,4 @@
+import {availability} from '../../studio/scanner/device'
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -31,7 +32,7 @@ export default function ToolSearch() {
     <div role="listbox" id="matches" aria-label={t('search')}>
       {results.map((tool,i) => <Link role="option" aria-selected={index === i} id={'match-' + i} key={tool.id}
         className="ff-nav-link justify-between" to={tool.route} tabIndex={-1} onMouseMove={() => setIndex(i)}>
-        {toolName(tool,t)} <span className="text-xs opacity-75">{t(tool.category)}</span>
+        {toolName(tool,t)} <span className="text-xs opacity-75">{availability(tool,t)||t(tool.category)}</span>
       </Link>)}
     </div>
     {!results.length && <p className="p-3 text-sm" role="status">{t('empty')}</p>}

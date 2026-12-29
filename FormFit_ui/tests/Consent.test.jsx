@@ -158,5 +158,5 @@ it('shows the configured expiry and never includes unavailable tools in the loca
   view.unmount();
   mount('/privacy');
   await waitFor(() => expect(document.querySelectorAll('article details a')).toHaveLength(availableTools.length));
-  expect(document.querySelector('article a[href="/background-remover"]')).toBeNull();
+  expect(document.querySelector('article a[href="/generative-fill"]')).toBeNull();
 });

@@ -1,5 +1,16 @@
 # FormFit architecture
 
+## Toolkit expansion
+
+The public registry in FormFit_ui/src/features/foundation/catalog.js merges the existing entries and src/studio/tools.js. Each addition has one bilingual record and an engine key. The registry derives stable routes, search terms, availability, related entries, formats and metadata. FoundationRoutes maps active engine keys to lazy React pages. The same registry feeds categories, cards, footer, title generation and scripts/buildKnowledgeBase.js. Run npm run knowledge after catalog edits.
+
+Studio.jsx coordinates cancellation and reset with an AbortController. Blob preview URLs have component lifetimes. Pixels and portrait extraction transfer pixel buffers to workers. Tesseract runs OCR in its own worker. PDF.js reads embedded text or renders bounded pages to Canvas. pdf-lib creates PDFs and places a visual signature. Full Office conversion and password editing require capabilities beyond these libraries.
+
+Document Scanner is a lazy mobile route; desktops and laptops render a Coming Soon QR panel without requesting camera permission or loading scanner code. On supported phones, Start Scanning requests the rear camera, shows a full-screen live preview and stops tracks on capture, close, switch, tab visibility loss, pagehide or unmount. Live detection runs in `/scan-detector.js`, a classic worker that lazily imports `/engines/opencv-4.12.js` and returns four-corner quadrilaterals or guidance hints; load, runtime or timeout failures fall back to manual capture. Auto capture requires a stable tracked quadrilateral over consecutive frames and a guard prevents duplicate captures. The editor applies a Canvas perspective homography and bounded filters, and multi-page state stays in memory (10 pages / 36 MiB). `pdf-lib` and `pdfPreview` load on demand for PDF creation, preview and download; page images and PDFs are never uploaded. See DOCUMENT_SCANNER.md for controls, limits, resource cleanup and test coverage.
+
+A Vite post-build step emits a service worker using the actual hashed asset paths. Its navigation fallback loads the root shell. Engine assets are served by the same origin and loaded when needed. See PWA_SETUP.md for cache policy and VIDEO_TOOLS.md for codec requirements.
+
+
 FormFit prerenders React routes at build time. Image, PDF and exam tools continue to process files in the browser. There is no database, user account or background mail worker.
 
 ## Contact workflow

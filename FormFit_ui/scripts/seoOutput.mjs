@@ -6,6 +6,14 @@ export function siteOrigin(value = 'http://localhost:3000') {
   }
   return { origin: url.origin, local };
 }
+// A production Vercel build must not inherit a developer's localhost default.
+export function deploymentSite(env) {
+  const configured = siteOrigin(env.VITE_SITE_URL || undefined);
+  if (env.VERCEL_ENV === 'production' && configured.local) {
+    return siteOrigin('https://form-fit-blue.vercel.app');
+  }
+  return configured;
+}
 export const escapeMarkup = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export function pageHtml(template, rendered, meta, site) {
   if (!template.includes('<div id="root"></div>')) throw new Error('Built HTML root marker is missing.');

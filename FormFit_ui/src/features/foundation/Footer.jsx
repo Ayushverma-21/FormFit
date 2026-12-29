@@ -25,7 +25,8 @@ export default function Footer() {
           <FooterLinkGroup id="popular" title={t('footerPopular')} links={popular} />
           <FooterLinkGroup id="explore" title={t('footerExplore')} links={[
             ...categories.map(category => ['/' + category + '-tools', t(category)]),
-            ['/all-tools', t('all')],
+            ...availableTools.filter(tool=>tool.mobileOnly).map(tool=>[tool.route,toolName(tool,t)]),
+            ['/all-tools', t('all')], ['/download',t('getApp')],
           ]} />
           <FooterLinkGroup id="resources" title={t('footerResources')} links={[
             ['/articles', t('footerGuides')], ['/faq', t('footerFaq')],

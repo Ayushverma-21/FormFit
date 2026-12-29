@@ -3,11 +3,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Check, ScanLine, ShieldCheck } from '../../components/common/icons';
 import { Input } from '../../components/common/FoundationUI';
+import { availableTools } from './catalog';
 
 export default function HomeHero() {
   const { t } = useTranslation('foundation');
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
+  const scanner = availableTools.find(tool => tool.slug === 'document-scanner');
   return <section className="border-b border-ff-divider bg-ff-card">
     <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.35fr_0.65fr]">
       <div className="min-w-0">
@@ -24,6 +26,7 @@ export default function HomeHero() {
         <div data-gsap-reveal className="mt-6 flex flex-wrap gap-3">
           <Link to="/photo-resizer" className="ff-btn-primary">{t('resizePhoto')}</Link>
           <Link to="/signature-resizer" className="ff-btn-secondary">{t('resizeSignature')}</Link>
+          {scanner && <Link to={scanner.route} className="ff-btn-secondary">{t(scanner.slug + '.0')}</Link>}
           <Link to="/all-tools" className="ff-btn-secondary">{t('browseAll')}</Link>
         </div>
         <p data-gsap-reveal className="mt-4 text-sm text-ff-muted">{t('notice')}</p>

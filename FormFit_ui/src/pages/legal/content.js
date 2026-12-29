@@ -27,6 +27,7 @@ export const legalContent = {
   },
   '/privacy': {
     en: ['Privacy Policy', [
+      'Video, scans, signatures and text recognition run in your browser. On supported phones, Start Scanning requests camera access. Live frames and pages are processed locally in memory. Closing the camera stops its tracks. Leaving the scanner discards unsaved pages. FormFit does not upload or persist scans. Files you download remain on your device. FormFit downloads public model, runtime and language files from this site when needed. The offline cache stores the public shell and static assets. It excludes selected files, conversations, submissions and API responses.',
       'FormFit helps you prepare files in your browser. You can use the free public tools without an account or optional storage.',
       'All active image, signature, exam preparation, PDF and document conversion tools use your browser to read and process selected files. This includes batch jobs and previews. They do not send your files to a server for processing. Tools marked Coming Soon are unavailable.',
       'The hosting provider receives your IP address and may log page and asset requests. Searches can appear in URLs, browser history and logs. Avoid sensitive searches.',
@@ -38,6 +39,7 @@ export const legalContent = {
       'Depending on applicable law you may request access, correction, deletion, restriction, objection or portability, or complain to a relevant regulator. Contact us below with enough information to locate your request. Withdrawing consent does not undo requests already made.',
     ]],
     hi: ['गोपनीयता नीति', [
+      'वीडियो, स्कैन, हस्ताक्षर और टेक्स्ट पहचान ब्राउज़र में होती है। फ़ोन पर स्कैन शुरू करें दबाने पर कैमरे की अनुमति माँगी जाती है। फ़्रेम और पेज केवल डिवाइस की मेमोरी में रहते हैं। कैमरा बंद करने पर स्ट्रीम रुकती है। स्कैनर छोड़ने पर असहेजे पेज हट जाते हैं। डाउनलोड की गई फ़ाइलें आपके पास रहती हैं। मॉडल और भाषा डेटा इसी साइट से आते हैं। ऑफ़लाइन कैश में सार्वजनिक फ़ाइलें रहती हैं। चुनी फ़ाइलें, चैट, फ़ॉर्म और API उत्तर इसमें नहीं रखे जाते।',
       'FormFit में आप बिना खाते या वैकल्पिक स्टोरेज के भी सभी मुफ़्त टूल इस्तेमाल कर सकते हैं।',
       'सभी चालू इमेज, हस्ताक्षर, परीक्षा, PDF और दस्तावेज़ रूपांतरण टूल आपकी चुनी फ़ाइलें ब्राउज़र में ही पढ़ते और संसाधित करते हैं। यह बैच और प्रीव्यू पर भी लागू है। फ़ाइलें प्रोसेसिंग के लिए सर्वर को नहीं भेजी जातीं। जल्द आने वाले टूल उपलब्ध नहीं हैं।',
       'होस्ट को आपका IP पता मिलता है और पेज व संसाधनों के अनुरोध लॉग हो सकते हैं। खोज URL, इतिहास और लॉग में आ सकती है। निजी जानकारी न खोजें।',
