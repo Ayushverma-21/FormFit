@@ -8,7 +8,19 @@ const external = new Set();
 const scripts = new Set();
 const logo = '/formfit-themes.png';
 assert.deepEqual(readFileSync('dist' + logo), readFileSync('public' + logo));
-assert.equal(JSON.parse(readFileSync('dist/manifest.webmanifest', 'utf8')).icons[0].src, '/favicon.svg');
+const { icons } = JSON.parse(readFileSync('dist/manifest.webmanifest', 'utf8'));
+for (const [src, sizes, purpose] of [
+  ['/icon-192.png', '192x192', 'any'],
+  ['/icon-512.png', '512x512', 'any'],
+  ['/maskable.png', '512x512', 'maskable'],
+]) {
+  const icon = icons.find(item => item.src === src);
+  assert.ok(icon, `Missing manifest icon ${src}`);
+  assert.equal(icon.sizes, sizes, src);
+  assert.equal(icon.type, 'image/png', src);
+  assert.equal(icon.purpose, purpose, src);
+  assert.ok(existsSync('dist' + src), `Missing built icon ${src}`);
+}
 assert.ok(existsSync('dist/favicon.svg') && existsSync('dist/favicon-dark.svg'));
 let links=0;
 for (const route of publicPaths) {
@@ -40,12 +52,22 @@ for (const route of publicPaths) {
   check(tags('button').filter(([,a])=>a['aria-controls']==='mobile-navigation').length===1,'one menu toggle');
   check(tags('nav').filter(([,a])=>a.id==='desktop-navigation').length===1,'one desktop navigation');
   const tool = availableTools.find(item => item.route === route);
-  if (tool || categories.some(category => route === '/' + category + '-tools')) {
+  if (route === '/document-scanner') {
+    // The prerendered scanner directs desktop visitors to their phone.
+    check(tags('svg').some(([,a,node]) => a.role === 'img' &&
+      node.childNodes.some(child => child.tagName === 'title' && child.childNodes[0]?.value === 'Document Scanner')), 'scanner QR code');
+    check(tags('button').some(([, ,node]) => node.childNodes.some(child => child.value === 'Copy scanner link')), 'copy scanner link');
+    check(tags('a').some(([,a]) => a.href === '/articles/scan-to-pdf'), 'scanning guide');
+  } else if (tool || categories.some(category => route === '/' + category + '-tools')) {
     const breadcrumbs = tags('script').filter(([,a])=>a.type==='application/ld+json')
       .map(([, ,node])=>JSON.parse(node.childNodes[0].value)).filter(data=>data['@type']==='BreadcrumbList');
     check(breadcrumbs.length===1 && breadcrumbs[0].itemListElement.length===3,'breadcrumb data');
     if (tool) {
-      check(tags('input').some(([,a])=>a.type==='file'),'file picker');
+      if (route === '/qr-generator') {
+        check(tags('textarea').length === 1, 'QR text input');
+      } else {
+        check(tags('input').some(([,a])=>a.type==='file'),'file picker');
+      }
       const headings = tags('h2').map(([, ,node])=>node.childNodes[0]?.value || '').join(' ');
       for (const label of ['how to','frequently asked','related']) check(headings.toLowerCase().includes(label),label);
     }

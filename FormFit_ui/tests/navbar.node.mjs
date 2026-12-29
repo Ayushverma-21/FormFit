@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import postcss from 'postcss';
+import { categories } from '../src/features/foundation/catalog.js';
 
 const doc = new JSDOM(readFileSync('dist/index.html', 'utf8')).window.document;
 const styles = [...doc.querySelectorAll('link[rel=stylesheet][href^="/"]')];
@@ -24,12 +25,15 @@ function utility(selector, property, width) {
   });
   return value;
 }
+assert.deepEqual(
+  Array.from(header.querySelectorAll('#desktop-navigation button'), button => button.getAttribute('aria-controls')),
+  categories.map(category => 'nav-' + category)
+);
 for (const width of widths) {
-  assert.equal(utility('[aria-controls=mobile-navigation]', 'display', width), width < 1024 ? 'inline-flex' : 'none', 'menu at ' + width);
-  assert.equal(utility('nav', 'display', width), width < 1024 ? 'none' : 'flex', 'links at ' + width);
+  assert.equal(utility('[aria-controls=mobile-navigation]', 'display', width), width < 1280 ? 'inline-flex' : 'none', 'menu at ' + width);
+  assert.equal(utility('nav', 'display', width), width < 1280 ? 'none' : 'flex', 'links at ' + width);
   assert.equal(header.querySelectorAll('[aria-controls=tool-finder]').length,1);
   assert.equal(header.querySelectorAll('a[href^="/contact"]').length,0);
-  assert.equal(header.querySelectorAll('#desktop-navigation button').length,3);
   assert.equal(header.querySelector('#language').getAttribute('role'), 'combobox');
   assert.ok(header.querySelector('#language').classList.contains('ff-nav-icon'));
   assert.ok(header.querySelector('button#theme.ff-nav-icon'));
@@ -76,7 +80,7 @@ css.walkRules(rule => {
   }
 });
 assert.equal(fixedSlots.get('#desktop-navigation>.ff-nav-link'), '5rem', 'Home slot width');
-assert.equal(fixedSlots.get('#desktop-navigation>.ff-nav-link:last-child'), '5.25rem', 'Guides slot width');
+assert.equal(fixedSlots.get('#desktop-navigation>.ff-nav-link:last-child'), '5.25rem', 'Get App slot width');
 assert.equal(fixedSlots.get('#desktop-navigation>div>button'), '9rem', 'Image and Exam slot width');
 assert.equal(fixedSlots.get('#desktop-navigation>div>button[aria-controls=nav-pdf]'), '8rem', 'PDF slot width');
 console.log('Navbar utility checks passed at ' + widths.length + ' widths');
