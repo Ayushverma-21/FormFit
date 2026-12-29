@@ -1,4 +1,5 @@
 import { CookieConsentProvider } from './privacy/CookieConsentContext';
+import Update from './Install';
 import ToastContainer from './components/common/ToastContainer';
 import CookieConsentBanner from './components/common/CookieConsentBanner';
 import ChatbotWidget from './components/chatbot/ChatbotWidget';
@@ -29,6 +30,7 @@ export default function App() {
         <AppRoutes />
         <ToastContainer />
         <CookieConsentBanner />
+        <Update />
         <ChatbotWidget />
       </CookieConsentProvider>
     </BrowserRouter>

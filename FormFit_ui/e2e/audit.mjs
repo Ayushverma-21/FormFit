@@ -151,6 +151,32 @@ for (const engine of process.argv.length>2 ? process.argv.slice(2) : ['chromium'
       assert.ok(!row.externalFontsIntercepted);
     });
   }
+  await run('consent-pending-update','/privacy',async page=>{
+    await page.setViewportSize({width:320,height:640});
+    // Make an update available on load regardless of browser cache timing.
+    await page.addInitScript(() => {
+      const registration = Object.assign(new EventTarget(), { waiting: {} });
+      const serviceWorker = Object.assign(new EventTarget(), {
+        controller: {},
+        register: async () => registration,
+      });
+      Object.defineProperty(navigator, 'serviceWorker', { value: serviceWorker });
+    });
+    await page.reload();
+    const update = page.getByText('Update ready.', {exact:false});
+    const reject = page.getByRole('button',{name:'Reject All'});
+    await reject.waitFor();
+    assert.equal(await update.isVisible(),false);
+    await reject.click();
+    await update.waitFor();
+    await openFooterGroup(page,'legal');
+    await page.locator('footer').getByRole('button',{name:'Cookie Settings'}).press('Enter');
+    await page.getByRole('dialog').waitFor();
+    assert.equal(await update.isVisible(),false);
+    await page.keyboard.press('Escape');
+    await update.getByRole('button',{name:'Later'}).click();
+    await update.waitFor({state:'detached'});
+  });
   const layout=async(page,row)=>{
     for(const width of widths) {
       await page.setViewportSize({width,height:850});

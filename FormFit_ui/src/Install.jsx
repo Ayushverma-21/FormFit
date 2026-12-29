@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useCookieConsent } from './privacy/CookieConsentContext';
 let promptEvent, waiting, justInstalled=false;
 const change = () => window.dispatchEvent(new Event('formfit-install'));
 if (typeof window !== 'undefined') {
@@ -17,12 +18,14 @@ if (typeof window !== 'undefined') {
       try {
         const reg = await navigator.serviceWorker.register('/sw.js');
         function check() {
-          if (reg.waiting && navigator.serviceWorker.controller) {
-            waiting = reg.waiting;
+          const next = navigator.serviceWorker.controller ? reg.waiting : null;
+          if (waiting !== next) {
+            waiting = next;
             change();
           }
         }
         check();
+        navigator.serviceWorker.addEventListener('controllerchange', check);
         reg.addEventListener('updatefound', () => reg.installing?.addEventListener('statechange', check));
       } catch (e) {
         console.warn('Offline mode unavailable', e.message);
@@ -54,8 +57,9 @@ export function useInstall() {
 }
 export default function Update() {
   useInstall();
+  const { ready, decided, editing } = useCookieConsent();
   const [hide, setHide] = useState(false);
-  return waiting && !hide ? (
+  return waiting && !hide && ready && decided && !editing ? (
     <aside className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md rounded-xl bg-ff-nav p-4 shadow-xl">
       Update ready. Save your work first.
       <button
